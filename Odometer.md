@@ -2,7 +2,7 @@ Odometer measures the distance traveled by the vehicle and shows them on the das
 * Analog - Odometer has a rotating effect (used by default)
 * Digital - No rotation effect. Instant number change ( add suffix `_digital` to use this)
 
-To adapt your odometer to this function add a dummy called `x_om` and then add 6 cylinder-shaped objects with 10 faces. Take a look at the image below,
+To adapt your odometer to this function add a dummy called `x_ometer` and then add 6 cylinder-shaped objects with 10 faces. Take a look at the image below,
 <br/><br/><img src="https://i.ibb.co/k8h7FQS/image.png" width="300" height="300" /><img src="https://i.ibb.co/LCTyT9k/image.png" width="300" height="150" /><img src="https://i.ibb.co/HzWCWp0/image.png" width="300" height="150" /><br/><br/>
 
 You need to position the cylinders accordingly to your dashboard so that all `000000` is visible from the dashboard.
