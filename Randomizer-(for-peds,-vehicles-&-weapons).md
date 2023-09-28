@@ -1,0 +1,1 @@
+This node randomizes your model. Add a node called `x_randomizer`, `x_randomizer2`, `x_randomizer3`.... (as many as you want). Then put your variants as a child node. ModelExtras will pick only 1 variant from each `x_randomizer` node.
