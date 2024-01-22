@@ -1,13 +1,49 @@
-Odometer measures the distance traveled by the vehicle and shows them on the dashboard. It can show digits up to 6 numbers. So the max possible number would be **999999**. When a new vehicle is found by the script instead of its distance starting from **0** the script adds some random value to it for realism. There are two types of odometer you can choose from.
-* Analog - Odometer has a rotating effect (used by default)
-* Digital - No rotation effect. Instant number change ( add suffix `_digital` to use this)
+# Vehicle Odometer for Dashboard
 
-To adapt your odometer to this function add a dummy called `x_ometer` and then add 6 cylinder-shaped objects with 10 faces. Take a look at the image below,
+## Overview
+
+The Odometer feature measures the distance traveled by the vehicle and displays the digits on the dashboard, supporting up to 6 numbers with a maximum value of 999999. There are two types of odometers available: Analog (with a rotating effect, used by default) and Digital (with an instant number change). Follow the instructions below to adapt your odometer to this function.
+
+## Dummy and Cylinder Setup
+
+1. **Dummy Setup:**
+   - Add a dummy to your model and name it `x_ometer`. This dummy will serve as the anchor for the odometer setup.
+
+2. **Cylinder Objects:**
+   - Under the `x_ometer` dummy, add 6 cylinder-shaped objects with 10 faces each. These cylinders represent the individual digits of the odometer.
+
+## Odometer Type Selection
+
+- For **Analog Odometer** (default, with rotating effect): No additional suffix needed.
+- For **Digital Odometer** (instant number change): Add the suffix `_digital` to the odometer dummy (`x_ometer_digital`).
+
+## Cylinder Placement
+
+- **Positioning:** Arrange the cylinders from right to left, ensuring visibility of all digits (e.g., 000000) from the dashboard.
+- **Rotation:** The script assumes the positioning of cylinders from right to left and rotates them accordingly to display the value. Keep this in mind while arranging the cylinders.
+
+## Example
+
+Suppose you want to create an Analog Odometer for your vehicle:
+
+- Add a dummy to your model and name it `x_ometer`.
+- Under `x_ometer`, add 6 cylinder-shaped objects with 10 faces each, positioned and rotated appropriately to display the odometer digits.
+
+   ```plaintext
+   x_ometer
+   ├── Cylinder_6 (10 faces)
+   ├── Cylinder_5 (10 faces)
+   ├── Cylinder_4 (10 faces)
+   ├── Cylinder_3 (10 faces)
+   ├── Cylinder_2 (10 faces)
+   ├── Cylinder_1 (10 faces)
+   ```
+
+For a Digital Odometer, you would use `x_ometer_digital` instead of `x_ometer`.
+
+By following these instructions, you integrate the Odometer feature into your model, ensuring a realistic representation of the distance traveled on the dashboard.
+
 <br/><br/><img src="https://i.ibb.co/k8h7FQS/image.png" width="300" height="300" /><img src="https://i.ibb.co/LCTyT9k/image.png" width="300" height="150" /><img src="https://i.ibb.co/HzWCWp0/image.png" width="300" height="150" /><br/><br/>
-
-You need to position the cylinders accordingly to your dashboard so that all `000000` is visible from the dashboard.
-
-One important thing to note is their naming. The script assumes the positioning of the cylinders from right to left and rotates them accordingly to display the value. So you must arrange these cylinders keeping this in mind.<br/>
 ![](https://i.ibb.co/FDmbVy1/image.png)
 
 
