@@ -1,5 +1,3 @@
-# Handlebar Rotation with Wheel (for Bikes)
-
 ## Overview
 This feature enables the integration of realistic handlebar rotation synchronized with wheel movement for bike models. By utilizing the fork_front and handlebars nodes, you can achieve dynamic handlebar rotation that corresponds to the wheel's motion, enhancing the realism of bike controls. This feature is compatible with default bikes, requiring the presence of these two specific nodes.
 
