@@ -1,4 +1,4 @@
-# Weapon Texture Change Feature
+# This feature is discontinued & will removed from the plugin in a future release. Migrate to [Random Remap Blood Overlay](https://github.com/user-grinch/ModelExtras/wiki/Random-Remap-(for-Ped,-Weapon-&-Vehicle))
 
 ## Overview
 
