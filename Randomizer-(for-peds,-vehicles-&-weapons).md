@@ -1,5 +1,3 @@
-# Model Randomization with ModelExtras
-
 ## Overview
 
 The ModelExtras feature allows you to introduce randomness to your model by selecting variants from specified nodes. To achieve this, add nodes named `x_randomizer`, `x_randomizer2`, `x_randomizer3`, and so on (as many as desired). Each `x_randomizer` node should have multiple variants as child nodes. ModelExtras will randomly pick one variant from each `x_randomizer` node during gameplay.
