@@ -1,10 +1,8 @@
-# Wiki Sidebar
-
-## Common
+# Common
 - [Random Remap](https://github.com/user-grinch/ModelExtras/wiki/RandomRemap)
 - [Randomizer](https://github.com/user-grinch/ModelExtras/wiki/Randomizer)
 
-## Vehicles
+# Vehicles
 - [Brakes](https://github.com/user-grinch/ModelExtras/wiki/Brakes-(for-Bikes))
 - [Chains](https://github.com/user-grinch/ModelExtras/wiki/Chains-(for-Vehicles))
 - [Clutch](https://github.com/user-grinch/ModelExtras/wiki/Clutch-(for-Bikes))
@@ -16,10 +14,10 @@
 - [RPM Meter](https://github.com/user-grinch/ModelExtras/wiki/RPM-Meter-(for-Vehicles))
 - [Speedometer](https://github.com/user-grinch/ModelExtras/wiki/Speedometer-(for-Vehicles))
 
-## Peds
+# Peds
 - [Random Remap](https://github.com/user-grinch/ModelExtras/wiki/Random-Remap-(for-Ped,-Weapon-&-Vehicle))
 - [Randomizer](https://github.com/user-grinch/ModelExtras/wiki/Randomizer-(for-peds,-vehicles-&-weapons))
 
-## Weapons
+# Weapons
 - [BloodRemap](https://github.com/user-grinch/ModelExtras/wiki/BloodRemap-(for-Weapons))
 - [BodyState](https://github.com/user-grinch/ModelExtras/wiki/BodyState-(for-Weapons))
