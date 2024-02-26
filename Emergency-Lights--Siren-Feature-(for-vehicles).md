@@ -1,34 +1,46 @@
-# Adapting Vehicles for Emergency Lights Feature
-
-Introduction:
+# Introduction:
 The Emergency Lights Feature allows vehicles in the game to have customizable emergency, hazard, and steady burn lights. This documentation will guide you through the process of adapting vehicles to utilize this feature effectively.
 
-**JSON Manifest Structure:**
+Every model with a siren must be configured with a JSON manifest, without a JSON manifest, ModelExtras won't see the model as being adapted. The setup of a siren manifest is straightforward, it's an object with the keys being the state which is toggled through R. The default state will always be the first key. There's no limit on how many states there can be.
 
-The JSON manifest serves as a configuration file for the Emergency Lights Feature. It defines the properties of each light, including size, color, state, and pattern. Here's how the JSON should be structured:
+Every key in a state must be a number formatted as a string, the number indicates which material index it controls. If you don't want materials to be lit up, you can set it to any number above 255, and the coronas will still light up. A siren configuration consists of 4 simple properties:
 
-1. **Top-level Object:**
-   - The JSON file begins with a top-level object containing keys for each type of light (e.g., "emergency", "hazard", "steady burn").
-   - Each key corresponds to a specific type of light configuration.
+```json
+"size": 0.2,
+"color": { "red": 255, "green": 0, "blue": 0, "alpha": 128 },
+"state": 1,
+"pattern": [ 400, 100 ]
+```
 
-2. **Light Configuration Objects:**
-   - Under each light type key, there are nested objects with keys representing the material indices of the siren materials.
-   - Each material index corresponds to a specific siren material used in the vehicle model.
-   - Within each material index object, the properties of the light are defined.
+### Size
+The size property is a float value, it dictates the size of the corona. For comparison, a headlight is ~0.3.
 
-3. **Light Properties:**
-   - Each light configuration object contains the following properties:
-     - **size:** Float value dictating the size of the corona.
-     - **color:** Object with RGBA values defining the color of the light.
-     - **state:** Integer indicating the starting state of the light (1 for on, 0 for off).
-     - **pattern:** Array of integers representing milliseconds for the light pattern.
+### Color
+The color property is an object with 4 integer properties, RGBA, the value can be a decimal or hexadecimal, as long as the value is between 0 and 255.
 
-4. **Naming Convention:**
-   - Name the dummy objects following the convention "sirenX", where X represents the material index to which the dummy is connected.
-   - Duplicate dummy objects as needed for multiple lights associated with the same material index.
+### State
+The state property is an integer read as a boolean (it will be changed to a boolean, but for now refer to 1 or 0); it dictates the starting state of the siren.
+
+### Pattern
+The pattern property is an array of integers that represent milliseconds, leaving the array empty ([ ]) makes it a steady burn; the milliseconds does not stack, unlike IVF. They execute after each other.
+
+### Type
+The type property inherited from ImVehFt, has 3 acceptable inputs: directional (IVF type 0), inversed-directional (IVF type 1), and non-directional (IVF type 4); you do not need to enter this property, as it will default to directional.
+Use inversed-directional if you're modifying an ImVehFt configuration and it used to be IVF type 1; meaning inversed rotated (forwards becomes backward).
+
+### Note
+* If you have multiple sirens, make sure the total time specified in their patterns is the same. This ensures they synchronize and reset together after completing one cycle.
+* When a pattern resets, the siren state also resets to its initial setting, regardless of where it was in the pattern. To prevent this, you can add a 0 millisecond stage at the end of the pattern.
+* To clarify, if a state consists of a single interval in the pattern, it will continuously reset. Thus, each interval must be repeated at least twice. For instance, to toggle states every 500 milliseconds, the pattern would be [500, 500].
 
 
-5. **Example:**
+- Use `non-directional` if you want the corona to be seen from all angles.
+- The mentioned material index is the material's red decimal index (1-255). The green & blue must be 255.
+- In order for a material to be recognized as a siren material, the texture must also begin with siren; thus sirenlights128 would be an acceptable texture name for a texture of size 128x128.
+
+With the siren materials and settings configured, all that's remaining is the coronas. They are dummy objects. They must begin with the name sirenX, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have siren1, siren2, siren3 all working perfectly fine, for as far as the game allows. Make Christmas trees, it's December!
+
+5. **JSON Example:**
    ```json
    {
 	"emergency": {
