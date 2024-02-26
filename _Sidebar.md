@@ -13,7 +13,7 @@
 - [Handlebar](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-Rotation-with-Wheel-(for-Bikes))
 - [Odometer](https://github.com/user-grinch/ModelExtras/wiki/Odometer-(for-Vehicles))
 - [RPM Meter](https://github.com/user-grinch/ModelExtras/wiki/RPM-Meter-(for-Vehicles))
-- [Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights-Feature-%28for-vehicles%29/)
+- [Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-(for-vehicles))
 - [Speedometer](https://github.com/user-grinch/ModelExtras/wiki/Speedometer-(for-Vehicles))
 - [Turn Lights](https://github.com/user-grinch/ModelExtras/wiki/Turn-Signal-Feature)
 
