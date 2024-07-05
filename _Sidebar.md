@@ -20,3 +20,4 @@
 # Weapons
 - [BloodRemap](https://github.com/user-grinch/ModelExtras/wiki/BloodRemap-(for-Weapons))
 - [BodyState](https://github.com/user-grinch/ModelExtras/wiki/BodyState-(for-Weapons))
+- [Custom Sounds](https://github.com/user-grinch/ModelExtras/wiki/Custom-Weapon-Sounds)
