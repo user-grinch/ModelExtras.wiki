@@ -16,6 +16,7 @@
 - [Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-(for-vehicles))
 - [Speedometer](https://github.com/user-grinch/ModelExtras/wiki/Speedometer-(for-Vehicles))
 - [Turn Lights](https://github.com/user-grinch/ModelExtras/wiki/Turn-Signal-Feature)
+- [Wheel Hubs](https://github.com/user-grinch/ModelExtras/wiki/Wheel-Hubs-(for-Vehicles))
 
 # Weapons
 - [BloodRemap](https://github.com/user-grinch/ModelExtras/wiki/BloodRemap-(for-Weapons))
