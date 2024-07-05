@@ -8,7 +8,7 @@ To make the most of ModelExtras, it's essential to follow specific guidelines:
 
 1. **Adaptation Required:** ModelExtras does not work out of the box. Ensure that your pedestrian, vehicle, or weapon model is adapted to work correctly with the modification. Refer to the sidebar for detailed adaptation instructions.
 
-2. **Compatibility:** Models designed for VehFunc, EnhFunc, and ImVehFt seamlessly integrate with ModelExtras. Feel free to mix and match these functionalities to create a customized and enhanced gaming experience.
+2. **Compatibility:** Models designed for EarShot, PedFunc, VehFunc, EnhFunc, and ImVehFt seamlessly integrate with ModelExtras. Feel free to mix and match these functionalities to create a customized and enhanced gaming experience.
 
 3. **Node Name Limitation:** Be cautious of the node name limitation imposed by the game; it's crucial to keep your node names under 23 characters. Exceeding this limit may result in game crashes.
 
