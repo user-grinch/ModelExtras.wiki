@@ -11,6 +11,19 @@ The turn signal feature introduces dynamic activation of vehicle lights, indicat
 - **X**: Activates both turn signal lights simultaneously.
 - **C**: Activates the right turn signal.
 
+## Node naming
+- indicator_lf - Left Front Indicator
+- indicator_lf - Left Front Indicator
+- indicator_lf - Left Front Indicator
+- indicator_lf - Left Front Indicator
+- indicator_lf - Left Front Indicator
+- indicator_lf - Left Front Indicator
+- indicator/turnl _ lf/rf/lm/rm/lr/rr
+- indicator/turnl _ lf/rf/lm/rm/lr/rr
+- indicator/turnl _ lf/rf/lm/rm/lr/rr
+- indicator/turnl _ lf/rf/lm/rm/lr/rr
+- indicator/turnl _ lf/rf/lm/rm/lr/rr
+
 ### Functionality
 
 - **Automatic Activation for NPCs**: NPC vehicles utilize the turn signal feature, automatically illuminating the corresponding lights based on their intended maneuvers. This behavior enhances realism and facilitates smoother traffic interactions between players and NPCs.
