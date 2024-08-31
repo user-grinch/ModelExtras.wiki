@@ -12,17 +12,12 @@ The turn signal feature introduces dynamic activation of vehicle lights, indicat
 - **C**: Activates the right turn signal.
 
 ## Node naming
-- indicator_lf - Left Front Indicator
-- indicator_lf - Left Front Indicator
-- indicator_lf - Left Front Indicator
-- indicator_lf - Left Front Indicator
-- indicator_lf - Left Front Indicator
-- indicator_lf - Left Front Indicator
-- indicator/turnl _ lf/rf/lm/rm/lr/rr
-- indicator/turnl _ lf/rf/lm/rm/lr/rr
-- indicator/turnl _ lf/rf/lm/rm/lr/rr
-- indicator/turnl _ lf/rf/lm/rm/lr/rr
-- indicator/turnl _ lf/rf/lm/rm/lr/rr
+- **indicator_lf / turnl_lf** :  Left Front Indicator
+- **indicator_rf / turnl_rf** :  Right Front Indicator
+- **indicator_lm / turnl_lm** :  Left Middle Indicator
+- **indicator_rm / turnl_rm** :  Right Middle Indicator
+- **indicator_lr / turnl_lr** :  Left Rear Indicator
+- **indicator_rr / turnl_rr** :  Right Rear Indicator
 
 ### Functionality
 
