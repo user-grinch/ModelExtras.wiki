@@ -20,7 +20,7 @@ The turn signal feature introduces dynamic activation of vehicle lights, indicat
 - **indicator_rr / turnl_rr** :  Right Rear Indicator. **RGB material color numbers** : red (255), green (56) and blue (0).
 
 ### Extra light textures
-- You can assign a different texture for indicator lights other than the vanilla `vehiclelights128` texture to your vehicle. It should be called `vehiclelights`. In order for it to light up, you should also have another texture called `vehiclelights_on` with the brighter image. This also applies to fog lights, brake lights, headlights and taillights.
+- You can assign a different texture for indicator lights other than the vanilla `vehiclelights128` texture to your vehicle. It should be called `vehiclelights`. In order for it to light up, you should also have another texture called `vehiclelights_on` with the brighter image. This also applies to fog lights, brake lights, reverse lights, headlights and taillights.
 
 ### Functionality
 
