@@ -11,13 +11,16 @@ The turn signal feature introduces dynamic activation of vehicle lights, indicat
 - **X**: Activates both turn signal lights simultaneously.
 - **C**: Activates the right turn signal.
 
-## Node naming
-- **indicator_lf / turnl_lf** :  Left Front Indicator
-- **indicator_rf / turnl_rf** :  Right Front Indicator
-- **indicator_lm / turnl_lm** :  Left Middle Indicator
-- **indicator_rm / turnl_rm** :  Right Middle Indicator
-- **indicator_lr / turnl_lr** :  Left Rear Indicator
-- **indicator_rr / turnl_rr** :  Right Rear Indicator
+## Node naming and material colors
+- **indicator_lf / turnl_lf** :  Left Front Indicator. RGB material color numbers: red (183), green (255) and blue (0).
+- **indicator_rf / turnl_rf** :  Right Front Indicator. RGB material color numbers: red (255), green (58) and blue (0).
+- **indicator_lm / turnl_lm** :  Left Middle Indicator. RGB material color numbers: red (182), green (255) and blue (0).
+- **indicator_rm / turnl_rm** :  Right Middle Indicator. RGB material color numbers: red (255), green (57) and blue (0).
+- **indicator_lr / turnl_lr** :  Left Rear Indicator. RGB material color numbers: red (181), green (255) and blue (0).
+- **indicator_rr / turnl_rr** :  Right Rear Indicator. RGB material color numbers: red (255), green (56) and blue (0).
+
+### Extra light textures
+- You can assign a different texture for indicator lights other than the vanilla `vehiclelights128` texture to your vehicle. It should be called `vehiclelights`. In order for it to light up, you should also have another texture called `vehiclelights_on` with the brighter image. This also applies to fog lights, brake lights, headlights and taillights.
 
 ### Functionality
 
