@@ -20,12 +20,24 @@ The Custom Weapon Sound Loader system enhances the audio experience in GTA San A
 
 ## Examples
 
-Suppose you have customized sounds for a weapon added without replacing named "sniper_rifle2":
+1. Suppose you have customized sounds for a weapon added without replacing named "sniper_rifle2":
 
 - Navigate to `ModelExtras/audio/weapon` and create a directory named `sniper_rifle2`.
 - Inside `sniper_rifle2`, place the following files:
 ```
 ├── sniper_rifle2
+│ ├── shoot.ogg
+│ ├── reload.wav
+│ ├── swing.ogg
+│ ├── hit.wav
+```
+
+2. Suppose you have customized sounds for a "AK47" vanilla weapon:
+
+- Navigate to `ModelExtras/audio/weapon` and create a directory named `AK47`.
+- Inside `AK47`, place the following files:
+```
+├── AK47
 │ ├── shoot.ogg
 │ ├── reload.wav
 │ ├── swing.ogg
