@@ -8,21 +8,21 @@ Fog lights are used to illuminate the road directly in front of the vehicle, imp
 **Key Control:**
 - **J**: Turns the fog lights on or off.
 
-**Node Naming and material colors:**
+**Node(dummy) naming and material colors:**
 - **foglight_l / fogl_l**: Left Fog Light. **RGB material color numbers** : red (255), green (174) and blue (0).
 - **foglight_r / fogl_r**: Right Fog Light. **RGB material color numbers** : red (0), green (255) and blue (199).
 
 ### Reverse Lights
 Reverse lights activate when the vehicle is put into reverse gear, providing illumination behind the vehicle and signaling to other road users that the vehicle is moving backward. This feature is essential for safe reversing and parking.
 
-**Node Naming and material colors:**
+**Node(dummy) naming and material colors:**
 - **reversingl_l / revl_l**: Left Reverse Light. **RGB material color numbers** : red (255), green (173) and blue (0).
 - **reversingl_r / revl_r**: Right Reverse Light. **RGB material color numbers** : red (0), green (255) and blue (198).
 
 ### Brake Lights
 Brake lights illuminate when the vehicle’s brake pedal is pressed, alerting drivers behind to the vehicle's deceleration or stop. This feature helps maintain safe distances and avoid rear-end collisions.
 
-**Node Naming and material colors:**
+**Node(dummy) naming and material colors:**
 - **breaklight_l / breakl_l**: Left Brake Light. **RGB material color numbers** : red (184), green (255) and blue (0).
 - **breaklight_r / breakl_r**: Right Brake Light. **RGB material color numbers** : red (255), green (59) and blue (0).
 
