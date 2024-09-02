@@ -11,7 +11,7 @@ The turn signal feature introduces dynamic activation of vehicle lights, indicat
 - **X**: Activates both turn signal lights simultaneously.
 - **C**: Activates the right turn signal.
 
-## Node naming and material colors
+## Node(dummy) naming and material colors
 - **indicator_lf / turnl_lf** :  Left Front Indicator. **RGB material color numbers** : red (183), green (255) and blue (0).
 - **indicator_rf / turnl_rf** :  Right Front Indicator. **RGB material color numbers** : red (255), green (58) and blue (0).
 - **indicator_lm / turnl_lm** :  Left Middle Indicator. **RGB material color numbers** : red (182), green (255) and blue (0).
