@@ -76,6 +76,6 @@ With the siren materials and settings configured, all that's remaining is the co
 	}
 By following these steps, you can structure the JSON manifest correctly and add dummies to vehicle models, enabling the proper integration of the Emergency Lights Feature into the game.
 # Compatibility:
-ModelExtras supports .eml files from vehicles adapted for ImVehFT. Place the vehicle's .eml file in the ModelExtras\sirens folder. The file will be converted to JSON automatically.
+ModelExtras supports .eml files from vehicles adapted for ImVehFT. Place the vehicle's .eml file in the `ModelExtras\sirens` folder. The file will be converted to JSON automatically.
 ### Note
 * Shadows cast on the ground will not work with .eml files. If you are adapting a vehicle, always use the JSON method explained above.
