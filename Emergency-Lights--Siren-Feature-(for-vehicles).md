@@ -25,7 +25,7 @@ The state property is an integer read as a boolean (it will be changed to a bool
 The pattern property is an array of integers that represent milliseconds, leaving the array empty ([ ]) makes it a steady burn; the milliseconds does not stack, unlike IVF. They execute after each other.
 
 ### Type
-The type property inherited from ImVehFt, has 3 acceptable inputs: directional (IVF type 0), inversed-directional (IVF type 1), and non-directional (IVF type 4); you do not need to enter this property, as it will default to directional.
+The type property inherited from ImVehFt, has 3 acceptable inputs: directional (IVF type 0), inversed-directional (IVF type 1), and non-directional (IVF type 2); you do not need to enter this property, as it will default to directional.
 Use inversed-directional if you're modifying an ImVehFt configuration and it used to be IVF type 1; meaning inversed rotated (forwards becomes backward).
 
 ### Note
