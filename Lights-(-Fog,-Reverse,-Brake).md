@@ -45,6 +45,14 @@ Brake lights illuminate when the vehicle’s brake pedal is pressed, alerting dr
 
 - **Brake Lights**: Press the brake pedal to activate the brake lights, signaling to vehicles behind that you are slowing down or coming to a stop.
 
+### Flags ( Add only one to the end of the name )
+- **_fb** : Enable only when the front bumper is OK (not damaged)
+- **_rb** : Enable only when the rear bumper is OK (not damaged)
+- **_wl** : Enable only when the left wing is OK (not damaged)
+- **_wr** : Enable only when the right wing is OK (not damaged)
+
+(Applies to all of the light variants in this page)
+
 ### Compatibility
 
 These lighting features integrate seamlessly with both player and NPC vehicles, ensuring consistent and realistic behavior across the game. By providing important visual signals, fog lights, reverse lights, and brake lights contribute to a more immersive and safer driving experience.
