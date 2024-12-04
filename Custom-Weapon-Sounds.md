@@ -17,6 +17,7 @@ The Custom Weapon Sound Loader system enhances the audio experience in GTA San A
      - `reload`: Sound played when the weapon is being reloaded.
      - `swing`: Sound played when the weapon is swung (if applicable).
      - `hit`: Sound played when the weapon hits a target (if applicable).
+     - `projectile`: Sound played when a weapon projectile is fired (if applicable).
 
 ## Examples
 
