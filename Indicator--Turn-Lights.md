@@ -43,9 +43,9 @@ Example:
 ### Shadow Rotation [`rot:XXX`]<br/>
 Rotates the shadow texture to specified rotation value.
 
- - **0   -> Forward** <br/>
- - **90  -> Right**<br/>
- - **180 -> Backward**<br/>
+ - **0   -> Backward** <br/>
+ - **90  -> Left**<br/>
+ - **180 -> Forward**<br/>
  - **270 -> Right**<br/><br/>
 **Note: Anything between 0 & 360 is supported.**
 <br/><br/>
