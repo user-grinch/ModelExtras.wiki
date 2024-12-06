@@ -43,11 +43,9 @@ Example:
 ### Shadow Rotation [`rot:XXX`]<br/>
 Rotates the shadow texture to specified rotation value.
 
- - **0   -> Backward** <br/>
- - **90  -> Left**<br/>
- - **180 -> Forward**<br/>
- - **270 -> Right**<br/><br/>
-**Note: Anything between 0 & 360 is supported.**
+Each node has its own default rotation already set. Provide the offset amount (-45/+45) here.
+
+**Note: Anything between -360 to 360 is supported.**
 <br/><br/>
 
 ### Shadow Offset [`offset:XXX`]<br/>
