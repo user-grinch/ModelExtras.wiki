@@ -15,7 +15,7 @@
 - [RPM Meter](https://github.com/user-grinch/ModelExtras/wiki/RPM-Meter-(for-Vehicles))
 - [Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-(for-vehicles))
 - [Speedometer](https://github.com/user-grinch/ModelExtras/wiki/Speedometer-(for-Vehicles))
-- [Turn Lights](https://github.com/user-grinch/ModelExtras/wiki/Turn-Signal-Feature)
+- [Turn Lights](https://github.com/user-grinch/ModelExtras/wiki/Indicator--Turn-Lights/)
 - [Fog/Brake/Reverse Lights](https://github.com/user-grinch/ModelExtras/wiki/Lights-(-Fog,-Reverse,-Brake))
 - [Wheel Hubs](https://github.com/user-grinch/ModelExtras/wiki/Wheel-Hubs-(for-Vehicles))
 
