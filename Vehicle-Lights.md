@@ -1,21 +1,50 @@
-### Overview
+## Overview
 
-The turn signal feature introduces dynamic activation of vehicle lights, indicating the direction of intended turns or lane changes. It ensures that both player and NPC vehicles convey their intentions visually, contributing to a safer and more authentic driving experience.
+Indicator lights introduces dynamic activation of vehicle lights, indicating the direction of intended turns or lane changes. It ensures that both player and NPC vehicles convey their intentions visually, contributing to a safer and more authentic driving experience.
 
-### Key Controls
+## Variants
+### Indicator Lights
+Indicator lights introduces dynamic activation of vehicle lights, indicating the direction of intended turns or lane changes. It ensures that both player and NPC vehicles convey their intentions visually, contributing to a safer and more authentic driving experience.
 
+**Note: Both player & NPC vehicles are supported**
+
+### Fog Lights
+Fog lights are used to illuminate the road directly in front of the vehicle, improving visibility in foggy or low-visibility conditions. They can be toggled on or off manually by the player.
+
+### Reverse Lights
+Reverse lights activate when the vehicle is put into reverse gear, providing illumination behind the vehicle and signaling to other road users that the vehicle is moving backward. This feature is essential for safe reversing and parking.
+
+### Brake Lights
+Brake lights illuminate when the vehicle’s brake pedal is pressed, alerting drivers behind to the vehicle's deceleration or stop. This feature helps maintain safe distances and avoid rear-end collisions.
+
+## Key Controls
+
+### Indicator Lights
 - **Left Shift**: Turns off the turn signal lights.
 - **Z**: Activates the left turn signal.
 - **X**: Activates both turn signal lights simultaneously.
 - **C**: Activates the right turn signal.
+<br/><br/>
+### Misc
+- **J**: Toggles fog lights
+- **G**: Toggles long headlights 
 
-## Node(dummy) naming and material colors
-- **indicator_lf / turnl_lf** :  Left Front Indicator. **RGB material color numbers** : red (183), green (255) and blue (0).
-- **indicator_rf / turnl_rf** :  Right Front Indicator. **RGB material color numbers** : red (255), green (58) and blue (0).
-- **indicator_lm / turnl_lm** :  Left Middle Indicator. **RGB material color numbers** : red (182), green (255) and blue (0).
-- **indicator_rm / turnl_rm** :  Right Middle Indicator. **RGB material color numbers** : red (255), green (57) and blue (0).
-- **indicator_lr / turnl_lr** :  Left Rear Indicator. **RGB material color numbers** : red (181), green (255) and blue (0).
-- **indicator_rr / turnl_rr** :  Right Rear Indicator. **RGB material color numbers** : red (255), green (56) and blue (0).
+## Node(dummy) naming and material colors (RGB)
+- **indicator_lf / turnl_lf** :  Left Front Indicator. `Color: 183 255 0` 
+- **indicator_rf / turnl_rf** :  Right Front Indicator. `Color: 255 58 0`
+- **indicator_lm / turnl_lm** :  Left Middle Indicator. `Color: 182 255 0`
+- **indicator_rm / turnl_rm** :  Right Middle Indicator. `Color: 255 57 0`
+- **indicator_lr / turnl_lr** :  Left Rear Indicator. `Color: 181 255 0`
+- **indicator_rr / turnl_rr** :  Right Rear Indicator. `Color: 255 56 0`
+<br/><br/>
+- **foglight_l / fogl_l**: Left Fog Light. `Color: 255 174 0` 
+- **foglight_r / fogl_r**: Right Fog Light. `Color: 0 255 199`
+<br/><br/>
+- **reversingl_l / revl_l**: Left Reverse Light. `Color: 255 173 0` 
+- **reversingl_r / revl_r**: Right Reverse Light. `Color: 0 255 198` 
+<br/><br/>
+- **breaklight_l / breakl_l**: Left Brake Light. `Color: 184 255 0` 
+- **breaklight_r / breakl_r**: Right Brake Light. `Color: 255 59 0`
 
 ### Extra light textures
 - You can assign a different texture for indicator lights other than the vanilla `vehiclelights128` texture to your vehicle. It should be called `vehiclelights`. In order for it to light up, you should also have another texture called `vehiclelights_on` with the brighter image. This also applies to fog lights, brake lights, reverse lights, headlights and taillights.
