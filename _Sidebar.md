@@ -11,7 +11,7 @@
 - [Gear Meter](https://github.com/user-grinch/ModelExtras/wiki/Gear-Meter-(for-Vehicles))
 - [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/Gear-Switcher-(for-Bikes))
 - [Handlebar](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-Rotation-with-Wheel-(for-Bikes))
-- [Lights](https://github.com/user-grinch/ModelExtras/wiki/Lights-(-Fog,-Reverse,-Brake))
+- [Lights](https://github.com/user-grinch/ModelExtras/wiki/Vehicle-Lights)
 - [Odometer](https://github.com/user-grinch/ModelExtras/wiki/Odometer-(for-Vehicles))
 - [RPM Meter](https://github.com/user-grinch/ModelExtras/wiki/RPM-Meter-(for-Vehicles))
 - [Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-(for-vehicles))
