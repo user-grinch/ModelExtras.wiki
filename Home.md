@@ -1,5 +1,3 @@
-# ModelExtras - Enhancing San Andreas Models
-
 ## Overview
 Welcome to ModelExtras, a modification that adds additional functionality to San Andreas pedestrian, vehicle, and weapon models. This mod opens up new possibilities for customization and features, allowing you to take your gaming experience to the next level. Keep in mind that ModelExtras requires adaptation for proper functionality; pedestrian, vehicle, or weapon models need to be adjusted accordingly. Detailed instructions on adapting your models can be found in the sidebar.
 
