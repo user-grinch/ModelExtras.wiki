@@ -1,3 +1,5 @@
+# This section is incomplete. Consider helping to update it.
+
 # Introduction:
 The Emergency Lights Feature allows vehicles in the game to have customizable emergency, hazard, and steady burn lights. This documentation will guide you through the process of adapting vehicles to utilize this feature effectively.
 
