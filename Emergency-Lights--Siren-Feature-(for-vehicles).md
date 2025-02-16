@@ -47,7 +47,7 @@ You can put this line inside any corona or shadow property to apply properties o
 ---
 
 ## 2️⃣ **`size`**
-Defines the **size** of the corona or shadow.
+Defines the **size** of the corona or shadow. For comparison, a headlight corona is ~0.3.
 ```json
 "size": 1.5
 ```
@@ -133,7 +133,7 @@ Defines a sequence of **colors and timing** for dynamic siren effects.
 ---
 
 ## 8️⃣ **`pattern`**
-Defines a **timing pattern** for siren flashing or rotation.
+The pattern property is an array of integers that represent milliseconds, leaving the array empty ([ ]) makes it a steady burn; the milliseconds does not stack, unlike IVF. They execute after each other.
 
 ### 🔧 Behavior:
 - **Array of numbers** → Each number represents a **delay in milliseconds**.
@@ -143,16 +143,19 @@ Defines a **timing pattern** for siren flashing or rotation.
 ```json
 "pattern": [500, 500, 1000]
 ```
+If you have multiple sirens, make sure the total time specified in their patterns is the same. This ensures they synchronize and reset together after completing one cycle.
+
+When a pattern resets, the siren state also resets to its initial setting, regardless of where it was in the pattern. To prevent this, you can add a 0 millisecond stage at the end of the pattern. To clarify, if a state consists of a single interval in the pattern, it will continuously reset. Thus, each interval must be repeated at least twice. For instance, to toggle states every 500 milliseconds, the pattern would be [500, 500].
 
 ---
 
 ## 9️⃣ **`type`**
 Defines the **type** of siren (e.g., directional, non-directional, rotator).
 
-### 🔧 Allowed Values:
-- `"directional"` → Siren light is **directional**.
-- `"non-directional"` → Siren light is **omnidirectional**.
-- `"inversed-directional"` → Directional siren, but **inverted**.
+### 🔧 Allowed Values: (Defaults to `directional`)
+- `"directional"` → Siren light is **directional** `IVF type 0`
+- `"non-directional"` → Siren light is **omnidirectional** `IVF type 2` Can be seen from all angles.
+- `"inversed-directional"` → Directional siren, but **inverted** `IVF type 1`
 - `"rotator"` → Siren **rotates**. (Rotator type can have a special object called `rotator` defining more properties for that type)
 
 ### ✨ Example
@@ -210,6 +213,16 @@ A special property signaling if the model was **adapted from ImVehFt**. Added du
 "ImVehFt": true
 ```
 ---
+
+## **`Register Materials & Dummies`** 
+In order for a material to be recognized as a siren material,
+Red: `1-255` 
+Green `255` 
+Blue `255` 
+Texture: Name should start with `"siren"`. For example `sirenlight128` 
+
+In order for dummies to be recognized,
+They must begin with the name `"sirenX"`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have siren1, siren2, siren3...
 
 ## ✨ 1️⃣4️⃣ **`Complete Example`**
 ```json
