@@ -214,17 +214,17 @@ A special property signaling if the model was **adapted from ImVehFt**. Added du
 ```
 ---
 
-## **`Register Materials & Dummies`** 
+## 1️⃣4️⃣ **`Register Materials & Dummies`** 
 In order for a material to be recognized as a siren material,
-Red: `1-255` 
-Green `255` 
-Blue `255` 
-Texture: Name should start with `"siren"`. For example `sirenlight128` 
+Red: `1-255`<br/>
+Green `255` <br/>
+Blue `255` <br/>
+Texture: Name should start with `siren`. For example `sirenlight128` <br/>
 
-In order for dummies to be recognized,
-They must begin with the name `"sirenX"`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have siren1, siren2, siren3...
+In order for dummies to be recognized,<br/>
+They must begin with the name `sirenX`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have siren1, siren2, siren3...
 
-## ✨ 1️⃣4️⃣ **`Complete Example`**
+## 1️⃣5️⃣ **`Complete Example`**
 ```json
 {
     "references": {
