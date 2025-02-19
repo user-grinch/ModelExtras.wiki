@@ -21,7 +21,7 @@ Every model with a siren **must** be configured with a JSON manifest. Without a 
 
 ---
 
-# 🗂️ Register Materials & Dummies
+# 🗂️ *Register Materials & Dummies*
 In order for a material to be recognized as a siren material:
 
 🔴 Red: `1-255`<br/>
