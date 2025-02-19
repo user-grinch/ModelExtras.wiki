@@ -12,6 +12,25 @@ Every model with a siren **must** be configured with a JSON manifest. Without a 
 - The **first key** in the object is always the **default state**.
 - There is **no limit** to the number of states you can define.
 
+### 🔹 Key Controls
+- **H** or **CapsLock**: Turn on siren (and turn on from muted state).
+- **L**: Toggles muted siren on/off.
+- **R**: Switch siren state forwards.
+- **Shift**+**R**: Switch siren state backwards.
+- **Shift**: Clear turn lights.
+
+---
+
+## 🗂️ **`Register Materials & Dummies`** 
+In order for a material to be recognized as a siren material,
+🔴Red: `1-255`<br/>
+🟢Green `255` <br/>
+🔵Blue `255` <br/>
+Texture: Name should start with `siren`. For example `sirenlight128` <br/>
+
+In order for dummies to be recognized,<br/>
+They must begin with the name `sirenX`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have siren1, siren2, siren3...
+
 ---
 
 # 📜 JSON Configuration Guide
@@ -213,16 +232,6 @@ A special property signaling if the model was **adapted from ImVehFt**. Added du
 "ImVehFt": true
 ```
 ---
-
-## 1️⃣4️⃣ **`Register Materials & Dummies`** 
-In order for a material to be recognized as a siren material,
-Red: `1-255`<br/>
-Green `255` <br/>
-Blue `255` <br/>
-Texture: Name should start with `siren`. For example `sirenlight128` <br/>
-
-In order for dummies to be recognized,<br/>
-They must begin with the name `sirenX`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have siren1, siren2, siren3...
 
 ## 1️⃣5️⃣ **`Complete Example`**
 ```json
