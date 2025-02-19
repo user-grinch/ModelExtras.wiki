@@ -105,9 +105,9 @@ OR
 ---
 
 ## 6️⃣ **`state`**
-Defines the **initial state** of the siren (on/off).
+Defines the **initial state** of the siren (on/off). 1 will make it start ON, 0 will make it start OFF
 ```json
-"state": true
+"state": 1
 ```
 
 ---
