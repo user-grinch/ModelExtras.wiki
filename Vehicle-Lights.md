@@ -55,13 +55,15 @@ This variant is only available for backwards compatibility with ImVehFt adapted 
 
 Add these to the end of the node name.
 
-### Parameters support [`_prmRRGGBBXYZ`]<br/>
-- RR  red color values in HEX
-- GG  green color values in HEX
-- BB  blue color values in HEX
-- X  light type
-- Y  corona size
-- Z  shadow size
+### Parameters support: `_prmRRGGBBXYZ`<br/>
+If for some reason you still want to use this feature, change the dummy name to its shorter version to make sure it doesn't exceed 23 characters. The game will crash if you have any dummy or node with name more than that.
+
+- ###RR###  red color values in `HEX`
+- ###GG###  green color values in `HEX`
+- ###BB###  blue color values in `HEX`
+- ###X###  light type number. Existing types: LIGHT_TYPE_DIRECTIONAL=`0`, LIGHT_TYPE_DIRECTIONAL_INVERSED =`1`, LIGHT_TYPE_NON_DIRECTIONAL =`2`
+- ###Y###  corona size. Integer from `0` to `9`
+- ###Z###  shadow size Integer from `0` to `9`
 
 ## Configuration (Recommended)
 Add them as a child node to the root node.
