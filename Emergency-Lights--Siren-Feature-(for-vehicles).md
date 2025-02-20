@@ -186,7 +186,7 @@ Defines the **type** of siren (e.g., directional, non-directional, rotator).
     "time": 1000,
     "radius": 360,
     "direction": 0
-    "type: "linear" // These is two options "linear" & "ease"
+    "type": "linear" // These is two options "linear" & "ease"
   }
 ```
 
