@@ -179,13 +179,17 @@ Defines the **type** of siren (e.g., directional, non-directional, rotator).
 - `"inversed-directional"` → Directional siren, but **inverted** `IVF type 1`
 - `"rotator"` → Siren **rotates**. (Rotator type can have a special object called `rotator` defining more properties for that type)
 
+### Rotator Specific Params
+- `direction` → `clockwise (or 0)` `counter-clockwise (or 1)` `switch (or 2)`
+- `type` → `linear (or 0)` `ease (or 1)`
+
 ### ✨ Example
 ```json
   "type": "rotator",
   "rotator": {
     "time": 1000,
     "radius": 360,
-    "direction": 0
+    "direction": "clockwise"
     "type": "linear" // These is two options "linear" & "ease"
   }
 ```
