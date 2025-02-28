@@ -45,6 +45,10 @@ Brake lights illuminate when the vehicle’s brake pedal is pressed, alerting dr
 <br/><br/>
 - **breaklight_l / breakl_l**: Left Brake Light. `Color: 184 255 0` 
 - **breaklight_r / breakl_r**: Right Brake Light. `Color: 255 59 0`
+<br/><br/>
+- **light_day**: Day Light. `Color: 0 18 255`
+- **night_day**: Night Light. `Color: 0 16 255`
+- **allday_day**: All Day Light. `Color: 17 18 255`
 
 ### Extra light textures
 - You can assign a different texture for indicator lights other than the vanilla `vehiclelights128` texture to your vehicle. It should be called `vehiclelights`. In order for it to light up, you should also have another texture called `vehiclelights_on` with the brighter image. This also applies to fog lights, brake lights, reverse lights, headlights and taillights.
