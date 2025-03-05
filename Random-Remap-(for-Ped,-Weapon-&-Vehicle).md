@@ -1,4 +1,3 @@
-# 🎨 Randomized Texture Feature
 ## 📝 Overview
 This feature lets your model spawn with a random texture from a set of variations! 🎲✨
 For example, a chainsaw can appear in different colors or patterns each time you spawn it. 🪚🎨
