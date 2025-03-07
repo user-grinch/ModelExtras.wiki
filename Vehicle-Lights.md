@@ -103,7 +103,5 @@ Specifies which shadow texture should be used.
 - `1`: LIGHT_TYPE_DIRECTIONAL_INVERSED
 - `2`: LIGHT_TYPE_NON_DIRECTIONAL
 <br/><br/>
-### Corona Size - Unused [`corona_sz:X`]<br/>
-**10, 20, 30, 50, 100...**<br/><br/>
-### Shadow Size - Unused [`shdw_sz:X`]<br/>
-**10, 20, 30, 50, 100...**<br/><br/>
+### Corona Size - Unused [`corona_sz:X`] `Default 3` <br/>
+**1, 2, 3, 5...**<br/><br/> 
