@@ -75,6 +75,9 @@ Example:
 
 ![blender_khDhwcfrLf](https://github.com/user-attachments/assets/60be916a-65b4-4fa0-ba28-39c79f5e9fa0)
 
+### Color [`col:RRGGBB`]<br/>
+Corona & shadow color using hexvalues.
+
 ### Shadow Rotation [`rot:XXX`]<br/>
 Rotates the shadow texture to specified rotation value.
 
