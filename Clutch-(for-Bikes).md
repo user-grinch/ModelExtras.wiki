@@ -1,15 +1,41 @@
-![](https://i.ibb.co/3YNy2XD/clutch.png)<br/><br/>
-# Bike Gear Change Animation
 
-## Overview
+![how-a-typical-motorcycle-clutch-works](https://github.com/user-attachments/assets/f00585b7-84ab-4515-b252-7e6564037fd7)
+## Overview  
 
-During a bike gear change, a specific component is designed to rotate in the Z-axis. This animation effect is achieved by using a designated node with a specific nomenclature. Below are the instructions to implement the Bike Gear Change Animation.
+This feature **animates the clutch** when the bike changes gears, providing a more realistic riding experience. The clutch **rotates along the Z-axis** based on a specified rotation value.  
 
-## Node Naming Convention
+### **How It Works:**  
+- The animation is controlled by either:
+  1. **Node Naming Convention** (Basic method)  
+  2. **JSON Configuration** (Recommended for flexibility)  
 
-- Create a node with the following naming convention: `x_clutch_<your_rotation_value>`.
-  - Replace `<your_rotation_value>` with the actual rotation value that corresponds to the desired animation effect.
+---
 
-## Example
+## Method 1: Using Dummy Node Naming  
 
-Suppose you want to implement a bike gear change animation with a rotation value of 45 degrees. Your node should be named `x_clutch_45`. This specific naming convention ensures that the component associated with this node will rotate in the Z-axis during the bike gear change.
+To define the clutch rotation, create a **node** in your model with the following naming pattern:  
+
+📌 **Node Format:**  
+`x_clutch_<rotation_value>`
+📌 **Example:**  
+- `x_clutch_45` → Clutch **rotates 45 degrees** on the Z-axis when shifting gears.  
+
+This method works, but **for more flexibility**, use **Method 2 (JSON)**.  
+
+---
+
+## Method 2: Using JSON Configuration (Recommended)  
+
+Instead of renaming nodes manually, you can **configure the clutch animation via JSON**, allowing easier tuning and adjustments.  
+
+### **📂 JSON File Location & Structure**  
+
+📌 **Path:** `ModelExtras/data/<model_id>.json`  
+📌 **Example File:** `ModelExtras/data/522.json` *(for model ID 522)*  
+
+```json
+{
+    "Clutch": {
+        "Offset": 45.0
+    }
+}
