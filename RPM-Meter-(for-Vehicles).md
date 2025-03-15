@@ -35,6 +35,11 @@ Suppose you want to configure the RPM meter with a maximum RPM of 6000 and a rot
 By following these steps, you integrate the RPM Meter feature into your model, providing a simulated representation of the vehicle's RPM on the dashboard.
 ![](https://i.ibb.co/4gygx0D/68747470733a2f2f692e6962622e636f2f774a7a33774a372f73706565646f6d657465722e706e67.png)
 
+
+## JSON Configuration Method (Recommended)  
+
+Instead of renaming nodes manually, you can **configure the data via JSON**, allowing easier tuning and adjustments.  
+
 ### **📂 JSON File Location & Structure**  
 
 📌 **Path:** `ModelExtras/data/<model_id>.json`  
