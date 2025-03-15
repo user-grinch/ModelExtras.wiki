@@ -10,6 +10,7 @@ Brakes rotate based on the key pressed and the **configured rotation value** usi
 
 
 They're both similar in functionality but front brake rotates the frame dummies in Z axis where rear brake rotates in X axis.
+
 ---
 
 ## How to Use  
