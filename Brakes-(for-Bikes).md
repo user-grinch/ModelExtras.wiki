@@ -9,7 +9,7 @@ Brakes rotate based on the key pressed and the **configured rotation value** usi
 2. **JSON Configuration** (Recommended for flexibility)  
 
 
-They're both similar in functionality but front brake rotates the frame dummies in Z axis where rear brake rotates in X axis.
+They're both similar in functionality but front brake rotates the frame dummies in Z axis where rear brake rotates in X axis. Rotation is triggered based on brakes applied on the bike (or vehicle)
 
 ---
 
