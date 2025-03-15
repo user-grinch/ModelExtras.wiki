@@ -1,16 +1,39 @@
-## Overview
-Welcome to ModelExtras, a modification that adds additional functionality to San Andreas pedestrian, vehicle, and weapon models. This mod opens up new possibilities for customization and features, allowing you to take your gaming experience to the next level. Keep in mind that ModelExtras requires adaptation for proper functionality; pedestrian, vehicle, or weapon models need to be adjusted accordingly. Detailed instructions on adapting your models can be found in the sidebar.
+<p align="center">
+  <img src="https://github.com/user-grinch/ModelExtras/blob/main/resource/ModelExtras.png" width="400">
+</p>
 
-## Getting Started
-To make the most of ModelExtras, it's essential to follow specific guidelines:
+ModelExtras is a modification that adds extra functionality to pedestrian, vehicle, and weapon models in **GTA: San Andreas**. This mod enhances customization and introduces new features to improve your gaming experience.  
 
-1. **Adaptation Required:** ModelExtras does not work out of the box. Ensure that your pedestrian, vehicle, or weapon model is adapted to work correctly with the modification. Refer to the sidebar for detailed adaptation instructions.
+⚠ **Important:** To work correctly, ModelExtras requires model adaptation. Pedestrian, vehicle, and weapon models must be adjusted accordingly. Detailed adaptation instructions are available in the sidebar.  
 
-2. **Compatibility:** Models designed for EarShot, PedFunc, VehFunc, EnhFunc, and ImVehFt seamlessly integrate with ModelExtras. Feel free to mix and match these functionalities to create a customized and enhanced gaming experience.
+## Getting Started  
 
-3. **Node Name Limitation:** Be cautious of the node name limitation imposed by the game; it's crucial to keep your node names under 23 characters. Exceeding this limit may result in game crashes.
+Follow these key guidelines to use ModelExtras effectively:  
 
-## Sidebar Resources
-Explore the sidebar for detailed information on adapting your models, ensuring compatibility, and making the most of ModelExtras' features. Whether you're working on pedestrian, vehicle, or weapon models, you'll find valuable insights to enhance your modding experience.
+### 1. **Model Adaptation is Required**  
+ModelExtras **will not work by default**. You must adapt your pedestrian, vehicle, or weapon models for compatibility. See the sidebar for step-by-step adaptation instructions.  
 
-Happy Modding!
+### 2. **Compatible with Other Mods**  
+ModelExtras works with models designed for:  
+- **EarShot**  (Funtionality included in ModelExtras)
+- **PedFunc**  (Funtionality included in ModelExtras)
+- **VehFunc**  
+- **EnhFunc**  
+- **ImVehFt**  (Funtionality included in ModelExtras)
+- **AVS** (Funtionality included in ModelExtras)
+
+You can combine these mods for even more customization options.  
+
+### 3. **Node Name Limitations**  
+The game limits node names to **23 characters**. Exceeding this may cause crashes, so keep names short.  
+
+## Sidebar Resources  
+
+The sidebar includes detailed guides on:  
+✔ Adapting your models  
+✔ Ensuring compatibility  
+✔ Using ModelExtras to its full potential  
+
+Whether you're modifying pedestrians, vehicles, or weapons, these resources will help you get the best results.  
+
+**Happy Modding! 🎮**  
