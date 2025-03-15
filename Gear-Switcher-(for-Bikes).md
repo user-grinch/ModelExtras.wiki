@@ -1,19 +1,47 @@
-![](https://i.ibb.co/wzY9PBg/gear-lever.png)<br/><br/>
-# Vehicle Gear Lever Animation
+![](https://i.ibb.co/wzY9PBg/gear-lever.png)
 
-## Overview
+## 📋 Overview
+The gear lever animation system responds to vehicle gear changes by rotating the lever along the X-axis. You can implement this through two methods: using a specially named dummy or JSON configuration.
 
-The gear lever animation is designed to respond to vehicle gear changes by rotating in the X-axis. To facilitate this animation, follow the instructions below to adapt your dummy with the appropriate naming convention.
+## 🛣️ Method 1: Dummy Setup
+1. 📌 **Create a dummy** in your model with this naming pattern:
+   ```
+   x_gearlever_<angle>
+   ```
+   Where `<angle>` is the rotation value in degrees for the X-axis.
 
-## Dummy Naming Convention
+2. ✨ **Example:** For a gear lever that rotates 30 degrees, name the dummy `x_gearlever_30`.
 
-1. **Dummy Naming:**
-   - Create a dummy in your model and name it following the convention: `x_gearlever_<your_angle_here>`.
-   - Replace `<your_angle_here>` with the actual angle value representing the rotation in the X-axis.
+## 📄 Method 2: JSON Configuration
+1. 📁 **Create or update a JSON file** in the `ModelExtras/data` folder
+2. 🏷️ **Name the file** after your model's numeric ID (e.g., `522.json`)
+3. ✏️ **Add this structure** to your JSON file:
 
-## Example
+```json
+{
+  "GearLever": {
+    "Offset": 30.0
+  }
+}
+```
 
-Suppose you want to create a gear lever animation that rotates at an angle of 30 degrees in the X-axis. In this case, your dummy should be named `x_gearlever_30`. This specific naming convention ensures that the gear lever responds appropriately to the vehicle's gear changes, enhancing the overall realism of the animation.
+## 🚗 Visual Example
+The gear lever will rotate based on the specified angle when changing gears:
 
-![](https://i.ibb.co/Qv0ksRW/image.png) 
+![](https://i.ibb.co/Qv0ksRW/image.png)
 
+## 📂 Complete Implementation
+For a vehicle with model ID 522 (NRG-500):
+
+1. 📋 **Either:**
+   - Add a dummy named `x_gearlever_30` to your model
+   - **OR** create/update `ModelExtras/data/522.json` containing:
+     ```json
+     {
+       "GearLever": {
+         "Offset": 30.0
+       }
+     }
+     ```
+
+2. 🎮 When your vehicle changes gears, the gear lever will automatically rotate by the specified angle!
