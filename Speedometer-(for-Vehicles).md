@@ -46,6 +46,11 @@ To use kilometers per hour:
 
 By following these steps, you integrate the Speedometer feature into your model, providing a simulated representation of the vehicle's speed on the dashboard.
 
+
+## JSON Configuration Method (Recommended)  
+
+Instead of renaming nodes manually, you can **configure the data via JSON**, allowing easier tuning and adjustments.  
+
 ### **📂 JSON File Location & Structure**  
 
 📌 **Path:** `ModelExtras/data/<model_id>.json`  
