@@ -1,21 +1,30 @@
-# Custom Gear Change Sounds
+## 📋 Overview
+ModelExtras lets you add custom gear-changing sounds to your vehicle model through two simple methods: using special dummies or JSON configuration.
 
-## Overview
+## 🛣️ Method 1: Dummy Setup
+1. 📌 **Add a dummy** to your model with this naming pattern:
+   ```
+   x_gs_<sound_name>
+   ```
+   Where `<sound_name>` matches your audio file name (without extension).
 
-ModelExtras allows you to incorporate custom gear-changing sounds into your model. To enable this feature, you need to add a specific dummy to your model and ensure the correct directory structure for the sound files. Follow the steps below for seamless integration.
+2. ✨ **Example:** For a sound file named `engine_shift.wav`, create a dummy named `x_gs_engine_shift`.
 
-## Dummy Setup
+## 📄 Method 2: JSON Configuration
+1. 📁 **Create a JSON file** in the `ModelExtras/data` folder
+2. 🏷️ **Name the file** after your model's numeric ID (e.g., `522.json`) not the model name
+3. ✏️ **Add this structure** to your JSON file:
 
-1. **Dummy Naming:**
-   - Add a dummy to your model with the name `x_gs_<sound_name_without_extension>`.
-   - Replace `<sound_name_without_extension>` with the actual name of your gear-changing sound file without the extension.
+```json
+{
+  "GearSound": {
+    "Name": "engine_shift"
+  }
+}
+```
 
-## Sound File Directory
-
-1. **Create Directory:**
-   - Establish a directory structure within your project named `ModelExtras\audio`.
-   - Place your custom gear-changing sound file in this directory, ensuring it is in the .wav format.
-
+## 📂 File Organization
+1. 🔈 **Sound files** go here:
    ```
    Project Root
    ├── ModelExtras
@@ -23,18 +32,28 @@ ModelExtras allows you to incorporate custom gear-changing sounds into your mode
    │       └── your_sound_file.wav
    ```
 
-## Example
-
-Suppose you want to associate a custom gear-changing sound named `engine_shift.wav` with your model.
-
-1. Add a dummy to your model named `x_gs_engine_shift`.
-2. Create a directory structure:
-
+2. 📝 **JSON files** go here:
    ```
-   Game Root
+   Project Root
    ├── ModelExtras
-   │   └── audio
-   │       └── engine_shift.wav
+   │   └── data
+   │       └── 522.json
    ```
 
-By following these steps, you enable ModelExtras to play the specified custom gear-changing sound (`engine_shift.wav`) when triggered by the associated dummy (`x_gs_engine_shift`). This enhances the audio experience associated with gear changes in your model.
+## 🚗 Complete Example
+For a vehicle with model ID 522 (NRG-500):
+
+1. 🔊 **Sound file:** Place `engine_shift.wav` in `ModelExtras/audio/`
+
+2. 📋 **Either:**
+   - Add a dummy named `x_gs_engine_shift` to your model
+   - **OR** create `ModelExtras/data/522.json` containing:
+     ```json
+     {
+       "GearSound": {
+         "Name": "engine_shift"
+       }
+     }
+     ```
+
+3. 🎮 When your vehicle changes gears, ModelExtras will automatically play the custom sound!
