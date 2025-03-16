@@ -94,7 +94,7 @@ Instead of renaming nodes in the model, you can specify config values in a **JSO
             }
         },
 }
-
+```
 Here `YOUR_DUMMY_NAME` must be same as the model node/ dummy name (indicator_lr/ indicator_lf/ fogl_l/ revl_r etc).
 
 ### Color <br/>
