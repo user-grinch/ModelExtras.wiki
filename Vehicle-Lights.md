@@ -70,16 +70,41 @@ If for some reason you still want to use this feature, change the dummy name to 
 - Z:  shadow size Integer from `0` to `9`
 
 ## Configuration (Recommended)
-Add them as a child node to the root node.
-Example:
+Instead of renaming nodes in the model, you can specify config values in a **JSON file** stored inside `ModelExtras/data/`.  
 
-![blender_khDhwcfrLf](https://github.com/user-attachments/assets/60be916a-65b4-4fa0-ba28-39c79f5e9fa0)
+#### 📂 **File Location & Structure**  
 
-### Color [`col:RRGGBB`]<br/>
-Corona & shadow color using hexvalues.
+📌 **Path:** `ModelExtras/data/<model_id>.json`  
 
-### Shadow Rotation [`rot:XXX`]<br/>
-Rotates the shadow texture to specified rotation value.
+📌 **Example File:** `ModelExtras/data/522.json` *(for model ID 522)*  
+
+```json
+{
+    "YOUR_DUMMY_NAME": {
+            "Color": {
+                "R": 0,
+                "G": 255,
+                "B": 0
+            },
+            "CoronaSize": 0.5,
+            "Parent": "rear-bumper",
+            "Shadow": {
+                "Offset": 10,
+                "Rotation": 45
+            }
+        },
+}
+
+Here `YOUR_DUMMY_NAME` must be same as the model node/ dummy name (indicator_lr/ indicator_lf/ fogl_l/ revl_r etc).
+
+### Color <br/>
+Corona & shadow color `0-255`.
+
+### Shadow Offset<br/>
+Distance of shadow from the vehicle
+
+### Shadow Rotation<br/>
+Rotation offset for the light corona shadows
 
 Each node has its own default rotation already set. Provide the offset amount (-45/+45) here.
 
@@ -92,19 +117,18 @@ Offset of the shadow from car center.
 **10, 20, 30, 50, 100...**
 <br/><br/>
 
-### Detach Part [`part:XX`]<br/>
+### Parent<br/>
 This specifies which car part that light is attached to. It'll switch the light functionality off when that part is damaged/ detached.
-<br/>
-- `fb` : Enable only when the front bumper is OK (not damaged)
-- `rb` : Enable only when the rear bumper is OK (not damaged)
-- `wl` : Enable only when the left wing is OK (not damaged)
-- `wr` : Enable only when the right wing is OK (not damaged)
+Available values,
+* `front-left-wing`
+* `front-right-wing`
+* `rear-left-wing`
+* `rear-right-wing`
+* `wind-screen`
+* `front-bumper`
+* `rear-bumper`
 <br/><br/>
-### Light Type - Unused [`light_type:X`]<br/>
-Specifies which shadow texture should be used.
-- `0`: LIGHT_TYPE_DIRECTIONAL
-- `1`: LIGHT_TYPE_DIRECTIONAL_INVERSED
-- `2`: LIGHT_TYPE_NON_DIRECTIONAL
-<br/><br/>
-### Corona Size - Unused [`corona_sz:X`] `Default 3` <br/>
-**1, 2, 3, 5...**<br/><br/> 
+
+### Corona Size <br/>
+Size of the light corona
+**0.1, 0.2, 0.3, 0.5...**<br/><br/> 
