@@ -58,6 +58,10 @@ Brake lights engage when the vehicle slows down or stops, alerting drivers behin
 - **🔴 breaklight_l / breakl_l** → Left Brake Light `Color: 184 255 0`
 - **🔴 breaklight_r / breakl_r** → Right Brake Light `Color: 255 59 0`
 
+### 🚥 Side Lights
+- **⬅️ sidelight_l** → Left Side Light `Color: 255 200 1`
+- **➡️ sidelight_r** → Right Side Light `Color: 255 200 2`
+
 ### ☀️ Other Light Types
 - **🔆 light_day** → Day Light `Color: 0 18 255`
 - **🌙 night_day** → Night Light `Color: 0 16 255`
