@@ -18,7 +18,7 @@ Reverse lights activate when the vehicle is in reverse gear, illuminating the ar
 ### 🛑 Brake Lights
 Brake lights engage when the vehicle slows down or stops, alerting drivers behind and reducing the risk of rear-end collisions.
 
-## 🌟 STT Lights
+### 🌟 STT Lights
 
 STT (Stop-Tail-Turn) lights are multifunctional rear vehicle lights that act as brake lights, taillights, and turn indicators. They improve road safety by reducing the number of separate light elements needed while ensuring visibility under different driving conditions.
 
