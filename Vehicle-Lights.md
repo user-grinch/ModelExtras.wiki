@@ -2,8 +2,6 @@
 
 Indicator Lights introduce dynamic vehicle lighting, visually signaling turns and lane changes for both players and NPCs. This enhances road safety and realism by making vehicle intentions clearer.
 
----
-
 ## ✨ Variants
 
 ### 🔄 Indicator Lights
@@ -28,7 +26,6 @@ STT (Stop-Tail-Turn) lights are multifunctional rear vehicle lights that act as 
 - 🔴 **Stop Function**: Lights up at full brightness when braking.
 - 🟡 **Tail Function**: Stays dimly lit when headlights are on.
 - 🔀 **Turn Function**: Blinks at full brightness when turning.
----
 
 ## 🎮 Key Controls
 
@@ -42,7 +39,6 @@ STT (Stop-Tail-Turn) lights are multifunctional rear vehicle lights that act as 
 - ☁️ **J**: Toggles fog lights
 - 💡 **G**: Toggles long headlights
 
----
 
 ## 🏷️ Node (dummy) Naming & Material Colors (RGB)
 
@@ -70,7 +66,7 @@ STT (Stop-Tail-Turn) lights are multifunctional rear vehicle lights that act as 
 - **⬅️ sidelight_l** → Left Side Light `Color: 255 200 1`
 - **➡️ sidelight_r** → Right Side Light `Color: 255 200 2`
 
-## 🌟 STT Lights
+### 🌟 STT Lights
 - **⬅️ sttlight_l** → Left STT Light `Color: 255 200 3`
 - **➡️ sttlight_r** → Right STT Light `Color: 255 200 4`
 
@@ -79,15 +75,12 @@ STT (Stop-Tail-Turn) lights are multifunctional rear vehicle lights that act as 
 - **🌙 night_day** → Night Light `Color: 0 16 255`
 - **⏳ allday_day** → All Day Light `Color: 17 18 255`
 
----
-
 ## 🎨 Extra Light Textures
 You can assign a custom texture for indicator lights instead of the vanilla `vehiclelights128`. 
 - ✅ **Custom texture:** `vehiclelights`
 - ✅ **Brighter variant:** `vehiclelights_on`
 - 🛠️ **Also applies to:** Fog lights, brake lights, reverse lights, headlights, taillights.
 
----
 
 ## ⚙️ Configuration (Legacy)
 **🚨 This method is for compatibility with older ImVehFt-adapted vehicles.**
@@ -104,7 +97,6 @@ Prefer switching to the recommended method for better features and stability.
 🔹 **Y**: Corona size (`0-9`)  
 🔹 **Z**: Shadow size (`0-9`)  
 
----
 
 ## ⚙️ Configuration (Recommended)
 Instead of renaming nodes in the model, use a **JSON file** stored in `ModelExtras/data/`.
@@ -151,5 +143,3 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 ### 🔆 Corona Size
 Defines the size of the light corona. 
 📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
-
----
