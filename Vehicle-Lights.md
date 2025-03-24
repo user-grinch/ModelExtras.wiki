@@ -20,6 +20,14 @@ Reverse lights activate when the vehicle is in reverse gear, illuminating the ar
 ### 🛑 Brake Lights
 Brake lights engage when the vehicle slows down or stops, alerting drivers behind and reducing the risk of rear-end collisions.
 
+## 🌟 STT Lights
+
+STT (Stop-Tail-Turn) lights are multifunctional rear vehicle lights that act as brake lights, taillights, and turn indicators. They improve road safety by reducing the number of separate light elements needed while ensuring visibility under different driving conditions.
+
+### 📃 Features
+- 🔴 **Stop Function**: Lights up at full brightness when braking.
+- 🟡 **Tail Function**: Stays dimly lit when headlights are on.
+- 🔀 **Turn Function**: Blinks at full brightness when turning.
 ---
 
 ## 🎮 Key Controls
@@ -61,6 +69,10 @@ Brake lights engage when the vehicle slows down or stops, alerting drivers behin
 ### 🚥 Side Lights
 - **⬅️ sidelight_l** → Left Side Light `Color: 255 200 1`
 - **➡️ sidelight_r** → Right Side Light `Color: 255 200 2`
+
+## 🌟 STT Lights
+- **⬅️ sttlight_l** → Left STT Light `Color: 255 200 3`
+- **➡️ sttlight_r** → Right STT Light `Color: 255 200 4`
 
 ### ☀️ Other Light Types
 - **🔆 light_day** → Day Light `Color: 0 18 255`
