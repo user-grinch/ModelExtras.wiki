@@ -1,37 +1,37 @@
-## Overview
+## 🔧 Overview  
+**Wheel hubs** are essential components that **connect wheels to the axle**, allowing smooth rotation and supporting the vehicle’s weight. They also house **bearings** for free wheel movement and integrate with the **braking system** for effective stopping power. 🚗💨  
 
-Wheel hubs in vehicles are central components that connect the wheels to the axle, enabling smooth rotation and supporting the vehicle's weight. They house bearings that allow the wheels to spin freely while also integrating with the braking system for effective stopping power.
+## ⚙️ Setup  
+**ImVehFt** supports **up to six** types of wheel hubs. Each hub must be correctly attached to its respective wheel:  
 
-## Setup
+🔹 **Right Side:**  
+   - 🛞 **Front:** `wheel_RF_dummy` → `hub_rf`  
+   - 🛞 **Middle:** `wheel_RM_dummy` → `hub_rm`  
+   - 🛞 **Rear:** `wheel_RR_dummy` → `hub_rb`  
 
-ImVehFt supports up to six types of wheel hubs. Each hub should be attached to its respective wheel:
+🔹 **Left Side:**  
+   - 🛞 **Front:** `wheel_LF_dummy` → `hub_lf`  
+   - 🛞 **Middle:** `wheel_LM_dummy` → `hub_lm`  
+   - 🛞 **Rear:** `wheel_LR_dummy` → `hub_lb`  
 
-- **wheel_RF_dummy** (Right Front) → **hub_rf**
-- **wheel_RM_dummy** (Right Middle) → **hub_rm**
-- **wheel_RR_dummy** (Right Rear) → **hub_rb**
-- **wheel_LF_dummy** (Left Front) → **hub_lf**
-- **wheel_LM_dummy** (Left Middle) → **hub_lm**
-- **wheel_LR_dummy** (Left Rear) → **hub_lb**
+## 📌 Component Naming & Structure  
+Each **hub** should be a **separate component** and **must not** be placed inside the brake pads dummy.  
 
-### Component Naming & Structure
-
-#### Correct Structure
-Each hub should be a standalone component and does not need to be placed inside the brake pads dummy.
-
-**Before:**
+✅ **Correct Structure:**  
+```
+main
+ ├─ hub_xx
+```
+❌ **Incorrect Structure:**  
 ```
 main
  ├─ hub_xx
  │   ├─ bp_xx
 ```
-**Now:**
-```
-main
- ├─ hub_xx
-```
 
-### Special Cases
-- **Bikes:** Use the following components:
-  - **hub_rf** (Front hub)
-  - **hub_rb** (Rear hub)
+## 🚴 Special Cases (Bikes)  
+For **bikes**, use these specific hubs:  
+   - **Front Hub:** `hub_rf`  
+   - **Rear Hub:** `hub_rb`  
 
+Now your wheels will be **properly aligned and functioning** in-game! 🏁🔥
