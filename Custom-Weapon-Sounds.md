@@ -1,46 +1,50 @@
-## Overview
+## 🔫 Overview  
+The **Custom Weapon Sound Loader** enhances the **audio experience** in GTA San Andreas by allowing **custom weapon sounds**. 🔥 It loads sounds from the **`ModelExtras/audio/weapon`** directory and **supports newly added weapons** seamlessly. 🎵🔉  
 
-The Custom Weapon Sound Loader system enhances the audio experience in GTA San Andreas by allowing to customize weapon sounds. This system loads sounds from the `ModelExtras/audio/weapon` directory and supports newly added weapons seamlessly.
+## 📂 Setup  
 
-## Setup
+### 1️⃣ **Directory Structure**  
+📁 Navigate to **`ModelExtras/audio/weapon`** in your GTA SA directory.  
+📌 **Create a subdirectory for each weapon** you wish to customize.  
+🔹 The **subdirectory name must match** the weapon's name in `WEAPON.DAT` or in the `.txt` file (if added via modloader without replacing).  
 
-1. **Directory Structure:**
-   - Navigate to `ModelExtras/audio/weapon` in your GTA SA directory.
-   - Create a subdirectory for each weapon you wish to customize. The name of each subdirectory should match the name of the weapon present in `WEAPON.DAT` or in the .txt file if it was added without replacing via modloader..
+### 2️⃣ **Supported Audio Formats**  
+✅ **`.ogg` and `.wav`** are the supported formats.  
 
-2. **Supported Audio Formats:**
-   - Supported formats for audio files are `.ogg` and `.wav`.
+### 3️⃣ **Sound Files**  
+Each weapon folder should contain these files:  
+🎯 `shoot.ogg` → **Sound played when the weapon fires**  
+🔄 `reload.wav` → **Sound played when reloading**  
+⚔️ `swing.ogg` → **Sound played when swung (if applicable)**  
+💥 `hit.wav` → **Sound played on impact (if applicable)**  
+🚀 `projectile.ogg` → **Sound for projectiles (if applicable)**  
 
-3. **Sound Files:**
-   - Inside each weapon's subdirectory, place the following audio files:
-     - `shoot`: Sound played when the weapon fires.
-     - `reload`: Sound played when the weapon is being reloaded.
-     - `swing`: Sound played when the weapon is swung (if applicable).
-     - `hit`: Sound played when the weapon hits a target (if applicable).
-     - `projectile`: Sound played when a weapon projectile is fired (if applicable).
+## 📌 Examples  
 
-## Examples
-
-1. Suppose you have customized sounds for a weapon added without replacing named "sniper_rifle2":
-
-- Navigate to `ModelExtras/audio/weapon` and create a directory named `sniper_rifle2`.
-- Inside `sniper_rifle2`, place the following files:
+### 🟢 **Custom Sound for a New Weapon (e.g., "sniper_rifle2")**  
+1️⃣ Navigate to **`ModelExtras/audio/weapon`**  
+2️⃣ Create a folder named **`sniper_rifle2`**  
+3️⃣ Add the sound files inside:  
 ```
-├── sniper_rifle2
-│ ├── shoot.ogg
-│ ├── reload.wav
-│ ├── swing.ogg
-│ ├── hit.wav
+📁 ModelExtras/audio/weapon/sniper_rifle2
+   ├── shoot.ogg
+   ├── reload.wav
+   ├── swing.ogg
+   ├── hit.wav
 ```
 
-2. Suppose you have customized sounds for a "AK47" vanilla weapon:
+### 🔵 **Custom Sound for a Vanilla Weapon (e.g., "AK47")**  
+1️⃣ Navigate to **`ModelExtras/audio/weapon`**  
+2️⃣ Create a folder named **`AK47`**  
+3️⃣ Add the sound files inside:  
+```
+📁 ModelExtras/audio/weapon/AK47
+   ├── shoot.ogg
+   ├── reload.wav
+   ├── swing.ogg
+   ├── hit.wav
+```
 
-- Navigate to `ModelExtras/audio/weapon` and create a directory named `AK47`.
-- Inside `AK47`, place the following files:
-```
-├── AK47
-│ ├── shoot.ogg
-│ ├── reload.wav
-│ ├── swing.ogg
-│ ├── hit.wav
-```
+Note: The folder name must match the weapon name inside `weapon.dat` file
+
+Now your weapons will have **custom sounds**, making the game more immersive! 🔊💥🔥
