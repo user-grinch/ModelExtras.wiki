@@ -20,12 +20,12 @@ Brake lights engage when the vehicle slows down or stops, alerting drivers behin
 
 ### 🌟 STT Lights
 
-STT (Stop-Tail-Turn) lights are multifunctional rear vehicle lights that act as brake lights, taillights, and turn indicators. They improve road safety by reducing the number of separate light elements needed while ensuring visibility under different driving conditions.
+STT (Stop-Tail-Turn) lights are multifunctional rear lights that combine brake lights, tail lights, and turn signals into a single unit. This system was widely used in American vehicles from the 1950s to the 1980s, especially in classic sedans, muscle cars, and pickups — making it ideal for retro-inspired cars in GTA San Andreas.
 
-### 📃 Features
-- 🔴 **Stop Function**: Lights up at full brightness when braking.
-- 🟡 **Tail Function**: Stays dimly lit when headlights are on.
-- 🔀 **Turn Function**: Blinks at full brightness when turning.
+### 📃 How it works
+- 🔴 **Stop Function**: The light activates at full brightness when the brake pedal is pressed. (material + corona).
+- 🟡 **Tail Function**: The light stays on when the lights are turned on, providing rear visibility at night. (material + corona).
+- 🔀 **Turn Function**: The same light flashes on and off when the turn signals are active. (material + corona, At night, this light is never dim while braking or turning, only corona blinks).
 
 ## 🎮 Key Controls
 
