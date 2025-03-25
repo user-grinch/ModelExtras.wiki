@@ -1,40 +1,41 @@
-## Overview  
+# 🏍️ Bike Brake System  
 
-This feature enables **realistic, functional brakes** for bike models, allowing separate control of:  
-- **Front brakes** (hand brake key)  
-- **Rear brakes** (brake pedal key)  
+## 🔹 Overview  
 
-Brakes rotate based on the key pressed and the **configured rotation value** using either:  
-1. **Dummy Object Names** (Basic method)  
-2. **JSON Configuration** (Recommended for flexibility)  
+This feature enables **realistic, functional brakes** for **bike models**, allowing separate control of:  
+- **Front brakes** → Controlled by the **hand brake key**  
+- **Rear brakes** → Controlled by the **brake pedal key**  
 
+Each brake rotates a specific part of the bike based on the applied brake and a **configured rotation value**. You can set this rotation using:  
+1. **Dummy Object Names** → A quick but basic method.  
+2. **JSON Configuration** → A more **flexible and recommended approach**.  
 
-They're both similar in functionality but front brake rotates the frame dummies in Z axis where rear brake rotates in X axis. Rotation is triggered based on brakes applied on the bike (or vehicle)
-
----
-
-## How to Use  
-
-### **Method 1: Using Dummy Objects**  
-
-1. **Create two dummy objects** in your bike model:  
-   - `x_fbrake_<rotation_value>` (e.g., `x_fbrake_90` for a 90° front brake rotation)  
-   - `x_rbrake_<rotation_value>` (e.g., `x_rbrake_45` for a 45° rear brake rotation)  
-2. **Attach brake components** (calipers, discs, pads) to the corresponding dummy objects.  
-3. **Save the model** and use it in the game.  
+### 🔄 How Brakes Work  
+- **Front Brake (`x_fbrake`)** → Rotates the **frame dummies along the Z-axis**.  
+- **Rear Brake (`x_rbrake`)** → Rotates the **frame dummies along the X-axis**.  
+- Rotation **activates dynamically** based on brake input.  
 
 ---
 
-### **Method 2: Using JSON Configuration (Recommended)**  
+## 🛠️ How to Set Up  
 
-Instead of renaming nodes in the model, you can specify brake rotation values in a **JSON file** stored inside `ModelExtras/data/`.  
+### 🔹 **Method 1: Using Dummy Objects (Basic Setup)**  
+1. **Add two dummy objects** inside your bike model:  
+   - `x_fbrake_<rotation_value>` → _(e.g., `x_fbrake_90` for a 90° front brake rotation)_  
+   - `x_rbrake_<rotation_value>` → _(e.g., `x_rbrake_45` for a 45° rear brake rotation)_  
+2. **Attach brake components** (calipers, discs, pads) to these dummies.  
+3. **Save your model** and test in-game.  
 
-#### 📂 **File Location & Structure**  
+---
 
+### 🔹 **Method 2: Using JSON Configuration (Recommended)**  
+Instead of renaming dummies, you can define brake rotation values **via a JSON file** inside `ModelExtras/data/`.  
+
+#### 📂 **File Location & Naming**  
 📌 **Path:** `ModelExtras/data/<model_id>.json`  
+📌 **Example File:** `ModelExtras/data/522.json` _(for model ID 522)_  
 
-📌 **Example File:** `ModelExtras/data/522.json` *(for model ID 522)*  
-
+#### 📝 **Example JSON Configuration**  
 ```json
 {
     "FrontBrake": {
@@ -44,3 +45,19 @@ Instead of renaming nodes in the model, you can specify brake rotation values in
         "MaxRotation": 45.0
     }
 }
+```  
+
+### ✅ **Advantages of JSON Configuration**  
+✔ **More control** → Adjust rotation values without modifying model files.  
+✔ **Easier tuning** → Fine-tune brake behavior without re-exporting models.  
+✔ **Flexible updates** → Supports different bikes with unique brake settings.  
+
+---
+
+## 🎮 Expected Behavior  
+
+### **In-Game Controls:**  
+🔹 Press **hand brake** (Space) → Front brake applies **(Z-axis rotation)**  
+🔹 Press **brake pedal** (Back Button) → Rear brake applies **(X-axis rotation)**  
+
+This setup allows for **realistic braking physics**, enhancing the gameplay experience. 🚀
