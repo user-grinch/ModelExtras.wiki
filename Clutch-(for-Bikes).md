@@ -1,3 +1,6 @@
+
+![423014584-f00585b7-84ab-4515-b252-7e6564037fd7](https://github.com/user-attachments/assets/8a31f1e4-ae38-4747-823e-884d1cc7632c)
+
 ## 🚲 Overview  
 
 This feature **animates the clutch** when the bike changes gears, offering a more realistic **riding experience**. The clutch **rotates along the Z-axis** based on a specified rotation value. This animation adds dynamic behavior to the clutch during gear shifts, enhancing the immersion.
