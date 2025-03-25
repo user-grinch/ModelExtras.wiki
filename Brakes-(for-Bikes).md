@@ -15,8 +15,6 @@ Each brake rotates a specific part of the bike based on the applied brake and a 
 - **Rear Brake (`x_rbrake`)** → Rotates the **frame dummies along the X-axis**.  
 - Rotation **activates dynamically** based on brake input.  
 
----
-
 ## 🛠️ How to Set Up  
 You can define brake rotation values **via a JSON file** inside `ModelExtras/data/`.  
 
