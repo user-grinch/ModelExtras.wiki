@@ -132,7 +132,7 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
     }
 }
 ```
-📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`).
+📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`). It must be the same name that exists in the model. If there is a `_prim` parameter in the dummy name, it should be ignored. Json will override it.
 
 ### 🎨 Color 
 Defines corona & shadow colors (`0-255`).
