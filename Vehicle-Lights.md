@@ -103,11 +103,9 @@ Instead of renaming nodes in the model, use a **JSON file** stored in `ModelExtr
 
 ### 📂 **File Location & Structure**
 
-📌 **Path:** `ModelExtras/data/<model_id>.json`
+📌 **Path:** `ModelExtras/data/<FILENAME>.json`
 
-📌 **Example File:** `ModelExtras/data/FILENAME.json`
-
-Both model & modelname are valid FILENAME. `602.json` or `alpha.json` both are valid (`602` is the model index for the vehicle 'alpha`). 
+Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are valid (`602` is the model index for the vehicle 'alpha`). 
 <br/>**It is recommended to use modelnames instead of model index to avoid ID issues with other mods**
 
 
