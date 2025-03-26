@@ -16,7 +16,7 @@ Fog lights improve visibility in foggy or low-light conditions by illuminating t
 Reverse lights activate when the vehicle is in reverse gear, illuminating the area behind the vehicle and signaling other drivers.
 
 ### 🛑 Brake Lights
-Brake lights engage when the vehicle slows down or stops, alerting drivers behind and reducing the risk of rear-end collisions.
+Brake lights engage when the vehicle slows down or stops, alerting drivers behind and reducing the risk of rear-end collisions. This is recommended if the vehicle has a separate mesh for brake lights. If the vehicle uses the same mesh for both taillights and brakelights, this function will not be needed; the game will run as vanilla.
 
 ### 🌟 STT Lights
 
@@ -26,6 +26,18 @@ STT (Stop-Tail-Turn) lights are multifunctional rear lights that combine brake l
 - 🔴 **Stop Function**: The light activates at full brightness when the brake pedal is pressed. (material + corona).
 - 🟡 **Tail Function**: The light stays on when the lights are turned on, providing rear visibility at night. (material + corona).
 - 🔀 **Turn Function**: The same light flashes on and off when the turn signals are active. (material + corona, At night, this light is never dim while braking or turning, only corona blinks).
+
+### 🚥 Side Lights
+
+Side lights work as side lights for vehicles bodies, often used on trucks and trailers. They turn on automatically at night, just like the "light_night" dummy, but they have projections to the sides, respectively.
+
+### ☀️ Other Light Types
+
+They turn on according to the times indicated by their respective dummies, working automatically.
+- **light_day**: will remain on only during the day and will turn off at night.
+- **light_night**: will remain on during the night and will be off during the day.
+- **light_allday**: will always be on, regardless of the time.
+
 
 ## 🎮 Key Controls
 
@@ -72,8 +84,8 @@ STT (Stop-Tail-Turn) lights are multifunctional rear lights that combine brake l
 
 ### ☀️ Other Light Types
 - **🔆 light_day** → Day Light `Color: 0 18 255`
-- **🌙 night_day** → Night Light `Color: 0 16 255`
-- **⏳ allday_day** → All Day Light `Color: 17 18 255`
+- **🌙 light_night** → Night Light `Color: 0 16 255`
+- **⏳ light_allday** → All Day Light `Color: 17 18 255`
 
 ## 🎨 Extra Light Textures
 You can assign a custom texture for indicator lights instead of the vanilla `vehiclelights128`. 
