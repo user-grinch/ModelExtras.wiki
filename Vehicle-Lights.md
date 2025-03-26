@@ -144,7 +144,7 @@ Defines the size of the light corona.
 ### 🔃​ Type
 Sets the corona viewing direction. Supported types: 
 - `directional`: Default view of the dummy corona.
-- `inversed-directional`: Reverse corona display. Will light in the opposite direction to default.
+- `Inversed`: Reverse corona display. Will light in the opposite direction to default.
 - `non-directional`: It will be visible from all angles
 
 ### 📍 Parent
