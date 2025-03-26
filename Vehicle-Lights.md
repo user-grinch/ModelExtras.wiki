@@ -138,7 +138,7 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
 Defines corona & shadow colors (`0-255`).
 
 ### 🔆 Corona Size
-Defines the size of the light corona. </br>
+Defines the size of the light corona. 
 📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
 
 ### 🔃​ Type
