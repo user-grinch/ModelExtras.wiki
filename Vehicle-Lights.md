@@ -94,7 +94,7 @@ You can assign a custom texture for indicator lights instead of the vanilla `veh
 - 🛠️ **Also applies to:** Fog lights, brake lights, reverse lights, headlights, taillights.
 
 
-## ⚙️ Configuration (Legacy)
+## ⚙️ Configuration `_prm` (Legacy)
 **🚨 This method is for compatibility with older ImVehFt-adapted vehicles.**
 Prefer switching to the recommended method for better features and stability.
 
