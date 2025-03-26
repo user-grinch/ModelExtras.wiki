@@ -1,6 +1,6 @@
 ## 🚗 Overview  
 
-The **IVF Carcols** file (`.ivfc` extension) is used to define **custom vehicle color variations** in *GTA: San Andreas* when using **ModelExtras**. It allows separate color configurations **independent** of `carcols.dat`. 
+The **IVF Carcols** file (`.ivfc` extension) is used to define **custom vehicle color variations** in *GTA: San Andreas* when using **ModelExtras**. It allows separate color configurations **independent** of `carcols.dat`. <br>
 You can open it with any notepad. The file can have any name (it is preferable to name it with the name of the vehicle model, for better organization), but the `.ivfc` extension is mandatory.
 
 ## 📂 File Structure  
