@@ -137,12 +137,15 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
 ### 🎨 Color 
 Defines corona & shadow colors (`0-255`).
 
-### ⚫ Shadow Offset
-Determines shadow distance from the vehicle.
+### 🔆 Corona Size
+Defines the size of the light corona. 
+📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
 
-### 🔄 Shadow Rotation
-Offsets shadow rotation. Default rotation is already set.
-📌 **Supports values from `-360` to `360`**
+### 🔃​ Type
+Sets the corona viewing direction. Supported types: 
+- `directional`: Default view of the dummy corona.
+- `inversed-directional`: Reverse corona display. Will light in the opposite direction to default.
+- `non-directional`: It will be visible from all angles
 
 ### 📍 Parent
 Specifies the car part the light is attached to. If the part is damaged or detached, the light will turn off.
@@ -154,6 +157,8 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 - `front-bumper`
 - `rear-bumper`
 
-### 🔆 Corona Size
-Defines the size of the light corona. 
-📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
+### ⚫ Shadow 
+- `Offset`: Determines shadow distance from the vehicle.
+- `Rotation`:Offsets shadow rotation. Default rotation is already set. Supports values from `-360` to `360`.
+
+
