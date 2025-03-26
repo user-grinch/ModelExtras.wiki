@@ -33,9 +33,16 @@ Texture: Name should start with `siren`. For example `sirenlight128` <br/>
 In order for dummies to be recognized,<br/>
 They must begin with the name `sirenX`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have siren1, siren2, siren3...
 
----
 
 # 📜 JSON Configuration Guide
+
+## 📂 **File Location & Structure**
+
+📌 **Path:** `ModelExtras/data/sirens/<FILENAME>.json`
+
+Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are valid (`602` is the model index for the vehicle 'alpha`). 
+<br/>**It is recommended to use modelnames instead of model index to avoid ID issues with other mods**
+
 
 ## 1️⃣ **`references`**
 Used to reference predefined configurations or templates stored elsewhere in the JSON. This allows for **reusability** and **modularity** in siren configurations.
