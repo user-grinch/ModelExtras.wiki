@@ -21,11 +21,9 @@ Brake lights engage when the vehicle slows down or stops, alerting drivers behin
 ### 📛 NA Brake Lights
 NA brake lights introduce a feature where brake lights blink along with indicators, enhancing visibility and signaling intentions more clearly. This is useful for emergency braking scenarios and motorcycles where indicator and brake lights are combined.
 
-🔸 If indicators are on while braking, the respective brake light will blink in sync with the indicator.
-
-🔸 The opposite brake light remains steady, ensuring clear distinction between braking and turning.
-
-🔸 Particularly useful for vehicles with combined brake and turn signals.
+🔸 If indicators are on while braking, the respective brake light will blink in sync with the indicator.<br/>
+🔸 The opposite brake light remains steady, ensuring clear distinction between braking and turning.<br/>
+🔸 Particularly useful for vehicles with combined brake and turn signals.<br/>
 
 ### 🌟 STT Lights
 
