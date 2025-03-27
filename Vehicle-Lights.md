@@ -124,7 +124,7 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
 ```json
 {
     "YOUR_DUMMY_NAME": {
-        "Color": { "R": 0, "G": 255, "B": 0 },
+        "Color": { "R": 0, "G": 255, "B": 0, "A": 200 },
         "CoronaSize": 0.5,
         "Type": "directional",
         "Parent": "rear-bumper",
