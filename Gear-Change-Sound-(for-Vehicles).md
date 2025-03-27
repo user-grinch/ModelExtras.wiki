@@ -11,8 +11,8 @@ ModelExtras lets you add custom gear-changing sounds to your vehicle model throu
 2. ✨ **Example:** For a sound file named `engine_shift.wav`, create a dummy named `x_gs_engine_shift`.
 
 ## 📄 Method 2: JSON Configuration
-1. 📁 **Create a JSON file** in the `ModelExtras/data` folder
-2. 🏷️ **Name the file** after your model's numeric ID (e.g., `522.json`) not the model name
+1. 📁 **Create or edit a JSON file** in the `ModelExtras/data` folder
+2. 🏷️ **Name the file** after your model's numeric ID (e.g., `522.json`) or with model's name (e.g., `nrg500.json`).
 3. ✏️ **Add this structure** to your JSON file:
 
 ```json
