@@ -4,13 +4,13 @@
 
 
 # Vehicles
-- [Brakes](https://github.com/user-grinch/ModelExtras/wiki/Brakes-(for-Bikes))
-- [Chains](https://github.com/user-grinch/ModelExtras/wiki/Chains-(for-Vehicles))
-- [Clutch](https://github.com/user-grinch/ModelExtras/wiki/Clutch-(for-Bikes))
-- [Gear Change Sound](https://github.com/user-grinch/ModelExtras/wiki/Gear-Change-Sound-(for-Vehicles))
-- [Gear Meter](https://github.com/user-grinch/ModelExtras/wiki/Gear-Meter-(for-Vehicles))
+- [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/Brakes-(for-Bikes))
+- [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/Clutch-(for-Bikes))
 - [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/Gear-Switcher-(for-Bikes))
 - [Handlebar](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-Rotation-with-Wheel-(for-Bikes))
+- [Chains](https://github.com/user-grinch/ModelExtras/wiki/Chains-(for-Vehicles))
+- [Gear Change Sound](https://github.com/user-grinch/ModelExtras/wiki/Gear-Change-Sound-(for-Vehicles))
+- [Gear Meter](https://github.com/user-grinch/ModelExtras/wiki/Gear-Meter-(for-Vehicles))
 - [IVF Carcols](https://github.com/user-grinch/ModelExtras/wiki/IVF-Carcols-(Per-vehicle-carcols))
 - [Lights](https://github.com/user-grinch/ModelExtras/wiki/Vehicle-Lights)
 - [Odometer](https://github.com/user-grinch/ModelExtras/wiki/Odometer-(for-Vehicles))
