@@ -16,16 +16,16 @@ ModelExtras **will not work by default**. You must adapt your pedestrian, vehicl
 ### 2. **Compatible with Other Mods**  
 ModelExtras works with models designed for:  
 - **EarShot**  (Funtionality included in ModelExtras)
-- **PedFunc**  (Funtionality included in ModelExtras)
-- **VehFunc**  
-- **EnhFunc**  
+- **PedFuncs**  (Funtionality included in ModelExtras)
+- **VehFuncs**  
+- **EnhFuncs**  
 - **ImVehFt**  (Funtionality included in ModelExtras)
 - **AVS** (Funtionality included in ModelExtras)
 
 You can combine these mods for even more customization options.  
 
 ### 3. **Node Name Limitations**  
-The game limits node names to **23 characters**. Exceeding this may cause crashes, so keep names short.  
+The game limits node names to **24 characters**. Exceeding this may cause crashes, so keep names short.  
 
 ## Sidebar Resources  
 
