@@ -14,7 +14,7 @@ The gear lever animation system responds to vehicle gear changes by rotating the
 
 ## 📄 Method 2: JSON Configuration
 1. 📁 **Create or update a JSON file** in the `ModelExtras/data` folder
-2. 🏷️ **Name the file** after your model's numeric ID (e.g., `522.json`)
+2. 🏷️ **Name the file** after your model's numeric ID (e.g., `522.json`) or model name (e.g., `nrg500.json`).
 3. ✏️ **Add this structure** to your JSON file:
 
 ```json
