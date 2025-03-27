@@ -52,8 +52,8 @@ Instead of renaming nodes manually, you can **configure the data via JSON**, all
 
 ### **📂 JSON File Location & Structure**  
 
-📌 **Path:** `ModelExtras/data/<model_id>.json`  
-📌 **Example File:** `ModelExtras/data/522.json` *(for model ID 522)*  
+📌 **Path:** `ModelExtras/data/<model_id or model_name>.json`  
+📌 **Example File:** `ModelExtras/data/522.json` *(for model_ID 522)*  
 
 ```json
 {
