@@ -18,6 +18,15 @@ Reverse lights activate when the vehicle is in reverse gear, illuminating the ar
 ### 🛑 Brake Lights
 Brake lights engage when the vehicle slows down or stops, alerting drivers behind and reducing the risk of rear-end collisions. This is recommended if the vehicle has a separate mesh for brake lights. If the vehicle uses the same mesh for both taillights and brakelights, this function will not be needed; the game will run as vanilla.
 
+### 📛 NA Brake Lights
+NA brake lights introduce a feature where brake lights blink along with indicators, enhancing visibility and signaling intentions more clearly. This is useful for emergency braking scenarios and motorcycles where indicator and brake lights are combined.
+
+🔸 If indicators are on while braking, the respective brake light will blink in sync with the indicator.
+
+🔸 The opposite brake light remains steady, ensuring clear distinction between braking and turning.
+
+🔸 Particularly useful for vehicles with combined brake and turn signals.
+
 ### 🌟 STT Lights
 
 STT (Stop-Tail-Turn) lights are multifunctional rear lights that combine brake lights, tail lights, and turn signals into a single unit. This system was widely used in American vehicles from the 1950s to the 1980s, especially in classic sedans, muscle cars, and pickups — making it ideal for retro-inspired cars in GTA San Andreas.
@@ -73,6 +82,10 @@ They turn on according to the times indicated by their respective dummies, worki
 ### 🛑 Brake Lights
 - **🔴 breaklight_l / breakl_l** → Left Brake Light `Color: 184 255 0`
 - **🔴 breaklight_r / breakl_r** → Right Brake Light `Color: 255 59 0`
+
+### 📛 NA Brake Lights
+- **🔴 nabrakelight_l** → Left Brake Light `Color: 255 200 5`
+- **🔴 nabrakelight_r** → Right Brake Light `Color: 255 200 6`
 
 ### 🚥 Side Lights
 - **⬅️ sidelight_l** → Left Side Light `Color: 255 200 1`
