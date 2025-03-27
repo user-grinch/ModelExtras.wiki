@@ -26,8 +26,8 @@ Each brake rotates a specific part of the bike based on the applied brake and a 
 Instead of renaming dummies, you can define brake rotation values **via a JSON file** inside `ModelExtras/data/`.  
 
 #### 📂 **File Location & Naming**  
-📌 **Path:** `ModelExtras/data/<model_id>.json`  
-📌 **Example File:** `ModelExtras/data/522.json` _(for model ID 522)_  
+📌 **Path:** `ModelExtras/data/<model_id or model_name>.json`  
+📌 **Example File:** `ModelExtras/data/522.json` _(for model_ID 522)_  
 
 #### 📝 **Example JSON Configuration**  
 ```json
