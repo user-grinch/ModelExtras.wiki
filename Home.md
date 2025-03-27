@@ -6,7 +6,7 @@ ModelExtras is a modification that adds extra functionality to pedestrian, vehic
 
 ⚠ **Important:** To work correctly, ModelExtras requires model adaptation. Pedestrian, vehicle, and weapon models must be adjusted accordingly. Detailed adaptation instructions are available in the sidebar.  
 
-## Getting Started  
+## Getting Started ✔️​ 
 
 Follow these key guidelines to use ModelExtras effectively:  
 
@@ -27,7 +27,7 @@ You can combine these mods for even more customization options.
 ### 3. **Node Name Limitations**  
 The game limits node names to **24 characters**. Exceeding this may cause crashes, so keep names short.  
 
-## Sidebar Resources  
+## Sidebar Resources 👉 
 
 The sidebar includes detailed guides on:  
 ✔ Adapting your models  
