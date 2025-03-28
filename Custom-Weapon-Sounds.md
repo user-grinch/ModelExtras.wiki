@@ -23,10 +23,10 @@ Each weapon folder should contain these files:
 
 ### 🟢 **Custom Sound for a New Weapon (e.g., "sniper_rifle2")**  
 1️⃣ Navigate to **`ModelExtras/audio/weapon`**  
-2️⃣ Create a folder named **`OPSniperRifle`** // Folder name can be anything
+2️⃣ Create a folder named **`OPSniperRifle`** 
 3️⃣ Add the sound files inside:  
 ```
-📁 ModelExtras/audio/weapon/OPSniperRifle
+📁 ModelExtras/audio/weapon/OPSniperRifle // Folder name can be anything
    ├── shoot.ogg
    ├── reload.wav
    ├── swing.ogg
