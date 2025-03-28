@@ -19,8 +19,6 @@ Every model with a siren **must** be configured with a JSON manifest. Without a 
 - **Shift**+**R**: Switch siren state backwards.
 - **Shift**: Clear turn lights.
 
----
-
 ## 🗂️ **Register Materials & Dummies**
 In order for a material to be recognized as a siren material:
 
@@ -34,9 +32,9 @@ In order for dummies to be recognized,<br/>
 They must begin with the name `sirenX`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have siren1, siren2, siren3...
 
 
-# 📜 JSON Configuration Guide
+## 📜 JSON Configuration Guide
 
-## 📂 **File Location & Structure**
+### 📂 **File Location & Structure**
 
 📌 **Path:** `ModelExtras/data/sirens/<FILENAME>.json`
 
@@ -44,7 +42,7 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
 <br/>**It is recommended to use modelnames instead of model index to avoid ID issues with other mods**
 
 
-## 1️⃣ **`references`**
+### 1️⃣ **`references`**
 Used to reference predefined configurations or templates stored elsewhere in the JSON. This allows for **reusability** and **modularity** in siren configurations.
 
 ### ✨ Example
@@ -72,17 +70,13 @@ Or even use the **customProperties reference**:
 ```
 You can put this line inside any corona or shadow property to apply properties of this object to them.
 
----
-
-## 2️⃣ **`size`**
+### 2️⃣ **`size`**
 Defines the **size** of the corona or shadow. For comparison, a headlight corona is ~0.3.
 ```json
 "size": 1.5
 ```
 
----
-
-## 3️⃣ **`diffuse`**
+### 3️⃣ **`diffuse`**
 Controls the **diffuse properties** of the material.
 
 ### 🔧 Properties:
@@ -99,17 +93,13 @@ Controls the **diffuse properties** of the material.
 }
 ```
 
----
-
-## 4️⃣ **`radius`**
+### 4️⃣ **`radius`**
 Defines the **radius** of the siren corona.
 ```json
 "radius": 10.0
 ```
 
----
-
-## 5️⃣ **`color`**
+### 5️⃣ **`color`**
 Defines the **color** of the siren corona or shadow.
 
 ### 🔧 Behavior:
@@ -130,17 +120,13 @@ OR
 }
 ```
 
----
-
-## 6️⃣ **`state`**
+### 6️⃣ **`state`**
 Defines the **initial state** of the siren (on/off). 1 make it start ON, 0 make it start OFF.
 ```json
 "state": 1
 ```
 
----
-
-## 7️⃣ **`colors`**
+### 7️⃣ **`colors`**
 Defines a sequence of **colors and timing** for dynamic siren effects.
 
 ### 🔧 Behavior:
@@ -158,9 +144,7 @@ Defines a sequence of **colors and timing** for dynamic siren effects.
 }
 ```
 
----
-
-## 8️⃣ **`pattern`**
+### 8️⃣ **`pattern`**
 The pattern property is an array of integers that represent milliseconds, leaving the array empty ([ ]) makes it a steady burn; the milliseconds does not stack, unlike IVF. They execute after each other.
 
 ### 🔧 Behavior:
@@ -175,9 +159,7 @@ If you have multiple sirens, make sure the total time specified in their pattern
 
 When a pattern resets, the siren state also resets to its initial setting, regardless of where it was in the pattern. To prevent this, you can add a 0 millisecond stage at the end of the pattern. To clarify, if a state consists of a single interval in the pattern, it will continuously reset. Thus, each interval must be repeated at least twice. For instance, to toggle states every 500 milliseconds, the pattern would be [500, 500].
 
----
-
-## 9️⃣ **`type`**
+### 9️⃣ **`type`**
 Defines the **type** of siren (e.g., directional, non-directional, rotator).
 
 ### 🔧 Allowed Values: (Defaults to `directional`)
@@ -201,9 +183,7 @@ Defines the **type** of siren (e.g., directional, non-directional, rotator).
   }
 ```
 
----
-
-## 🔟 **`shadow`**
+### 🔟 **`shadow`**
 Defines **shadow properties** for the siren.
 
 ### 🔧 Properties:
@@ -220,34 +200,27 @@ Defines **shadow properties** for the siren.
   }
 ```
 
----
-
-## 1️⃣1️⃣ **`delay`**
+### 1️⃣1️⃣ **`delay`**
 Defines a **delay** before the siren effect starts.
 ```json
 "delay": 1000
 ```
 
----
-
-## 1️⃣2️⃣ **`inertia`**
+### 1️⃣2️⃣ **`inertia`**
 Defines the **smoothness of transitions** between siren states.
 ```json
 "inertia": 0.5
 ```
 
----
-
-## 1️⃣3️⃣ **`ImVehFt`** (ModelExtras Only)
+### 1️⃣3️⃣ **`ImVehFt`** (ModelExtras Only)
 A special property signaling if the model was **adapted from ImVehFt**. Added during conversion from `.eml` to `.json`. **Do not add manually**.
 
 ### ✨ Example
 ```json
 "ImVehFt": true
 ```
----
 
-## 1️⃣4️⃣ **`Complete Example`**
+### 1️⃣4️⃣ **`Complete Example`**
 ```json
 {
     "references": {
@@ -348,9 +321,8 @@ A special property signaling if the model was **adapted from ImVehFt**. Added du
     }
 }
 ```
----
 
-## 🎉 Conclusion
+### 🎉 Conclusion
 This documentation provides a **comprehensive guide** on configuring emergency lights in **ModelExtras** using JSON. By following these guidelines, you can create **custom and dynamic** emergency lighting setups for in-game vehicles!
 
 🚗💨 **Happy Modding!** 🎮
