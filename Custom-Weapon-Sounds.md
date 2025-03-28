@@ -6,7 +6,7 @@ The **Custom Weapon Sound Loader** enhances the **audio experience** in GTA San 
 ### 1️⃣ **Directory Structure**  
 📁 Navigate to **`ModelExtras/audio/weapon`** in your GTA SA directory.  
 📌 **Create a subdirectory for each weapon** you wish to customize.  
-🔹 The **subdirectory name must match** the weapon's name in `WEAPON.DAT` or in the `.txt` file (if added via modloader without replacing).  
+🔹 The **subdirectory must contain a `.earshot`** file with the weapon's name in `WEAPON.DAT` or in the `.txt` file (if added via modloader without replacing).  
 
 ### 2️⃣ **Supported Audio Formats**  
 ✅ **`.ogg` and `.wav`** are the supported formats.  
@@ -23,28 +23,31 @@ Each weapon folder should contain these files:
 
 ### 🟢 **Custom Sound for a New Weapon (e.g., "sniper_rifle2")**  
 1️⃣ Navigate to **`ModelExtras/audio/weapon`**  
-2️⃣ Create a folder named **`sniper_rifle2`**  
+2️⃣ Create a folder named **`OPSniperRifle`** // Folder name can be anything
 3️⃣ Add the sound files inside:  
 ```
-📁 ModelExtras/audio/weapon/sniper_rifle2
+📁 ModelExtras/audio/weapon/OPSniperRifle
    ├── shoot.ogg
    ├── reload.wav
    ├── swing.ogg
    ├── hit.wav
+   ├── sniper_rifle2.earshot // This must match the weapons name
 ```
 
 ### 🔵 **Custom Sound for a Vanilla Weapon (e.g., "AK47")**  
 1️⃣ Navigate to **`ModelExtras/audio/weapon`**  
-2️⃣ Create a folder named **`AK47`**  
+2️⃣ Create a folder named **`LegendaryAK`**  
 3️⃣ Add the sound files inside:  
 ```
-📁 ModelExtras/audio/weapon/AK47
+📁 ModelExtras/audio/weapon/LegendaryAK // Folder name can be anything
    ├── shoot.ogg
    ├── reload.wav
    ├── swing.ogg
    ├── hit.wav
+   ├── hit.wav
+   ├── ak47.earshot  // This must match the weapons name
 ```
 
-Note: The folder name must match the weapon name inside `weapon.dat` file
+Note: The name of the `.earshot` file must match the weapon name inside `weapon.dat` file
 
 Now your weapons will have **custom sounds**, making the game more immersive! 🔊💥🔥
