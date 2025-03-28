@@ -22,9 +22,9 @@ Brake lights engage when the vehicle slows down or stops, alerting drivers behin
 NA brake lights introduce a feature where brake lights blink along with indicators, enhancing visibility and signaling intentions more clearly. This is useful for emergency braking scenarios and motorcycles where indicator and brake lights are combined.
 
 ### 📃 How it works
-🔸 If indicators are on while braking, the respective brake light will blink in sync with the indicator.<br/>
-🔸 The opposite brake light remains steady, ensuring clear distinction between braking and turning.<br/>
-🔸 Particularly useful for vehicles with combined brake and turn signals.<br/>
+- 🔸 If indicators are on while braking, the respective brake light will blink in sync with the indicator.<br/>
+- 🔸 The opposite brake light remains steady, ensuring clear distinction between braking and turning.<br/>
+- 🔸 Particularly useful for vehicles with combined brake and turn signals.<br/>
 
 ### 🌟 STT Lights
 
@@ -46,9 +46,9 @@ Spot lights are high-intensity directional lights mounted on a vehicle to provid
 ### ☀️ Other Light Types
 
 They turn on according to the times indicated by their respective dummies, working automatically.
-- **light_day**: will remain on only during the day and will turn off at night.
-- **light_night**: will remain on during the night and will be off during the day.
-- **light_allday**: will always be on, regardless of the time.
+- **🔸 light_day**: will remain on only during the day and will turn off at night.
+- **🔹 light_night**: will remain on during the night and will be off during the day.
+- **🔸 light_allday**: will always be on, regardless of the time.
 
 
 ## 🎮 Key Controls
