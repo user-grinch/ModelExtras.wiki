@@ -1,6 +1,18 @@
 ## 🚦 Overview
 
-Indicator Lights introduce dynamic vehicle lighting, visually signaling turns and lane changes for both players and NPCs. This enhances road safety and realism by making vehicle intentions clearer.
+To activate lights in-game using the Model Extras plugin, you need to assign a specific material with the correct color to the mesh of the vehicle model. The plugin recognizes the material's purpose (e.g. brake, turn, tail) based on its color and automatically adjusts its brightness to simulate the light being turned on.
+
+Each light material has two states:
+
+**Off** – the default texture is displayed.
+
+**On** – the same texture is shown, but with increased brightness applied automatically.
+
+💡 Tip: You can also assign a custom emissive texture for the "on" state. This is explained in the section below.
+
+To simulate the light glow, place a node/dummy at the center of the light mesh (within the defined light area). The name of the dummy determines what kind of light it is. Based on this name, the plugin will know to enable a corona (glow effect) at that position.
+
+The visual properties of each corona — such as its color, direction, size, and intensity — are defined in the vehicle’s .json config file (e.g. burrito.json).
 
 ## ✨ Variants
 
