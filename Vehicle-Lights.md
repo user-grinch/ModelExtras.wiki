@@ -125,11 +125,28 @@ They turn on according to the times indicated by their respective dummies, worki
 - **⏳ light_allday** → All Day Light `Color: 17 18 255`
 
 ## 🎨 Extra Light Textures
-You can assign a custom texture for indicator lights instead of the vanilla `vehiclelights128`. 
-- ✅ **Custom texture:** `vehiclelights`
-- ✅ **Brighter variant:** `vehiclelights_on`
-- 🛠️ **Also applies to:** Fog lights, brake lights, reverse lights, headlights, taillights.
+Custom ON Textures for Indicator Lights
+You can assign a custom texture for indicator lights, which is especially useful when simulating modern LED lighting. In real-world LEDs, the bulb itself is usually clear or white, while the emitted light can be any color.
 
+To achieve this effect in-game:
+1. Assign the material with a regular "off" texture, just like you would normally.
+2. Then, add a custom "_on" texture to either the vehiclename.txd or vehicle.txd.
+
+🔁 Note: If both TXDs contain a texture with the same name, the version in vehiclename.txd will take priority. 😉
+
+🧪 Example:
+Let’s say you use this material setup: <br>
+led_indicator → used as the OFF state (assigned to the model) <br>
+led_indicator_on → acts as the ON state (glowing version)
+
+You place led_indicator_on inside:<br>
+banshee.txd → per-vehicle custom glow, or
+vehicle.txd → shared glow for multiple vehicles
+
+This allows you to simulate white/transparent plastic with colored LED output during activation.
+
+**💡PRO TIP:** You can combine this method with the VehFunc feature, which allows you to have up to five different vehicle.txd files (vehicle2.txd to vehicle5.txd). However, Model Extras currently only recognizes the off texture from the vehicle.txd files supported by VehFunc.
+This limitation may be addressed in a future update.
 
 ## ⚙️ Configuration `_prm` (Legacy)
 **🚨 This method is for compatibility with older ImVehFt-adapted vehicles.**
