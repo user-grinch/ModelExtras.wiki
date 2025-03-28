@@ -188,7 +188,7 @@ Defines the size of the light corona. <br>
 Sets the corona viewing direction. Supported types: 
 - `directional`: Default view of the dummy corona.
 - `Inversed`: Reverse corona display. Will light in the opposite direction to default.
-- `non-directional`: It will be visible from all angles
+- `non-directional`: The light is visible from every direction. Note: This may appear unrealistic on vehicles, as the glow can shine through geometry.
 
 ### 📍 Parent
 Specifies the car part the light is attached to. If the part is damaged or detached, the light will turn off.
