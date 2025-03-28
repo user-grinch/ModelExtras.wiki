@@ -8,7 +8,7 @@ Each light material has two states:
 
 **On** – the same texture is shown, but with increased brightness applied automatically.
 
-💡 Tip: You can also assign a custom emissive texture for the "on" state. This is explained in the section below.
+💡Tip: You can also assign a custom emissive texture for the "on" state. This is explained in the section below.
 
 To simulate the light glow, place a node/dummy at the center of the light mesh (within the defined light area). The name of the dummy determines what kind of light it is. Based on this name, the plugin will know to enable a corona (glow effect) at that position.
 
@@ -38,7 +38,7 @@ This is the modern rear lighting system commonly found on American vehicles from
 - 🔴 Turn Function: The same light flashes when turn signals are active. If braking and turning at the same time, one side flashes while the other stays steady. (material + corona)
 - 🔴 Stop + Turn (Combined): The turning side flashes (turn signal has priority), the opposite side stays on as a brake light.
 
-<br>**TIP:** Stick to red materials and coronas for this setup — American cars don’t use amber indicators like most other countries do.
+<br>**💡Tip:** Stick to red materials and coronas for this setup — American cars don’t use amber indicators like most other countries do.
 
 ### 🌟 STT Lights – Old-School Single-Bulb Setup
 
@@ -49,7 +49,7 @@ Stop-Tail-Turn Lights are multifunctional rear lights that combine brake lights,
 - 🟡 **Tail Function**: The light stays on when the lights are turned on, providing rear visibility at night. (material + corona).
 - 🔀 **Turn Function**: The same light flashes on and off when the turn signals are active. (material + corona, At night, this light is never dim while braking or turning, only corona blinks).
 
-<br>**TIP:** Stick to red materials and coronas for this setup — American cars don’t use amber indicators like most other countries do.
+<br>**💡Tip:** Stick to red materials and coronas for this setup — American cars don’t use amber indicators like most other countries do.
 
 ### 🚥 Side Lights
 
@@ -145,7 +145,7 @@ vehicle.txd → shared glow for multiple vehicles
 
 This allows you to simulate white/transparent plastic with colored LED output during activation.
 
-**💡PRO TIP:** You can combine this method with the VehFunc feature, which allows you to have up to five different vehicle.txd files (vehicle2.txd to vehicle5.txd). However, Model Extras currently only recognizes the off texture from the vehicle.txd files supported by VehFunc.
+**💡Pro Tip:** You can combine this method with the VehFunc feature, which allows you to have up to five different vehicle.txd files (vehicle2.txd to vehicle5.txd). However, Model Extras currently only recognizes the off texture from the vehicle.txd files supported by VehFunc.
 This limitation may be addressed in a future update.
 
 ## ⚙️ Configuration `_prm` (Legacy)
@@ -173,7 +173,7 @@ Instead of renaming nodes in the model, use a **JSON file** stored in `ModelExtr
 
 Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are valid (`602` is the model index for the vehicle 'alpha`). 
 <br/>
-**💡TIP: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
 
 
 ```json
