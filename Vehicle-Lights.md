@@ -151,8 +151,6 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
         "Type": "directional",
         "Parent": "rear-bumper",
         "Shadow": { "Offset": 10, "Rotation": 45 }
-        "spotlight_light": { "R": 255, "G": 255, "B": 255, "A": 255 },
-        "spotlight_light2": { "R": 255, "G": 0, "B": 0, "A": 200 },
     }
 }
 ```
@@ -185,7 +183,4 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 - `Offset`: Determines shadow distance from the vehicle.
 - `Rotation`:Offsets shadow rotation. Default rotation is already set. Supports values from `-360` to `360`.
 
-### 🌆 Spotlight
-Defines corona & shadow colors of the spot light. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
-As mentioned before, it is possible to add more than one spotlight by changing the number at the end of the dummy name. You can change the color of each one individually by adding the JSON line with the same name as the dummy.
 
