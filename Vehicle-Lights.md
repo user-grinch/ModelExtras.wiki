@@ -39,7 +39,7 @@ STT (Stop-Tail-Turn) lights are multifunctional rear lights that combine brake l
 
 Side lights work as side lights for vehicles bodies, often used on trucks and trailers. They turn on automatically at night, just like the "light_night" dummy, but they have projections to the sides, respectively.
 
-### 🌆 Spot Lights
+### 🧿​ Spot Lights
 
 Spot lights are high-intensity directional lights mounted on a vehicle to provide illumination in a specific direction. They are typically used for off-road driving, law enforcement, emergency response, and utility work. Unlike standard headlights, which are designed to illuminate the road ahead, spotlights can be adjusted and aimed to focus on a particular area. 
 
@@ -99,7 +99,7 @@ They turn on according to the times indicated by their respective dummies, worki
 - **🔴 nabrakelight_l** → Left Brake Light `Material Color: 255 200 5`
 - **🔴 nabrakelight_r** → Right Brake Light `Material Color: 255 200 6`
 
-### 🌆 Spotlights
+### 🧿​ Spotlights
 - **🔦 spotlight_light`X`** → `X` can be any number, allowing for more different spotlights. `Material Color: 255 200 7` 
 - **⭯ spotlight_dummy** → Object that will be rotated from its pivot along with the spot lights.
 
