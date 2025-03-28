@@ -10,7 +10,8 @@ Each light material has two states:
 
 💡Tip: You can also assign a custom emissive texture for the "on" state. This is explained in the section below.
 
-To simulate the light glow, place a node/dummy at the center of the light mesh (within the defined light area). The name of the dummy determines what kind of light it is. Based on this name, the plugin will know to enable a corona (glow effect) at that position.
+To simulate the light glow, place a node/dummy on the area of the mesh where a corresponding light material is applied.
+The name of the dummy determines the type of light. Based on this name, the plugin will know to enable a corona (glow effect) at that position.
 
 The visual properties of each corona — such as its color, direction, size, and intensity — are defined in the vehicle’s .json config file (e.g. burrito.json).
 
