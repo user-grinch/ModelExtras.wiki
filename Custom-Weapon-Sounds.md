@@ -1,6 +1,13 @@
 ## 🔫 Overview  
 The **Custom Weapon Sound Loader** enhances the **audio experience** in GTA San Andreas by allowing **custom weapon sounds**. 🔥 It loads sounds from the **`ModelExtras/audio/weapon`** directory and **supports newly added weapons** seamlessly. 🎵🔉  
 
+### These weapon types aren't supported at the moment,
+1. Minigun
+2. Chainsaw
+3. Fire Extinguisher
+4. Flame Thrower
+5. Rocket Launcher
+
 ## 📂 Setup  
 
 ### 1️⃣ **Directory Structure**  
