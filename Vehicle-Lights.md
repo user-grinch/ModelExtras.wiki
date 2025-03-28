@@ -124,15 +124,14 @@ They turn on according to the times indicated by their respective dummies, worki
 - **🌙 light_night** → Night Light `Color: 0 16 255`
 - **⏳ light_allday** → All Day Light `Color: 17 18 255`
 
-## 🎨 Extra Light Textures
-Custom ON Textures for Indicator Lights
-You can assign a custom texture for indicator lights, which is especially useful when simulating modern LED lighting. In real-world LEDs, the bulb itself is usually clear or white, while the emitted light can be any color.
+## 🎨 Custom ON Textures for Lights
+You can assign a custom texture for any light, which is especially useful when simulating modern LED lighting. In real-world LEDs, the bulb itself is usually clear or white, while the emitted light can be any color.
 
 To achieve this effect in-game:
 1. Assign the material with a regular "off" texture, just like you would normally.
 2. Then, add a custom "_on" texture to either the vehiclename.txd or vehicle.txd.
 
-🔁 Note: If both TXDs contain a texture with the same name, the version in vehiclename.txd will take priority. 😉
+🔁 Note: If both TXDs contain a texture with the same name, the version in vehiclename.txd will take priority.
 
 🧪 Example:
 Let’s say you use this material setup: <br>
@@ -140,7 +139,8 @@ led_indicator → used as the OFF state (assigned to the model) <br>
 led_indicator_on → acts as the ON state (glowing version)
 
 You place led_indicator_on inside:<br>
-banshee.txd → per-vehicle custom glow, or
+banshee.txd → per-vehicle custom glow <br>
+or <br>
 vehicle.txd → shared glow for multiple vehicles
 
 This allows you to simulate white/transparent plastic with colored LED output during activation.
