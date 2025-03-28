@@ -39,6 +39,10 @@ STT (Stop-Tail-Turn) lights are multifunctional rear lights that combine brake l
 
 Side lights work as side lights for vehicles bodies, often used on trucks and trailers. They turn on automatically at night, just like the "light_night" dummy, but they have projections to the sides, respectively.
 
+### 🌆 Spot Lights
+
+Spot lights are high-intensity directional lights mounted on a vehicle to provide illumination in a specific direction. They are typically used for off-road driving, law enforcement, emergency response, and utility work. Unlike standard headlights, which are designed to illuminate the road ahead, spotlights can be adjusted and aimed manually or electronically to focus on a particular area.
+
 ### ☀️ Other Light Types
 
 They turn on according to the times indicated by their respective dummies, working automatically.
@@ -58,7 +62,8 @@ They turn on according to the times indicated by their respective dummies, worki
 ### 🔧 Miscellaneous
 - ☁️ **J**: Toggles fog lights
 - 💡 **G**: Toggles long headlights
-
+- 🌆 **B**: Toggles Spotlights
+- ➶ **RMB**: Rotates Spotlights
 
 ## 🏷️ Node (dummy) Naming & Material Colors (RGB)
 
@@ -82,10 +87,6 @@ They turn on according to the times indicated by their respective dummies, worki
 - **🔴 breaklight_l / breakl_l** → Left Brake Light `Color: 184 255 0`
 - **🔴 breaklight_r / breakl_r** → Right Brake Light `Color: 255 59 0`
 
-### 📛 NA Brake Lights
-- **🔴 nabrakelight_l** → Left Brake Light `Color: 255 200 5`
-- **🔴 nabrakelight_r** → Right Brake Light `Color: 255 200 6`
-
 ### 🚥 Side Lights
 - **⬅️ sidelight_l** → Left Side Light `Color: 255 200 1`
 - **➡️ sidelight_r** → Right Side Light `Color: 255 200 2`
@@ -93,6 +94,14 @@ They turn on according to the times indicated by their respective dummies, worki
 ### 🌟 STT Lights
 - **⬅️ sttlight_l** → Left STT Light `Color: 255 200 3`
 - **➡️ sttlight_r** → Right STT Light `Color: 255 200 4`
+
+### 📛 NA Brake Lights
+- **🔴 nabrakelight_l** → Left Brake Light `Color: 255 200 5`
+- **🔴 nabrakelight_r** → Right Brake Light `Color: 255 200 6`
+
+### 🌆 Spotlights
+- **🔦 spotlight_lightXYZ** → Spot Light `Color: 255 200 7` (XYZ can be anything - for multiple spotlight material/ coronas)
+- **⭯ spotlight_dummy** → Object that will be rotated along with the spotlight.
 
 ### ☀️ Other Light Types
 - **🔆 light_day** → Day Light `Color: 0 18 255`
