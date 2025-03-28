@@ -163,10 +163,10 @@ When a pattern resets, the siren state also resets to its initial setting, regar
 Defines the **type** of siren (e.g., directional, non-directional, rotator).
 
 ### 🔧 Allowed Values: (Defaults to `directional`)
-- `"directional"` → Siren light is **directional** `IVF type 0`
-- `"non-directional"` → Siren light is **omnidirectional** `IVF type 2` Can be seen from all angles.
-- `"inversed-directional"` → Directional siren, but **inverted** `IVF type 1`
-- `"rotator"` → Siren **rotates**. (Rotator type can have a special object called `rotator` defining more properties for that type)
+- `directional` → Siren light is **directional** `IVF type 0`
+- `non-directional` → Siren light is **omnidirectional** `IVF type 2` Can be seen from all angles.
+- `inversed-directional` → Directional siren, but **inverted** `IVF type 1`
+- `rotator` → Siren **rotates**. (Rotator type can have a special object called `rotator` defining more properties for that type)
 
 ### Rotator Specific Params
 - `direction` → `clockwise (or 0)` `counter-clockwise (or 1)` `switch (or 2)`
