@@ -16,19 +16,18 @@ Fog lights improve visibility in foggy or low-light conditions by illuminating t
 Reverse lights activate when the vehicle is in reverse gear, illuminating the area behind the vehicle and signaling other drivers.
 
 ### 🛑 Brake Lights
-Brake lights engage when the vehicle slows down or stops, alerting drivers behind and reducing the risk of rear-end collisions. This is recommended if the vehicle has a separate mesh for brake lights. If the vehicle uses the same mesh for both taillights and brakelights, this function will not be needed; the game will run as vanilla.
+Brake lights engage when the vehicle slows down or stops. This is recommended if the vehicle has a separate mesh for brake lights. If the vehicle uses the same mesh for both taillights and brakelights, this function will not be needed; the game will run as vanilla.
 
-### 📛 NA Brake Lights
-NA brake lights introduce a feature where brake lights blink along with indicators, enhancing visibility and signaling intentions more clearly. This is useful for emergency braking scenarios and motorcycles where indicator and brake lights are combined.
-
+### 📛 North America - Dual Setup 
+This is the modern rear lighting system commonly found on American vehicles from the 1990s to the present day. In this setup, the brake and turn signal functions share the same light unit **(typically red)**, while the tail light is a completely separate element — often a thin strip or dedicated section of the rear light cluster (for those just use **🌙 light_night**). This system is ideal for modern vehicles intended for use under North American traffic laws.
 ### 📃 How it works
-- 🔸 If indicators are on while braking, the respective brake light will blink in sync with the indicator.<br/>
-- 🔸 The opposite brake light remains steady, ensuring clear distinction between braking and turning.<br/>
-- 🔸 Particularly useful for vehicles with combined brake and turn signals.<br/>
+- 🔴 Stop Function: The main rear light turns on at full brightness when the brake pedal is pressed. (material + corona)
+- 🔴 Turn Function: The same light flashes when turn signals are active. If braking and turning at the same time, one side flashes while the other stays steady. (material + corona)
+- 🔴 Stop + Turn (Combined): The turning side flashes (turn signal has priority), the opposite side stays on as a brake light.
 
-### 🌟 STT Lights
+### 🌟 STT Lights – Old-School Single-Bulb Setup
 
-STT (Stop-Tail-Turn) lights are multifunctional rear lights that combine brake lights, tail lights, and turn signals into a single unit. This system was widely used in American vehicles from the 1950s to the 1980s, especially in classic sedans, muscle cars, and pickups — making it ideal for retro-inspired cars in GTA San Andreas.
+Stop-Tail-Turn Lights are multifunctional rear lights that combine brake lights, tail lights, and turn signals into a single unit. This system was widely used in American vehicles from the 1950s to the 1980s, especially in classic sedans, muscle cars, and pickups — making it ideal for retro-inspired cars in GTA San Andreas. 
 
 ### 📃 How it works
 - 🔴 **Stop Function**: The light activates at full brightness when the brake pedal is pressed. (material + corona).
@@ -37,7 +36,7 @@ STT (Stop-Tail-Turn) lights are multifunctional rear lights that combine brake l
 
 ### 🚥 Side Lights
 
-Side lights work as side lights for vehicles bodies, often used on trucks and trailers. They turn on automatically at night, just like the "light_night" dummy, but they have projections to the sides, respectively.
+Side lights work as side lights for vehicles bodies, often used on trucks and trailers. They turn on automatically at night, just like the "light_night" dummy, but they cast light shadows to the sides, respectively.
 
 ### 🧿​ Spot Lights
 
