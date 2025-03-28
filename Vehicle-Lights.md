@@ -101,7 +101,7 @@ They turn on according to the times indicated by their respective dummies, worki
 
 ### 🌆 Spotlights
 - **🔦 spotlight_lightXYZ** → Spot Light `Color: 255 200 7` (XYZ can be anything - for multiple spotlight material/ coronas)
-- **⭯ spotlight_dummy** → Object that will be rotated along with the spotlight.
+- **⭯ spotlight_dummy** → Object that will be rotated from its pivot along with the spotlight shadow and corona.
 
 ### ☀️ Other Light Types
 - **🔆 light_day** → Day Light `Color: 0 18 255`
