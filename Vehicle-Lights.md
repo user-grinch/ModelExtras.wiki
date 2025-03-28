@@ -19,12 +19,14 @@ Reverse lights activate when the vehicle is in reverse gear, illuminating the ar
 Brake lights engage when the vehicle slows down or stops. This is recommended if the vehicle has a separate mesh for brake lights. If the vehicle uses the same mesh for both taillights and brakelights, this function will not be needed; the game will run as vanilla.
 
 ### 📛 North America - Dual Setup 
-This is the modern rear lighting system commonly found on American vehicles from the 1990s to the present day. In this setup, the brake and turn signal functions share the same light unit **(typically red)**, while the tail light is a completely separate element — often a thin strip or dedicated section of the rear light cluster (for those just use **🌙 light_night**). This system is ideal for modern vehicles intended for use under North American traffic laws.
+This is the modern rear lighting system commonly found on American vehicles from the 1990s to the present day. In this setup, the brake and turn signal functions share the same light unit, while the tail light is a completely separate element — often a thin strip or dedicated section of the rear light cluster (for those just use **🌙 light_night**). This system is ideal for modern vehicles intended for use under North American traffic laws.
 
 <Br>**📃 How it works:**
 - 🔴 Stop Function: The main rear light turns on at full brightness when the brake pedal is pressed. (material + corona)
 - 🔴 Turn Function: The same light flashes when turn signals are active. If braking and turning at the same time, one side flashes while the other stays steady. (material + corona)
 - 🔴 Stop + Turn (Combined): The turning side flashes (turn signal has priority), the opposite side stays on as a brake light.
+
+<br>**TIP:** Stick to red materials and coronas for this setup — American cars don’t use amber indicators like most other countries do.
 
 ### 🌟 STT Lights – Old-School Single-Bulb Setup
 
@@ -34,6 +36,8 @@ Stop-Tail-Turn Lights are multifunctional rear lights that combine brake lights,
 - 🔴 **Stop Function**: The light activates at full brightness when the brake pedal is pressed. (material + corona).
 - 🟡 **Tail Function**: The light stays on when the lights are turned on, providing rear visibility at night. (material + corona).
 - 🔀 **Turn Function**: The same light flashes on and off when the turn signals are active. (material + corona, At night, this light is never dim while braking or turning, only corona blinks).
+
+<br>**TIP:** Stick to red materials and coronas for this setup — American cars don’t use amber indicators like most other countries do.
 
 ### 🚥 Side Lights
 
