@@ -41,7 +41,7 @@ Side lights work as side lights for vehicles bodies, often used on trucks and tr
 
 ### 🌆 Spot Lights
 
-Spot lights are high-intensity directional lights mounted on a vehicle to provide illumination in a specific direction. They are typically used for off-road driving, law enforcement, emergency response, and utility work. Unlike standard headlights, which are designed to illuminate the road ahead, spotlights can be adjusted and aimed manually or electronically to focus on a particular area. 
+Spot lights are high-intensity directional lights mounted on a vehicle to provide illumination in a specific direction. They are typically used for off-road driving, law enforcement, emergency response, and utility work. Unlike standard headlights, which are designed to illuminate the road ahead, spotlights can be adjusted and aimed to focus on a particular area. 
 
 ### ☀️ Other Light Types
 
