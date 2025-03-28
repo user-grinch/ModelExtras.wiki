@@ -41,7 +41,7 @@ Side lights work as side lights for vehicles bodies, often used on trucks and tr
 
 ### 🌆 Spot Lights
 
-Spot lights are high-intensity directional lights mounted on a vehicle to provide illumination in a specific direction. They are typically used for off-road driving, law enforcement, emergency response, and utility work. Unlike standard headlights, which are designed to illuminate the road ahead, spotlights can be adjusted and aimed manually or electronically to focus on a particular area.
+Spot lights are high-intensity directional lights mounted on a vehicle to provide illumination in a specific direction. They are typically used for off-road driving, law enforcement, emergency response, and utility work. Unlike standard headlights, which are designed to illuminate the road ahead, spotlights can be adjusted and aimed manually or electronically to focus on a particular area. 
 
 ### ☀️ Other Light Types
 
@@ -65,43 +65,43 @@ They turn on according to the times indicated by their respective dummies, worki
 - 🌆 **B**: Toggles Spotlights
 - ➶ **RMB**: Rotates Spotlights
 
-## 🏷️ Node (dummy) Naming & Material Colors (RGB)
+## 🏷️ Node (dummy), Naming & Material Colors (RGB)
 
 ### 🚥 Turn Signals
-- **🔸 indicator_lf / turnl_lf** → Left Front Indicator `Color: 183 255 0`
-- **🔹 indicator_rf / turnl_rf** → Right Front Indicator `Color: 255 58 0`
-- **🔸 indicator_lm / turnl_lm** → Left Middle Indicator `Color: 182 255 0`
-- **🔹 indicator_rm / turnl_rm** → Right Middle Indicator `Color: 255 57 0`
-- **🔸 indicator_lr / turnl_lr** → Left Rear Indicator `Color: 181 255 0`
-- **🔹 indicator_rr / turnl_rr** → Right Rear Indicator `Color: 255 56 0`
+- **🔸 indicator_lf / turnl_lf** → Left Front Indicator `Material Color: 183 255 0`
+- **🔹 indicator_rf / turnl_rf** → Right Front Indicator `Material Color: 255 58 0`
+- **🔸 indicator_lm / turnl_lm** → Left Middle Indicator `Material Color: 182 255 0`
+- **🔹 indicator_rm / turnl_rm** → Right Middle Indicator `Material Color: 255 57 0`
+- **🔸 indicator_lr / turnl_lr** → Left Rear Indicator `Material Color: 181 255 0`
+- **🔹 indicator_rr / turnl_rr** → Right Rear Indicator `Material Color: 255 56 0`
 
 ### 🌫️ Fog Lights
-- **⚪ foglight_l / fogl_l** → Left Fog Light `Color: 255 174 0`
-- **⚪ foglight_r / fogl_r** → Right Fog Light `Color: 0 255 199`
+- **⚪ foglight_l / fogl_l** → Left Fog Light `Material Color: 255 174 0`
+- **⚪ foglight_r / fogl_r** → Right Fog Light `Material Color: 0 255 199`
 
 ### 🔙 Reverse Lights
-- **⬅️ reversingl_l / revl_l** → Left Reverse Light `Color: 255 173 0`
-- **➡️ reversingl_r / revl_r** → Right Reverse Light `Color: 0 255 198`
+- **⬅️ reversingl_l / revl_l** → Left Reverse Light `Material Color: 255 173 0`
+- **➡️ reversingl_r / revl_r** → Right Reverse Light `Material Color: 0 255 198`
 
 ### 🛑 Brake Lights
-- **🔴 breaklight_l / breakl_l** → Left Brake Light `Color: 184 255 0`
-- **🔴 breaklight_r / breakl_r** → Right Brake Light `Color: 255 59 0`
+- **🔴 breaklight_l / breakl_l** → Left Brake Light `Material Color: 184 255 0`
+- **🔴 breaklight_r / breakl_r** → Right Brake Light `Material Color: 255 59 0`
 
 ### 🚥 Side Lights
-- **⬅️ sidelight_l** → Left Side Light `Color: 255 200 1`
-- **➡️ sidelight_r** → Right Side Light `Color: 255 200 2`
+- **⬅️ sidelight_l** → Left Side Light `Material Color: 255 200 1`
+- **➡️ sidelight_r** → Right Side Light `Material Color: 255 200 2`
 
 ### 🌟 STT Lights
-- **⬅️ sttlight_l** → Left STT Light `Color: 255 200 3`
-- **➡️ sttlight_r** → Right STT Light `Color: 255 200 4`
+- **⬅️ sttlight_l** → Left STT Light `Material Color: 255 200 3`
+- **➡️ sttlight_r** → Right STT Light `Material Color: 255 200 4`
 
 ### 📛 NA Brake Lights
-- **🔴 nabrakelight_l** → Left Brake Light `Color: 255 200 5`
-- **🔴 nabrakelight_r** → Right Brake Light `Color: 255 200 6`
+- **🔴 nabrakelight_l** → Left Brake Light `Material Color: 255 200 5`
+- **🔴 nabrakelight_r** → Right Brake Light `Material Color: 255 200 6`
 
 ### 🌆 Spotlights
-- **🔦 spotlight_lightXYZ** → Spot Light `Color: 255 200 7` (XYZ can be anything - for multiple spotlight material/ coronas)
-- **⭯ spotlight_dummy** → Object that will be rotated from its pivot along with the spotlight shadow and corona.
+- **🔦 spotlight_light`X`** → `X` can be any number, allowing for more different spotlights. `Material Color: 255 200 7` 
+- **⭯ spotlight_dummy** → Object that will be rotated from its pivot along with the spot lights.
 
 ### ☀️ Other Light Types
 - **🔆 light_day** → Day Light `Color: 0 18 255`
@@ -139,7 +139,8 @@ Instead of renaming nodes in the model, use a **JSON file** stored in `ModelExtr
 📌 **Path:** `ModelExtras/data/<FILENAME>.json`
 
 Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are valid (`602` is the model index for the vehicle 'alpha`). 
-<br/>**It is recommended to use modelnames instead of model index to avoid ID issues with other mods**
+<br/>
+**It is recommended to use modelnames instead of model index to avoid ID issues with other mods**
 
 
 ```json
@@ -150,13 +151,15 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
         "Type": "directional",
         "Parent": "rear-bumper",
         "Shadow": { "Offset": 10, "Rotation": 45 }
+        "spotlight_light": { "R": 255, "G": 255, "B": 255, "A": 255 },
+        "spotlight_light2": { "R": 255, "G": 0, "B": 0, "A": 200 },
     }
 }
 ```
 📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`). It must be the same name that exists in the model. If there is a `_prim` parameter in the dummy name, it should be ignored. Json will override it.
 
 ### 🎨 Color 
-Defines corona & shadow colors (`0-255`).
+Defines corona & shadow colors. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
 
 ### 🔆 Corona Size
 Defines the size of the light corona. <br>
@@ -182,4 +185,7 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 - `Offset`: Determines shadow distance from the vehicle.
 - `Rotation`:Offsets shadow rotation. Default rotation is already set. Supports values from `-360` to `360`.
 
+### 🌆 Spotlight
+Defines corona & shadow colors of the spot light. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
+As mentioned before, it is possible to add more than one spotlight by changing the number at the end of the dummy name. You can change the color of each one individually by adding the JSON line with the same name as the dummy.
 
