@@ -220,7 +220,7 @@ A special property signaling if the model was **adapted from ImVehFt**. Added du
 "ImVehFt": true
 ```
 
-### 1️⃣4️⃣ **`Complete Example`**
+### 1️⃣4️⃣ **`Complete Example`** <br> Notice: To make it work properly, please delete all the comments starting from "//". 
 ```json
 {
     "references": {
