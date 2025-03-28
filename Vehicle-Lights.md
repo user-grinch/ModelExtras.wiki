@@ -154,7 +154,9 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
     }
 }
 ```
-📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`). It must be the same name that exists in the model. If there is a `_prim` parameter in the dummy name, it should be ignored. Json will override it.
+📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`). 
+- It must be the same name that exists in the model. If there is a `_prim` parameter in the dummy name, it should be ignored. Json will override it.
+- You do not need to assign all the parameters to the dummy, if the parameter is not defined, it will use the default configuration. Some dummies, like spotlight for example, will have only some of the functional parameters.
 
 ### 🎨 Color 
 Defines corona & shadow colors. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
