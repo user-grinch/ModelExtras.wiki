@@ -1,6 +1,8 @@
 ## 🚨 Overview
 
-The **Emergency Lights Feature** allows vehicles in the game to have **customizable emergency, hazard, and steady burn lights**. This documentation will guide you through the process of adapting vehicles to utilize this feature effectively.
+The Emergency Lights Feature allows vehicles in the game to have customizable emergency, hazard, and steady burn lights. This documentation will guide you through the process of adapting vehicles to utilize this feature effectively.
+
+Additionally, this update introduces the long-awaited support for rotating siren parts, which become active when the sirens are turned on—bringing a new level of realism and authenticity to emergency vehicles.
 
 ## 📌 Getting Started
 
@@ -160,28 +162,13 @@ If you have multiple sirens, make sure the total time specified in their pattern
 When a pattern resets, the siren state also resets to its initial setting, regardless of where it was in the pattern. To prevent this, you can add a 0 millisecond stage at the end of the pattern. To clarify, if a state consists of a single interval in the pattern, it will continuously reset. Thus, each interval must be repeated at least twice. For instance, to toggle states every 500 milliseconds, the pattern would be [500, 500].
 
 ### 9️⃣ **`type`**
-Defines the **type** of siren (e.g., directional, non-directional, rotator).
+Defines the **type** of siren's corona or special type 'rotator'.
 
 ### 🔧 Allowed Values: (Defaults to `directional`)
-- `directional` → Siren light is **directional** `IVF type 0`
-- `non-directional` → Siren light is **omnidirectional** `IVF type 2` Can be seen from all angles.
-- `inversed-directional` → Directional siren, but **inverted** `IVF type 1`
-- `rotator` → Siren **rotates**. (Rotator type can have a special object called `rotator` defining more properties for that type)
-
-### Rotator Specific Params
-- `direction` → `clockwise (or 0)` `counter-clockwise (or 1)` `switch (or 2)`
-- `type` → `linear (or 0)` `ease (or 1)`
-
-### ✨ Example
-```json
-  "type": "rotator",
-  "rotator": {
-    "time": 1000,
-    "radius": 360,
-    "direction": "clockwise"
-    "type": "linear" // These is two options "linear" & "ease"
-  }
-```
+- `directional` → Corona is **directional** `IVF type 0`
+- `non-directional` → Corona is **omnidirectional** `IVF type 2` Can be seen from all angles.
+- `inversed-directional` → Directional corona, but **inverted** `IVF type 1`
+- `rotator` → This is a special type that alters the behavior of the shadow (enabling rotation) and allows the creation of rotating parts. It doesn't affect the corona. More information can be found in the 'Rotator' section.
 
 ### 🔟 **`shadow`**
 Defines **shadow properties** for the siren.
@@ -212,12 +199,23 @@ Defines the **smoothness of transitions** between siren states.
 "inertia": 0.5
 ```
 
-### 1️⃣3️⃣ **`ImVehFt`** (ModelExtras Only)
-A special property signaling if the model was **adapted from ImVehFt**. Added during conversion from `.eml` to `.json`. **Do not add manually**.
+## Rotators
+### Overview
+The rotator works by creating a node named after the siren (e.g., siren1) and assigning a geometry (such as a rotating mirror used in classic police beacons) as its child object. When you define siren1 as a rotator in the JSON configuration, the child model will automatically rotate when the sirens are activated in-game, simulating the behavior of real-life rotating emergency lights.
+
+### Rotator Specific Params
+- `direction` → `clockwise (or 0)` `counter-clockwise (or 1)` `switch (or 2)`
+- `type` → `linear (or 0)` `ease (or 1)`
 
 ### ✨ Example
 ```json
-"ImVehFt": true
+  "type": "rotator",
+  "rotator": {
+    "time": 1000,
+    "radius": 360,
+    "direction": "clockwise"
+    "type": "linear" // These is two options "linear" & "ease"
+  }
 ```
 
 ### 1️⃣4️⃣ **`Complete Example`** <br> Notice: To make it work properly, please delete all the comments starting from "//". 
