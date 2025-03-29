@@ -201,7 +201,9 @@ Defines the **smoothness of transitions** between siren states.
 
 ## 🚨 Rotators
 ### Overview
-The rotator works by creating a node named after the siren (e.g., siren1) and assigning a geometry (such as a rotating mirror used in classic police beacons) as its child object. When you define siren1 as a rotator in the JSON configuration, the child model will automatically rotate when the sirens are activated in-game, simulating the behavior of real-life rotating emergency lights.
+The rotator works by creating a node named after the siren (e.g., siren1) and assigning a geometry (such as a rotating mirror used in classic police beacons) as its child object. When siren1 is defined as a rotator in the JSON configuration, the child geometry will perform a continuous rotation when the sirens are activated, accurately simulating the behavior of real-world rotating emergency lights.
+
+Additionally, the rotation is visually applied to the light shadow texture on the ground.  
 
 ### Rotator Specific Params
 **🔄direction** <br>
