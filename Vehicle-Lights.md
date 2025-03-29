@@ -137,9 +137,8 @@ Let’s say you use this material setup: <br>
 * led_indicator → used as the OFF state (assigned to the model) <br>
 * led_indicator_on → acts as the ON state (glowing version)
 
-You place led_indicator_on inside:<br>
+You can place the texutre led_indicator_on inside:<br>
 * banshee.txd → per-vehicle custom glow <br>
-or <br>
 * vehicle.txd → shared glow for multiple vehicles <br>
 🔁 Notice: If both TXDs contain a texture with the same name, the version in vehiclename.txd will take priority.
 
