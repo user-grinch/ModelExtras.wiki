@@ -227,7 +227,10 @@ Defines the style of movement:
   }
 ```
 
-## 📄**`Complete Example`** <br> Notice: To make it work properly, please delete all the comments starting from "//". 
+## 📄Complete Example
+
+### 🪧 Notice: To make it work properly, please delete all the comments starting from "//". 
+ 
 ```json
 {
     "references": {
