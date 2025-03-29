@@ -146,7 +146,7 @@ vehicle.txd → shared glow for multiple vehicles
 
 This allows you to simulate white/transparent plastic with colored LED output during activation.
 
-**💡Pro Tip:** You can combine this method with the VehFunc feature, which allows you to have up to five different vehicle.txd files (vehicle2.txd to vehicle5.txd). However, Model Extras currently only recognizes the off texture from the vehicle.txd files supported by VehFunc.
+**💡Pro Tip:** You can combine this method with the VehFunc feature, which allows you to have up to five different vehicle.txd files (vehicle2.txd to vehicle5.txd). However, Model Extras currently only recognizes the off texture from the vehicle2.txd to vehicle5.txd files supported by VehFunc.
 This limitation may be addressed in a future update.
 
 ## ⚙️ Configuration `_prm` (Legacy)
