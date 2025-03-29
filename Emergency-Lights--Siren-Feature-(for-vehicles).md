@@ -168,7 +168,7 @@ Defines the **type** of siren's corona or sets a special type 'rotator'.
 - `directional` → Corona is **directional** `IVF type 0`
 - `non-directional` → Corona is **omnidirectional** `IVF type 2` Can be seen from all angles.
 - `inversed-directional` → Directional corona, but **inverted** `IVF type 1`
-- `rotator` → This is a special type that alters the behavior of the shadow and the corona (enabling rotation) and allows the creation of the rotating parts! More information can be found in the 'Rotator' section.
+- `rotator` → This is a special type that alters the behavior of the shadow and the corona (enabling rotation) and allows the creation of the rotating parts! More information can be found in the **'Rotators'** section.
 
 ### 🔟 **`shadow`**
 Defines **shadow properties** for the siren.
