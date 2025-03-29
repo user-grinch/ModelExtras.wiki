@@ -204,8 +204,17 @@ Defines the **smoothness of transitions** between siren states.
 The rotator works by creating a node named after the siren (e.g., siren1) and assigning a geometry (such as a rotating mirror used in classic police beacons) as its child object. When you define siren1 as a rotator in the JSON configuration, the child model will automatically rotate when the sirens are activated in-game, simulating the behavior of real-life rotating emergency lights.
 
 ### Rotator Specific Params
-- `direction` → `clockwise (or 0)` `counter-clockwise (or 1)` `switch (or 2)`
-- `type` → `linear (or 0)` `ease (or 1)`
+**🔄direction** <br>
+Defines the rotation direction of the rotator:
+* clockwise (or 0) – rotates in a clockwise direction,<br>
+* counter-clockwise (or 1) – rotates in a counter-clockwise direction,<br>
+* switch (or 2) – alternates the rotation direction every few seconds, simulating more dynamic light patterns (e.g., spinning one way, then reversing).
+
+**⚙️type** <br>
+Defines the style of movement:
+* linear (or 0) – instead of rotating, the part moves back and forth along an axis (e.g., left to right across the vehicle). Useful for strobe or scanning light effects.<br>
+* ease (or 1) – performs a smooth 360° continuous rotation. This is ideal for recreating traditional rotating beacons used on classic emergency vehicles.<br>
+
 
 ### ✨ Example
 ```json
@@ -214,11 +223,11 @@ The rotator works by creating a node named after the siren (e.g., siren1) and as
     "time": 1000,
     "radius": 360,
     "direction": "clockwise"
-    "type": "linear" // These is two options "linear" & "ease"
+    "type": "linear" 
   }
 ```
 
-### 1️⃣4️⃣ **`Complete Example`** <br> Notice: To make it work properly, please delete all the comments starting from "//". 
+## 1️⃣4️⃣ **`Complete Example`** <br> Notice: To make it work properly, please delete all the comments starting from "//". 
 ```json
 {
     "references": {
@@ -319,8 +328,3 @@ The rotator works by creating a node named after the siren (e.g., siren1) and as
     }
 }
 ```
-
-### 🎉 Conclusion
-This documentation provides a **comprehensive guide** on configuring emergency lights in **ModelExtras** using JSON. By following these guidelines, you can create **custom and dynamic** emergency lighting setups for in-game vehicles!
-
-🚗💨 **Happy Modding!** 🎮
