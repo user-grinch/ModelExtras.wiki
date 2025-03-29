@@ -132,19 +132,16 @@ To achieve this effect in-game:
 1. Assign the material with a regular "off" texture, just like you would normally.
 2. Then, add a custom "_on" texture to either the vehiclename.txd or vehicle.txd.
 
-🔁 Note: If both TXDs contain a texture with the same name, the version in vehiclename.txd will take priority.
-
-🧪 Example:
+**🧪 Example:** <br>
 Let’s say you use this material setup: <br>
-led_indicator → used as the OFF state (assigned to the model) <br>
-led_indicator_on → acts as the ON state (glowing version)
+* led_indicator → used as the OFF state (assigned to the model) <br>
+* led_indicator_on → acts as the ON state (glowing version)
 
 You place led_indicator_on inside:<br>
-banshee.txd → per-vehicle custom glow <br>
+* banshee.txd → per-vehicle custom glow <br>
 or <br>
-vehicle.txd → shared glow for multiple vehicles
-
-This allows you to simulate white/transparent plastic with colored LED output during activation.
+* vehicle.txd → shared glow for multiple vehicles <br>
+🔁 Notice: If both TXDs contain a texture with the same name, the version in vehiclename.txd will take priority.
 
 **💡Pro Tip:** You can combine this method with the VehFunc feature, which allows you to have up to five different vehicle.txd files (vehicle2.txd to vehicle5.txd). However, Model Extras currently only recognizes the off texture from the vehicle2.txd to vehicle5.txd files supported by VehFunc.
 This limitation may be addressed in a future update.
