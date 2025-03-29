@@ -162,7 +162,7 @@ If you have multiple sirens, make sure the total time specified in their pattern
 When a pattern resets, the siren state also resets to its initial setting, regardless of where it was in the pattern. To prevent this, you can add a 0 millisecond stage at the end of the pattern. To clarify, if a state consists of a single interval in the pattern, it will continuously reset. Thus, each interval must be repeated at least twice. For instance, to toggle states every 500 milliseconds, the pattern would be [500, 500].
 
 ### 9️⃣ **`type`**
-Defines the **type** of siren's corona or special type 'rotator'.
+Defines the **type** of siren's corona or sets a special type 'rotator'.
 
 ### 🔧 Allowed Values: (Defaults to `directional`)
 - `directional` → Corona is **directional** `IVF type 0`
