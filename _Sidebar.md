@@ -17,6 +17,7 @@
 - [RPM Meter](https://github.com/user-grinch/ModelExtras/wiki/RPM-Meter-(for-Vehicles))
 - [Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-(for-vehicles))
 - [Speedometer](https://github.com/user-grinch/ModelExtras/wiki/Speedometer-(for-Vehicles))
+- [Spoiler](https://github.com/user-grinch/ModelExtras/wiki/Spoilers-(for-Vehicles))
 - [Wheel Hubs](https://github.com/user-grinch/ModelExtras/wiki/Wheel-Hubs-(for-Vehicles))
 
 # Weapons
