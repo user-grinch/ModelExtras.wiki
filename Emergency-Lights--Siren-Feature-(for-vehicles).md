@@ -175,7 +175,7 @@ Defines **shadow properties** for the siren.
 
 ### 🔧 Properties:
 - `size`: Shadow **size**.
-- `type`: Shadow **type** (`"pointlight"`, `"narrow"`, `"round"`).
+- `type`: Shadow **type** (`"pointlight"`, `"narrow"`, `"round"`, `"tightfocued"`).
 - `offset`: Shadow **offset**.
 
 ### ✨ Example
