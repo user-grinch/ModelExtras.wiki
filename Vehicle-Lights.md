@@ -221,8 +221,10 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 - `rear-bumper`
 
 ### ⚫ Shadow 
-- `Offset`: Determines shadow distance from the vehicle. Use `0.0` in both `OffsetX` & `OffsetY` to use default offsets.
-- `Size` : Determines the size of the shadow. Putting `0.0` in `SizeX` or `SizeY` will make the shadow dissappear. Use `1.0` in both `SizeX` & `SizeY` to use default size. 
+- `Offset`: Determines shadow distance from the vehicle. Use `0.0` in both `OffsetX` & `OffsetY` to use default offsets.<br/>
+- `Size` : Determines the size of the shadow. <br/>
+        `0.0` in `SizeX` or `SizeY` will make the shadow dissappear. <br/>
+        `1.0` in both `SizeX` & `SizeY` to use default size. <br/><br/>
 - `Rotation`:Offsets shadow rotation. Default rotation is already set. Supports values from `-360` to `360`.
 
 
