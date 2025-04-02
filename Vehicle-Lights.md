@@ -182,11 +182,11 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
       "Type": "directional",
       "Parent": "rear-bumper",
       "Shadow": { 
-          "OffsetX": 20.0,
+          "OffsetX": 0.0,
           "OffsetY": 0.0,
           "Rotation": 0,
-          "SizeX": 2.0,
-          "SizeY": 2.0 
+          "SizeX": 1.0,
+          "SizeY": 1.0 
       }
     }
   }
@@ -221,8 +221,8 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 - `rear-bumper`
 
 ### ⚫ Shadow 
-- `Offset`: Determines shadow distance from the vehicle.
-- `Size` : Determines the size of the shadow. Putting 0.0 in `SizeX` or `SizeY` will make the shadow dissappear.
+- `Offset`: Determines shadow distance from the vehicle. Use `0.0` in both `OffsetX` & `OffsetY` to use default offsets.
+- `Size` : Determines the size of the shadow. Putting `0.0` in `SizeX` or `SizeY` will make the shadow dissappear. Use `1.0` in both `SizeX` & `SizeY` to use default offsets. 
 - `Rotation`:Offsets shadow rotation. Default rotation is already set. Supports values from `-360` to `360`.
 
 
