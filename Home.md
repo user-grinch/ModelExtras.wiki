@@ -25,7 +25,7 @@ ModelExtras works with models designed for:
 You can combine these mods for even more customization options.  
 
 ### 3. **Node Name Limitations**  
-The game limits node names to **24 characters**. Exceeding this may cause crashes, so keep names short.  
+The game limits node names to **23 characters**. Exceeding this may cause crashes or problems, so keep names short.  
 
 ## Sidebar Resources 👉 
 
