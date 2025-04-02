@@ -198,6 +198,11 @@ Defines the **smoothness of transitions** between siren states.
 ```json
 "inertia": 0.5
 ```
+### 1️⃣3️⃣​ **`ImVehFt`**
+Makes IVF siren dummies and materials compatible with JSON ModelExtras configurations. Use this only for ImVehFT-adapted vehicles.
+```json
+"ImVehFt": true,
+```
 
 ## 🚨 Rotators
 ### Overview
