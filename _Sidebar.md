@@ -1,3 +1,6 @@
+# Core
+- [Metadata](https://github.com/user-grinch/ModelExtras/wiki/Metadata)
+
 # Common
 - [Random Remap](https://github.com/user-grinch/ModelExtras/wiki/Random-Remap-(for-Ped,-Weapon-&-Vehicle))
 - [Randomizer](https://github.com/user-grinch/ModelExtras/wiki/Randomizer-(for-peds,-vehicles-&-weapons))
