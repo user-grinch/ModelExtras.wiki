@@ -7,7 +7,7 @@ This section **does not** affect gameplay or visual features but is helpful for 
 ### 📌 Example:
 ```json
 {
-  "ModelInfo": {
+  "Metadata": {
     "Author": "Grinch_",
     "Desc": "Lamborghini Aventador SVJ",
     "CreationTime": "2023-10-01",
