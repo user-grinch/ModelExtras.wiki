@@ -60,6 +60,17 @@ Side lights work as side lights for vehicles bodies, often used on trucks and tr
 
 Spot lights are high-intensity directional lights mounted on a vehicle to provide illumination in a specific direction. They are typically used for off-road driving, law enforcement, emergency response, and utility work. Unlike standard headlights, which are designed to illuminate the road ahead, spotlights can be adjusted and aimed to focus on a particular area. 
 
+### 🚨 Strobe Lights
+
+Strobe lights are high-intensity flashing lights often used in emergency vehicles, law enforcement, or show vehicles. They create a distinctive flashing effect that grabs attention and enhances visibility in critical situations.
+
+**📃 How it works:**
+- ⚡ Strobes will automatically flash on and off at a rapid rate.
+- 🔁 Each strobe is independent, allowing varied flashing patterns via configuration.
+- 🎛️ Their flashing behavior can be adjusted via JSON config
+
+<br>**💡Tip:** Ideal for emergency vehicles like police cars, ambulances, fire trucks, or even futuristic custom vehicles.
+
 ### ☀️ Other Light Types
 
 They turn on according to the times indicated by their respective dummies, working automatically.
@@ -119,6 +130,16 @@ They turn on according to the times indicated by their respective dummies, worki
 ### 🧿​ Spotlights
 - **🔦 spotlight_light`X`** → `X` can be any number, allowing for more different spotlights. `Material Color: 255 200 7` 
 - **⭯ spotlight_dummy** → Object that will be rotated from its pivot along with the spot lights.
+
+### 🚨 Strobe Lights
+- **⚡ strobe_light1** → `Material Color: 255 200 1`  
+- **⚡ strobe_light2** → `Material Color: 255 200 2`  
+- **⚡ strobe_light3** → `Material Color: 255 200 3`  
+- **⚡ strobe_light255** → `Material Color: 255 200 255`
+
+Each strobe dummy must be paired with a specific material color for the plugin to recognize and animate them correctly. You can create **up to 255 unique strobe light instances**, by naming each dummy as `strobe_light1`, `strobe_light2`, ..., up to `strobe_light255`.
+
+📌 *The third component of the RGB color increases with the dummy index — allowing the plugin to distinguish between each strobe light.*
 
 ### ☀️ Other Light Types
 - **🔆 light_day** → Day Light `Color: 0 18 255`
