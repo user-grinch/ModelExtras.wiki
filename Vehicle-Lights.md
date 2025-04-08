@@ -139,7 +139,6 @@ They turn on according to the times indicated by their respective dummies, worki
 
 Each strobe dummy must be paired with a specific material color for the plugin to recognize and animate them correctly. You can create **up to 255 unique strobe light instances**, by naming each dummy as `strobe_light1`, `strobe_light2`, ..., up to `strobe_light255`.
 
-📌 *The third component of the RGB color increases with the dummy index — allowing the plugin to distinguish between each strobe light.*
 📌 *You can add `StrobeDelay (in milliseconds)` in the JSON  to specify the amount of delay time*
 
 ### ☀️ Other Light Types
