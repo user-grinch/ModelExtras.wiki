@@ -140,6 +140,7 @@ They turn on according to the times indicated by their respective dummies, worki
 Each strobe dummy must be paired with a specific material color for the plugin to recognize and animate them correctly. You can create **up to 255 unique strobe light instances**, by naming each dummy as `strobe_light1`, `strobe_light2`, ..., up to `strobe_light255`.
 
 📌 *The third component of the RGB color increases with the dummy index — allowing the plugin to distinguish between each strobe light.*
+📌 *You can add `StrobeDelay (in milliseconds)` in the JSON  to specify the amount of delay time*
 
 ### ☀️ Other Light Types
 - **🔆 light_day** → Day Light `Color: 0 18 255`
@@ -200,6 +201,7 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
     "YOUR_DUMMY_NAME": {
       "Color": { "R": 0, "G": 255, "B": 0, "A": 200 },
       "CoronaSize": 0.5,
+      "StrobeDelay": 0,
       "Type": "directional",
       "Parent": "rear-bumper",
       "Shadow": { 
@@ -224,6 +226,10 @@ Defines corona & shadow colors. "R" is red, "G" is green, "B" is blue, "A" is al
 ### 🔆 Corona Size
 Defines the size of the light corona. <br>
 📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
+
+🕒 Strobe Delay
+Defines the delay time for strobe lights in milliseconds. 
+📌 **Examples:** `100, 500, 1000...`
 
 ### 🔃​ Type
 Sets the corona viewing direction. Supported types: 
