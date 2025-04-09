@@ -172,7 +172,7 @@ Prefer switching to the recommended method for better features and stability.
 
 **🔧 Parameters format:** `_prmRRGGBBXYZ`
 
-📌 **Dummy name limit:** Keep it under **24 characters** to avoid crashes.
+📌 **Dummy name limit:** Keep it under **23 characters** to avoid crashes.
 
 🔹 **RR**: Red color (HEX)  
 🔹 **GG**: Green color (HEX)  
