@@ -1,5 +1,5 @@
 ## 📋 Overview
-ModelExtras lets you add custom gear-changing sounds to your vehicle model through two simple methods: using special dummies or JSON configuration.
+ModelExtras lets you add custom gear-changing sounds to your vehicle model through two simple methods: using special dummies or JSONC configuration.
 
 ## 🛣️ Method 1: Dummy Setup
 1. 📌 **Add a dummy** to your model with this naming pattern:
@@ -10,15 +10,15 @@ ModelExtras lets you add custom gear-changing sounds to your vehicle model throu
 
 2. ✨ **Example:** For a sound file named `engine_shift.wav`, create a dummy named `x_gs_engine_shift`.
 
-## 📄 Method 2: JSON Configuration
-1. 📁 **Create or edit a JSON file** in the `ModelExtras/data` folder
-2. 🏷️ **Name the file** after your model's numeric ID (e.g., `522.json`) or with model's name (e.g., `nrg500.json`).
-3. ✏️ **Add this structure** to your JSON file:
+## 📄 Method 2: JSONC Configuration
+1. 📁 **Create or edit a JSONC file** in the `ModelExtras/data` folder
+2. 🏷️ **Name the file** after your model's numeric ID (e.g., `522.jsonc`) or with model's name (e.g., `nrg500.jsonc`).
+3. ✏️ **Add this structure** to your JSONC file:
 
-```json
+```jsonc
 {
-  "GearSound": {
-    "Name": "engine_shift"
+  "gearsound": {
+    "name": "engine_shift"
   }
 }
 ```
@@ -32,12 +32,12 @@ ModelExtras lets you add custom gear-changing sounds to your vehicle model throu
    │       └── your_sound_file.wav
    ```
 
-2. 📝 **JSON files** go here:
+2. 📝 **JSONC files** go here:
    ```
    Project Root
    ├── ModelExtras
    │   └── data
-   │       └── 522.json
+   │       └── 522.jsonc
    ```
 
 ## 🚗 Complete Example
@@ -47,11 +47,11 @@ For a vehicle with model ID 522 (NRG-500):
 
 2. 📋 **Either:**
    - Add a dummy named `x_gs_engine_shift` to your model
-   - **OR** create `ModelExtras/data/522.json` containing:
-     ```json
+   - **OR** create `ModelExtras/data/522.jsonc` containing:
+     ```jsonc
      {
-       "GearSound": {
-         "Name": "engine_shift"
+       "gearsound": {
+         "name": "engine_shift"
        }
      }
      ```
