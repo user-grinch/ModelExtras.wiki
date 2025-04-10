@@ -196,7 +196,7 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
 
 ```json
 {
-  "Lights": {
+  "lights": {
     "YOUR_DUMMY_NAME": {
       "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
       "coronasize": 0.5,
