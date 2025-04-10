@@ -7,7 +7,7 @@ Additionally, this update introduces the long-awaited support for rotating siren
 ## 📌 Getting Started
 
 ### 🔹 Siren Manifest Requirement
-Every model with a siren **must** be configured with a JSON manifest. Without a JSON manifest, **ModelExtras** will not recognize the model as being adapted.
+Every model with a siren **must** be configured with a JSONC manifest. Without a JSONC manifest, **ModelExtras** will not recognize the model as being adapted.
 
 ### 🔹 How the Siren Manifest Works
 - The siren manifest is an **object** where the keys represent **different siren states**, toggled using the `R` key. Groups can be switched using keys `1-9`
@@ -34,21 +34,21 @@ In order for dummies to be recognized,<br/>
 They must begin with the name `sirenX`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have siren1, siren2, siren3...
 
 
-## 📜 JSON Configuration Guide
+## 📜 JSONC Configuration Guide
 
 ### 📂 **File Location & Structure**
 
-📌 **Path:** `ModelExtras/data/sirens/<FILENAME>.json`
+📌 **Path:** `ModelExtras/data/sirens/<FILENAME>.jsonc`
 
-Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are valid (`602` is the model index for the vehicle 'alpha`). 
+Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both are valid (`602` is the model index for the vehicle 'alpha`). 
 <br/>**It is recommended to use modelnames instead of model index to avoid ID issues with other mods**
 
 
 ### 1️⃣ **`references`**
-Used to reference predefined configurations or templates stored elsewhere in the JSON. This allows for **reusability** and **modularity** in siren configurations.
+Used to reference predefined configurations or templates stored elsewhere in the JSONC. This allows for **reusability** and **modularity** in siren configurations.
 
 ### ✨ Example
-```json
+```jsonc
 "colors": {
     "nearlyRed": { "red": 248, "green": 95, "blue": 95, "alpha": 160 },
     "OffWhite": { "red": 255, "green": 255, "blue": 255, "alpha": 160 },
@@ -62,12 +62,12 @@ Used to reference predefined configurations or templates stored elsewhere in the
     "rotator": { "type": "linear" }
 }
 ```
-Now, these colors can be referenced anywhere in the JSON:
-```json
+Now, these colors can be referenced anywhere in the JSONC:
+```jsonc
 "color": "lightblue"
 ```
 Or even use the **customProperties reference**:
-```json
+```jsonc
 "reference": "customProperties"
 ```
 You can put this line inside any corona or shadow property to apply properties of this object to them.
@@ -238,102 +238,104 @@ Defines the style of movement:
 
 ### 🪧 Notice: To make it work properly, please delete all the comments starting from "//". 
  
-```json
+```jsonc
 {
-    "references": {
-        "colors": {  // Defines a set of named colors with RGBA values
-            "red":    { "red": 248, "green": 95, "blue": 95, "alpha": 160 },
-            "white":  { "red": 255, "green": 255, "blue": 255, "alpha": 160 },
-            "yellow": { "red": 255, "green": 149, "blue": 0, "alpha": 160 },
-            "blueTint": { "red": 98, "green": 156, "blue": 236, "alpha": 160 },
-            "lightblue": { "red": 52, "green": 255, "blue": 221, "alpha": 160 }
-        },
-
-        "myReference": {  // Defines a reusable myReference object
-            "size": 0.3,  // Defines the size of the rotator
-            "state": 1,  // Initial state of the rotator
-            "type": "rotator", // Type identifier
-            "inertia": 1, // Defines how smoothly it rotates
-            "rotator": {
-                "type": "linear" // Specifies the rotation type
-            }
-        }
-    },
-
-    "states": {
-        // Defines each siren group, you can rotate between which group is active using hotkeys
-        "FirstGroup": {  // Defines group 1 of sirens, can be named anything
-            // These siren numbers need to match the dummies inside the model
-            "1": {
-                "color": "lightblue",  // Uses predefined color
-                "reference": "myReference",  // References the myReference definition
-                "rotator": { "time": 800 } // Defines rotation speed
+    "sirens": {
+        "references": {
+            "colors": {  // Defines a set of named colors with RGBA values
+                "red":    { "red": 248, "green": 95, "blue": 95, "alpha": 160 },
+                "white":  { "red": 255, "green": 255, "blue": 255, "alpha": 160 },
+                "yellow": { "red": 255, "green": 149, "blue": 0, "alpha": 160 },
+                "blueTint": { "red": 98, "green": 156, "blue": 236, "alpha": 160 },
+                "lightblue": { "red": 52, "green": 255, "blue": 221, "alpha": 160 }
             },
 
-            "2": {
-                "color": "lightblue",
-                "size": 0.3,
-                "inertia": 1.5,  // Higher inertia for smoother transitions
-                "state": 1, // Active state
-                "pattern": [ 300,300 ] // Defines the blink pattern (in milliseconds)
-            },
-
-            "3": {
-                "color": "white",
-                "reference": "myReference",
+            "myReference": {  // Defines a reusable myReference object
+                "size": 0.3,  // Defines the size of the rotator
+                "state": 1,  // Initial state of the rotator
+                "type": "rotator", // Type identifier
+                "inertia": 1, // Defines how smoothly it rotates
                 "rotator": {
-                    "direction": 0, 
-                    "radius": 70.0, // Defines rotation radius
-                    "offset": -35.0, // Offset angle
-                    "time": 600 // Time duration for one full cycle
+                    "type": "linear" // Specifies the rotation type
                 }
-            },
-
-            "4": {
-                "color": "blueTint",
-                "size": 0.3,
-                "state": 1,
-                "pattern": [ 50,50,50,50,50,300,50,50,50,50,50,300 ] // Complex blink pattern
-            },
+            }
         },
-        "Group 2": { // This is a totally separate group 
-          "15": {
-			"size": 0.4,
-			"color": {
-				"red": 255,
-				"green": 255,
-				"blue": 255,
-				"alpha": 255
-			},
-			"shadow": {
-				"offset": 0.0,
 
-				"size": 1.0,
-	
-				"type": 11
-			},
-			"state": 1,
-			"pattern": []
-		},
+        "states": {
+            // Defines each siren group, you can rotate between which group is active using hotkeys
+            "FirstGroup": {  // Defines group 1 of sirens, can be named anything
+                // These siren numbers need to match the dummies inside the model
+                "1": {
+                    "color": "lightblue",  // Uses predefined color
+                    "reference": "myReference",  // References the myReference definition
+                    "rotator": { "time": 800 } // Defines rotation speed
+                },
 
-		"16": {
-			"size": 0.4,
-			"color": {
-				"red": 255,
-				"green": 255,
-				"blue": 255,
-				"alpha": 255
-			},
-			"shadow": {
-				"offset": 0.0,
+                "2": {
+                    "color": "lightblue",
+                    "size": 0.3,
+                    "inertia": 1.5,  // Higher inertia for smoother transitions
+                    "state": 1, // Active state
+                    "pattern": [ 300,300 ] // Defines the blink pattern (in milliseconds)
+                },
 
-				"size": 1.0,
-	
-				"type": 11
-			},
-			"state": 1,
-			"pattern": []
-		}
+                "3": {
+                    "color": "white",
+                    "reference": "myReference",
+                    "rotator": {
+                        "direction": 0, 
+                        "radius": 70.0, // Defines rotation radius
+                        "offset": -35.0, // Offset angle
+                        "time": 600 // Time duration for one full cycle
+                    }
+                },
+
+                "4": {
+                    "color": "blueTint",
+                    "size": 0.3,
+                    "state": 1,
+                    "pattern": [ 50,50,50,50,50,300,50,50,50,50,50,300 ] // Complex blink pattern
+                },
+            },
+            "Group 2": { // This is a totally separate group 
+            "15": {
+                "size": 0.4,
+                "color": {
+                    "red": 255,
+                    "green": 255,
+                    "blue": 255,
+                    "alpha": 255
+                },
+                "shadow": {
+                    "offset": 0.0,
+
+                    "size": 1.0,
+        
+                    "type": 11
+                },
+                "state": 1,
+                "pattern": []
+            },
+
+            "16": {
+                "size": 0.4,
+                "color": {
+                    "red": 255,
+                    "green": 255,
+                    "blue": 255,
+                    "alpha": 255
+                },
+                "shadow": {
+                    "offset": 0.0,
+
+                    "size": 1.0,
+        
+                    "type": 11
+                },
+                "state": 1,
+                "pattern": []
+            }
+            }
         }
     }
 }
