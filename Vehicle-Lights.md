@@ -206,7 +206,7 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
       "shadow": { 
           "offsetx": 0.0,
           "offsety": 0.0,
-          "rotation": 0,
+          "rot": 0,
           "sizex": 1.0,
           "sizey": 1.0 
       }
