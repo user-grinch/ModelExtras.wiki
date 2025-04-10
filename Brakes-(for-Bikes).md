@@ -6,7 +6,7 @@ This feature enables **realistic, functional brakes** for **bike models**, allow
 
 Each brake rotates a specific part of the bike based on the applied brake and a **configured rotation value**. You can set this rotation using:  
 1. **Dummy Object Names** → A quick but basic method.  
-2. **JSON Configuration** → A more **flexible and recommended approach**.  
+2. **JSONC Configuration** → A more **flexible and recommended approach**.  
 
 ### 🔄 How Brakes Work  
 - **Front Brake (`x_fbrake`)** → Rotates the **frame dummies along the Z-axis**.  
@@ -22,21 +22,21 @@ Each brake rotates a specific part of the bike based on the applied brake and a 
 2. **Attach brake components** (calipers, discs, pads) to these dummies.  
 3. **Save your model** and test in-game.  
 
-### 🔹 **Method 2: Using JSON Configuration (Recommended)**  
-Instead of renaming dummies, you can define brake rotation values **via a JSON file** inside `ModelExtras/data/`.  
+### 🔹 **Method 2: Using JSONC Configuration (Recommended)**  
+Instead of renaming dummies, you can define brake rotation values **via a JSONC file** inside `ModelExtras/data/`.  
 
 #### 📂 **File Location & Naming**  
-📌 **Path:** `ModelExtras/data/<model_id or model_name>.json`  
-📌 **Example File:** `ModelExtras/data/522.json` _(for model_ID 522)_  
+📌 **Path:** `ModelExtras/data/<model_id or model_name>.jsonc`  
+📌 **Example File:** `ModelExtras/data/522.jsonc` _(for model_ID 522)_  
 
-#### 📝 **Example JSON Configuration**  
-```json
+#### 📝 **Example JSONC Configuration**  
+```jsonc
 {
-    "FrontBrake": {
-        "MaxRotation": 90.0
+    "frontbrake": {
+        "maxrotation": 90.0
     },
-    "RearBrake": {
-        "MaxRotation": 45.0
+    "rearbrake": {
+        "maxrotation": 45.0
     }
 }
 ```  
