@@ -36,20 +36,20 @@ By following these steps, you integrate the RPM Meter feature into your model, p
 ![](https://i.ibb.co/4gygx0D/68747470733a2f2f692e6962622e636f2f774a7a33774a372f73706565646f6d657465722e706e67.png)
 
 
-## JSON Configuration Method (Recommended)  
+## JSONC Configuration Method (Recommended)  
 
-Instead of renaming nodes manually, you can **configure the data via JSON**, allowing easier tuning and adjustments.  
+Instead of renaming nodes manually, you can **configure the data via JSONC**, allowing easier tuning and adjustments.  
 
-### **📂 JSON File Location & Structure**  
+### **📂 JSONC File Location & Structure**  
 
-📌 **Path:** `ModelExtras/data/<model_id or model_name>.json`  
-📌 **Example File:** `ModelExtras/data/522.json` _(for model_ID 522)_  
+📌 **Path:** `ModelExtras/data/<model_id or model_name>.jsonc`  
+📌 **Example File:** `ModelExtras/data/522.jsonc` _(for model_ID 522)_  
 
-```json
+```jsonc
 {
-    "RPMMater": {
-        "MaxRPM": 100.0,
-        "MaxRotation": 100.0
+    "rpmmeter": {
+        "maxrpm": 100.0,
+        "maxrotation": 100.0
     }
 }
 
