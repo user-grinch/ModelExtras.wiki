@@ -13,7 +13,7 @@ Each light material has two states:
 To simulate the light glow, place a node/dummy on the area of the mesh where a corresponding light material is applied.
 The name of the dummy determines the type of light. Based on this name, the plugin will know to enable a corona (glow effect) at that position.
 
-The visual properties of each corona — such as its color, direction, size, and intensity — are defined in the vehicle’s .json config file (e.g. burrito.json).
+The visual properties of each corona — such as its color, direction, size, and intensity — are defined in the vehicle’s .jsonc config file (e.g. burrito.jsonc).
 
 ## ✨ Variants
 
@@ -67,7 +67,7 @@ Strobe lights are high-intensity flashing lights often used in emergency vehicle
 **📃 How it works:**
 - ⚡ Strobes will automatically flash on and off at a rapid rate.
 - 🔁 Each strobe is independent, allowing varied flashing patterns via configuration.
-- 🎛️ Their flashing behavior can be adjusted via JSON config
+- 🎛️ Their flashing behavior can be adjusted via JSONC config
 
 <br>**💡Tip:** Ideal for emergency vehicles like police cars, ambulances, fire trucks, or even futuristic custom vehicles.
 
@@ -139,7 +139,7 @@ They turn on according to the times indicated by their respective dummies, worki
 
 Each strobe dummy must be paired with a specific material color for the plugin to recognize and animate them correctly. You can create **up to 255 unique strobe light instances**, by naming each dummy as `strobe_light1`, `strobe_light2`, ..., up to `strobe_light255`.
 
-📌 *You can add `StrobeDelay (in milliseconds)` in the JSON  to specify the amount of delay time*
+📌 *You can add `strobedelay (in milliseconds)` in the JSONC  to specify the amount of delay time*
 
 ### ☀️ Other Light Types
 - **🔆 light_day** → Day Light `Color: 0 18 255`
@@ -183,13 +183,13 @@ Prefer switching to the recommended method for better features and stability.
 
 
 ## ⚙️ Configuration (Recommended)
-Instead of renaming nodes in the model, use a **JSON file** stored in `ModelExtras/data/`.
+Instead of renaming nodes in the model, use a **JSONC file** stored in `ModelExtras/data/`.
 
 ### 📂 **File Location & Structure**
 
-📌 **Path:** `ModelExtras/data/<FILENAME>.json`
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc`
 
-Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are valid (`602` is the model index for the vehicle 'alpha`). 
+Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both are valid (`602` is the model index for the vehicle 'alpha`). 
 <br/>
 **💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
 
@@ -216,7 +216,7 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
 
 ```
 📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`). 
-- It must be the same name that exists in the model. If there is a `_prim` parameter in the dummy name, it should be ignored. Json will override it.
+- It must be the same name that exists in the model. If there is a `_prim` parameter in the dummy name, it should be ignored. Jsonc will override it.
 - You do not need to assign all the parameters to the dummy, if the parameter is not defined, it will use the default configuration. Some dummies, like spotlight for example, will have only some of the functional parameters.
 
 ### 🎨 Color 
