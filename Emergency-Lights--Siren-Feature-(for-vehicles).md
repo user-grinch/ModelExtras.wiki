@@ -38,7 +38,7 @@ They must begin with the name `sirenX`, X standing for the material index it's c
 
 ### 📂 **File Location & Structure**
 
-📌 **Path:** `ModelExtras/data/sirens/<FILENAME>.jsonc`
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc`
 
 Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both are valid (`602` is the model index for the vehicle 'alpha`). 
 <br/>**It is recommended to use modelnames instead of model index to avoid ID issues with other mods**
