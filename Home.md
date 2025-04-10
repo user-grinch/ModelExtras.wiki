@@ -15,12 +15,12 @@ ModelExtras **will not work by default**. You must adapt your pedestrian, vehicl
 
 ### 2. **Compatible with Other Mods**  
 ModelExtras works with models designed for:  
-- **EarShot**  (Funtionality included in ModelExtras)
-- **PedFuncs**  (Funtionality included in ModelExtras)
+- **EarShot**  (Functionality included in ModelExtras)  
+- **PedFuncs**  (Functionality included in ModelExtras)  
 - **VehFuncs**  
 - **EnhFuncs**  
-- **ImVehFt**  (Funtionality included in ModelExtras)
-- **AVS** (Funtionality included in ModelExtras)
+- **ImVehFt**  (Functionality included in ModelExtras)  
+- **AVS** (Functionality included in ModelExtras)
 
 You can combine these mods for even more customization options.  
 
@@ -37,3 +37,28 @@ The sidebar includes detailed guides on:
 Whether you're modifying pedestrians, vehicles, or weapons, these resources will help you get the best results.  
 
 **Happy Modding! 🎮**  
+
+---
+
+## Getting Started
+
+### 🧾 What is JSONC?
+
+ModelExtras uses `.jsonc` files (JSON with Comments) for configuration. JSONC is just like regular JSON, but it allows comments using `//` or `/* */`, making files easier to understand and document.
+
+**Recommended editors:**
+- **Visual Studio Code** (with built-in JSONC support)
+- **Notepad++** (with JSON plugins)
+- **Sublime Text**
+
+These editors provide syntax highlighting, formatting, and comment support for JSONC files.
+
+### 🛠 3D Modeling Software & Plugins
+
+To create or adapt models for ModelExtras, use one of the following tools:
+
+- **3ds Max** – Use with **Kam's Max Script**
+- **Blender** – Use with **DragonFF Plugin**
+- **ZModeler2** – Built-in support for GTA formats
+
+These tools allow you to export compatible models for GTA: San Andreas after proper adaptation.
