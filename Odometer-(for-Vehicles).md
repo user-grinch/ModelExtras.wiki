@@ -46,19 +46,19 @@ By following these instructions, you integrate the Odometer feature into your mo
 <br/><br/><img src="https://i.ibb.co/k8h7FQS/image.png" width="300" height="300" /><img src="https://i.ibb.co/LCTyT9k/image.png" width="300" height="150" /><img src="https://i.ibb.co/HzWCWp0/image.png" width="300" height="150" /><br/><br/>
 ![](https://i.ibb.co/FDmbVy1/image.png)
 
-## JSON Configuration Method (Recommended)  
+## JSONC Configuration Method (Recommended)  
 
-Instead of renaming nodes manually, you can **configure the data via JSON**, allowing easier tuning and adjustments.  
+Instead of renaming nodes manually, you can **configure the data via JSONC**, allowing easier tuning and adjustments.  
 
-### **📂 JSON File Location & Structure**  
+### **📂 JSONC File Location & Structure**  
 
-📌 **Path:** `ModelExtras/data/<model_id or model_name>.json`  
-📌 **Example File:** `ModelExtras/data/522.json` *(for model_ID 522)*  
+📌 **Path:** `ModelExtras/data/<model_id or model_name>.jsonc`  
+📌 **Example File:** `ModelExtras/data/522.jsonc` *(for model_ID 522)*  
 
 ```json
 {
-    "Odometer": {
-        "KPH": true,
-        "Digital": false
+    "odometer": {
+        "kph": true,
+        "digital": false
     }
 }
