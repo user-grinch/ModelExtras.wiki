@@ -111,8 +111,56 @@ num_variations 8
 ## 🛠️ How to Use  
 📌 **Place the `.ivfc` file** inside:  
 ```
-ModelExtras/colors/
+ModelExtras/data/
 ```
 📌 Make sure the **vehicle ID** matches the **intended vehicle model**.  
 
-Hope this helps! 🚀 Let me know if you need any modifications! 😃
+Got it! Here's the updated section in **Markdown format** that includes support for the new **JSONC** format alongside the original `.ivfc` format:
+
+
+## JSONC Configuration Method (Recommended)  
+
+Instead of renaming nodes manually, you can **configure the data via JSONC**, allowing easier tuning and adjustments.  
+
+### **📂 JSONC File Location & Structure**  
+
+📌 **Path:** `ModelExtras/data/<model_id or model_name>.jsonc`  
+📌 **Example File:** `ModelExtras/data/522.jsonc` *(for model_ID 522)*  
+
+### 📁 File Structure
+A JSONC file contains the following fields:
+
+- `"carcols"` – The main object.
+  - `"colors"` – A list of RGB color values.
+  - `"variations"` – A list of color combinations using indices from the color list.
+
+## 📄 JSONC Example
+
+```jsonc
+// the name of the json file must either be the model id or model name
+
+{
+  "carcols": {
+    "colors": [
+      { "red": 255, "green": 0, "blue": 0 },     // Red 🔴
+      { "red": 255, "green": 0, "blue": 0 },     // Red again 🔴
+      { "red": 255, "green": 0, "blue": 0 },     // Red again 🔴
+      { "red": 0, "green": 255, "blue": 0 },     // Green 🟢
+      { "red": 0, "green": 255, "blue": 0 },     // Green again 🟢
+      { "red": 0, "green": 255, "blue": 0 },     // Green again 🟢
+      { "red": 0, "green": 0, "blue": 255 },     // Blue 🔵
+      { "red": 0, "green": 0, "blue": 255 }      // Blue again 🔵
+    ],
+    "variations": [
+      { "primary": 0, "secondary": 0, "tertiary": 0, "quaternary": 0 },
+      { "primary": 1, "secondary": 0, "tertiary": 0, "quaternary": 0 },
+      { "primary": 2, "secondary": 0, "tertiary": 0, "quaternary": 0 },
+      { "primary": 3, "secondary": 0, "tertiary": 0, "quaternary": 0 },
+      { "primary": 4, "secondary": 0, "tertiary": 0, "quaternary": 0 },
+      { "primary": 5, "secondary": 0, "tertiary": 0, "quaternary": 0 },
+      { "primary": 6, "secondary": 0, "tertiary": 0, "quaternary": 0 },
+      { "primary": 7, "secondary": 0, "tertiary": 0, "quaternary": 0 }
+    ]
+  }
+}
+```
