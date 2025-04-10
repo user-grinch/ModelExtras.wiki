@@ -3,7 +3,7 @@
 Spoilers can be animated to move when the vehicle's speed exceeds a certain threshold. The spoiler will adjust its rotation dynamically based on the speed, adding a realistic, responsive effect.
 
 ### 📃 How it Works:
-When a vehicle reaches a predefined speed, the spoiler will begin to animate, rotating according to the configured speed. The speed threshold, rotation angle, and animation time are customizable through the **JSON** configuration, or alternatively, you can add rotation and time information directly to the model dummy itself.
+When a vehicle reaches a predefined speed, the spoiler will begin to animate, rotating according to the configured speed. The speed threshold, rotation angle, and animation time are customizable through the **JSONC** configuration, or alternatively, you can add rotation and time information directly to the model dummy itself.
 
 1. **Rotation**: Defines how much the spoiler rotates.
 2. **Trigger Speed**: The speed at which the spoiler starts to move.
@@ -13,29 +13,29 @@ When a vehicle reaches a predefined speed, the spoiler will begin to animate, ro
 
 You can configure animated spoilers in **two ways**:
 
-### 📝 **1. JSON-Based Configuration** (Recommended)
+### 📝 **1. JSONC-Based Configuration** (Recommended)
 
-Spoilers are configured through a **JSON** file, stored in `ModelExtras/data/`. The following structure allows you to control the spoiler's animation properties.
+Spoilers are configured through a **JSONC** file, stored in `ModelExtras/data/`. The following structure allows you to control the spoiler's animation properties.
 
 📂 **File Location & Structure**
 
-📌 **Path:** `ModelExtras/data/<FILENAME>.json`
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc`
 
 **Tip**: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.
 
-```json
+```jsonc
 {
-  "Spoilers": {
+  "spoilers": {
     "SPOILER_NAME": {
-      "Rotation": 30.0,
-      "Time": 3000,
-      "TriggerSpeed": 20
+      "rotation": 30.0,
+      "time": 3000,
+      "triggerspeed": 20
     }
   }
 }
 ```
 
-### 🧿 **JSON Parameter Breakdown**:
+### 🧿 **JSONC Parameter Breakdown**:
 - **SPOILER_NAME**: The name of the spoiler node or dummy (e.g., `movspoiler`, `movspoiler2_30.0_3000` (if using params), `movspoiler3` - This must match the vehicle dummy name).
 - **Rotation**: The maximum rotation of the spoiler when triggered. (`float`, default is 30.0 degrees).
 - **Time**: The duration in milliseconds for the spoiler to fully rotate. (`int`, default is 3000 ms).
@@ -52,7 +52,7 @@ For example:
   - `40.0` is the rotation in degrees.
   - `4000` is the time in milliseconds for the animation.
 
-This method eliminates the need for a separate JSON file but is less flexible. **JSON** configuration is the recommended approach for more control.
+This method eliminates the need for a separate JSONC file but is less flexible. **JSONC** configuration is the recommended approach for more control.
 
 ### 🛠️ **Multiple Spoilers**
 
@@ -65,4 +65,4 @@ For example, if a vehicle has multiple spoilers, you can configure them as follo
 - `movspoiler_3_50.0_5000` for the third spoiler.
 
 ### 🚀 Conclusion
-Animated spoilers add a dynamic, immersive effect to your vehicle, making it feel more responsive to changes in speed. You can easily set up animated spoilers using either the **JSON configuration** (recommended) or by directly naming the model's dummy according to the `movspoiler_<rotation>_<time>` convention.
+Animated spoilers add a dynamic, immersive effect to your vehicle, making it feel more responsive to changes in speed. You can easily set up animated spoilers using either the **JSONC configuration** (recommended) or by directly naming the model's dummy according to the `movspoiler_<rotation>_<time>` convention.
