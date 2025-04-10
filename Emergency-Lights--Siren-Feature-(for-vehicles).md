@@ -236,8 +236,6 @@ Defines the style of movement:
 
 ## 📄Complete Example
 
-### 🪧 Notice: To make it work properly, please delete all the comments starting from "//". 
- 
 ```jsonc
 {
     "sirens": {
