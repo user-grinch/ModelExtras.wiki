@@ -44,7 +44,7 @@ Whether you're modifying pedestrians, vehicles, or weapons, these resources will
 
 ### 🧾 What is JSONC?
 
-ModelExtras uses `.jsonc` files (JSON with Comments) for configuration. JSONC is just like regular JSON, but it allows comments using `//` or `/* */`, making files easier to understand and document.
+ModelExtras uses `.jsonc` files (JSON with Comments) for configuration. JSONC is just like regular JSON, but it allows comments using `//` or `/* */`, making files easier to understand and document. The plugin uses these `.jsonc` files for vehicle configurations (ImVehft carcols `.ivfc`, sirens `.eml`, AVS sirens `.json`) are loaded from `ModelExtras/data` folder.
 
 **Recommended editors:**
 - **Visual Studio Code** (with built-in JSONC support)
