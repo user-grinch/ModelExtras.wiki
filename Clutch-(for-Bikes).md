@@ -8,7 +8,7 @@ This feature **animates the clutch** when the bike changes gears, offering a mor
 ### **How It Works:**  
 The clutch animation is controlled by either of the following methods:
 1. **Node Naming Convention** → A quick and straightforward approach (Basic method).  
-2. **JSON Configuration** → A more flexible and recommended method for advanced control.
+2. **JSONC Configuration** → A more flexible and recommended method for advanced control.
 
 ## 🛠️ Method 1: Using Dummy Node Naming (Basic Setup)  
 
@@ -20,28 +20,28 @@ To define the clutch's rotation, create a **node** in your model using the follo
 📌 **Example:**  
 - `x_clutch_45` → The clutch **rotates 45 degrees** on the Z-axis when shifting gears.
 
-This method works well for simpler setups but lacks flexibility. For more **fine-tuned control**, use **Method 2 (JSON)**.
+This method works well for simpler setups but lacks flexibility. For more **fine-tuned control**, use **Method 2 (JSONC)**.
 
 
-## 🛠️ Method 2: Using JSON Configuration (Recommended)  
+## 🛠️ Method 2: Using JSONC Configuration (Recommended)  
 
-Instead of renaming nodes, you can **configure the clutch animation via JSON**, providing more flexibility and ease of tuning.
+Instead of renaming nodes, you can **configure the clutch animation via JSONC**, providing more flexibility and ease of tuning.
 
-### **📂 JSON File Location & Structure**  
+### **📂 JSONC File Location & Structure**  
 
-📌 **Path:** `ModelExtras/data/<model_id>.json`  
-📌 **Example File:** `ModelExtras/data/522.json` *(for model ID 522)*
+📌 **Path:** `ModelExtras/data/<model_id>.jsonc`  
+📌 **Example File:** `ModelExtras/data/522.jsonc` *(for model ID 522)*
 
-### **Example JSON Configuration**  
-```json
+### **Example JSONC Configuration**  
+```jsonc
 {
-    "Clutch": {
-        "Offset": 45.0
+    "clutch": {
+        "offset": 45.0
     }
 }
 ```
 
-### ✅ **Advantages of JSON Configuration**  
+### ✅ **Advantages of JSONC Configuration**  
 ✔ **Easier tuning** → Adjust clutch rotation without altering the model files.  
 ✔ **More control** → Fine-tune clutch behavior across different bikes.  
 ✔ **Flexible updates** → Update settings dynamically without re-exporting the model.
