@@ -47,20 +47,20 @@ To use kilometers per hour:
 By following these steps, you integrate the Speedometer feature into your model, providing a simulated representation of the vehicle's speed on the dashboard.
 
 
-## JSON Configuration Method (Recommended)  
+## JSONC Configuration Method (Recommended)  
 
-Instead of renaming nodes manually, you can **configure the data via JSON**, allowing easier tuning and adjustments.  
+Instead of renaming nodes manually, you can **configure the data via JSONC**, allowing easier tuning and adjustments.  
 
-### **📂 JSON File Location & Structure**  
+### **📂 JSONC File Location & Structure**  
 
-📌 **Path:** `ModelExtras/data/<model_id or model_name>.json`  
-📌 **Example File:** `ModelExtras/data/522.json` _(for model_ID 522)_  
+📌 **Path:** `ModelExtras/data/<model_id or model_name>.jsonc`  
+📌 **Example File:** `ModelExtras/data/522.jsonc` _(for model_ID 522)_  
 
-```json
+```jsonc
 {
-    "SpeedMeter": {
-        "MaxSpeed": 100.0,
-        "MaxRotation": 100.0,
-        "KPH": true
+    "speedmeter": {
+        "maxspeed": 100.0,
+        "maxrotation": 100.0,
+        "kph": true
     }
 }
