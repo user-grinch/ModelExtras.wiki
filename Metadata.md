@@ -7,11 +7,11 @@ This section **does not** affect gameplay or visual features but is helpful for 
 ### 📌 Example:
 ```json
 {
-  "Metadata": {
-    "Author": "Grinch_",
-    "Desc": "Lamborghini Aventador SVJ",
-    "CreationTime": "2023-10-01",
-    "MinVer": 10700
+  "metadata": {
+    "author": "Grinch_",
+    "desc": "Lamborghini Aventador SVJ",
+    "creationtime": "2023-10-01",
+    "minver": 10700
   }
 }
 ```
