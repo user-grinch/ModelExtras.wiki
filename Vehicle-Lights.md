@@ -198,17 +198,17 @@ Both model & modelname are valid `FILENAME`. `602.json` or `alpha.json` both are
 {
   "Lights": {
     "YOUR_DUMMY_NAME": {
-      "Color": { "R": 0, "G": 255, "B": 0, "A": 200 },
-      "CoronaSize": 0.5,
-      "StrobeDelay": 0,
-      "Type": "directional",
-      "Parent": "rear-bumper",
-      "Shadow": { 
-          "OffsetX": 0.0,
-          "OffsetY": 0.0,
-          "Rotation": 0,
-          "SizeX": 1.0,
-          "SizeY": 1.0 
+      "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
+      "coronasize": 0.5,
+      "strobedelay": 0,
+      "type": "directional",
+      "parent": "rear-bumper",
+      "shadow": { 
+          "offsetx": 0.0,
+          "offsety": 0.0,
+          "rotation": 0,
+          "sizex": 1.0,
+          "sizey": 1.0 
       }
     }
   }
@@ -247,10 +247,10 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 - `rear-bumper`
 
 ### ⚫ Shadow 
-- `Offset`: Determines shadow distance from the vehicle. Use `0.0` in both `OffsetX` & `OffsetY` to use default offsets.<br/>
+- `Offset`: Determines shadow distance from the vehicle. Use `0.0` in both `offsetx` & `offsety` to use default offsets.<br/>
 - `Size` : Determines the size of the shadow. <br/>
-        `0.0` in `SizeX` or `SizeY` will make the shadow dissappear. <br/>
-        `1.0` in both `SizeX` & `SizeY` to use default size. <br/><br/>
+        `0.0` in `sizex` or `sizey` will make the shadow dissappear. <br/>
+        `1.0` in both `sizex` & `sizey` to use default size. <br/><br/>
 - `Rotation`:Offsets shadow rotation. Default rotation is already set. Supports values from `-360` to `360`.
 
 
