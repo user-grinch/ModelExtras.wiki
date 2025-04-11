@@ -322,17 +322,17 @@ Defines the style of movement:
                     "green": 255,
                     "blue": 255,
                     "alpha": 255
-                },
+                   },
                 "shadow": {
                     "offset": 0.0,
 
                     "size": 1.0,
         
                     "type": "pointlight"
-                },
+                   },
                 "state": 1,
                 "pattern": []
-            }
+               }
             }
         }
     }
