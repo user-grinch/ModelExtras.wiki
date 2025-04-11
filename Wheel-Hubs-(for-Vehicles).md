@@ -5,14 +5,14 @@
 **ImVehFt** supports **up to six** types of wheel hubs. Each hub must be correctly attached to its respective wheel:  
 
 🔹 **Right Side:**  
-   - 🛞 **Front:** `wheel_RF_dummy` → `hub_rf`  
-   - 🛞 **Middle:** `wheel_RM_dummy` → `hub_rm`  
-   - 🛞 **Rear:** `wheel_RR_dummy` → `hub_rb`  
+   - 🛞 **Front:** `wheel_rf_dummy` → `hub_rf`  
+   - 🛞 **Middle:** `wheel_rm_dummy` → `hub_rm`  
+   - 🛞 **Rear:** `wheel_rr_dummy` → `hub_rb`  
 
 🔹 **Left Side:**  
-   - 🛞 **Front:** `wheel_LF_dummy` → `hub_lf`  
-   - 🛞 **Middle:** `wheel_LM_dummy` → `hub_lm`  
-   - 🛞 **Rear:** `wheel_LR_dummy` → `hub_lb`  
+   - 🛞 **Front:** `wheel_lf_dummy` → `hub_lf`  
+   - 🛞 **Middle:** `wheel_lm_dummy` → `hub_lm`  
+   - 🛞 **Rear:** `wheel_lr_dummy` → `hub_lb`  
 
 ## 📌 Component Naming & Structure  
 Each **hub** should be a **separate component** and **must not** be placed inside the brake pads dummy.  
