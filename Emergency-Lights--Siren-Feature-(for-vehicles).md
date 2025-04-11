@@ -175,7 +175,7 @@ Defines **shadow properties** for the siren.
 
 ### 🔧 Properties:
 - `size`: Shadow **size**.
-- `type`: Shadow **type** (`"pointlight"`, `"narrow"`, `"round"`, `"tightfocued"`).
+- `type`: Shadow **type**, texture name in "textures" folder (`"pointlight"`, `"narrow"`, `"round"`, `"tightfocued"`). 
 - `offset`: Shadow **offset**.
 
 ### ✨ Example
@@ -328,7 +328,7 @@ Defines the style of movement:
 
                     "size": 1.0,
         
-                    "type": 11
+                    "type": "pointlight"
                 },
                 "state": 1,
                 "pattern": []
