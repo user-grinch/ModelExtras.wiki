@@ -206,7 +206,7 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
       "shadow": { 
           "offsetx": 0.0,
           "offsety": 0.0,
-          "rotation": 0,
+          "rotoffset": 45,
           "sizex": 1.0,
           "sizey": 1.0 
       }
@@ -251,6 +251,6 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 - `Size` : Determines the size of the shadow. <br/>
         `0.0` in `sizex` or `sizey` will make the shadow dissappear. <br/>
         `1.0` in both `sizex` & `sizey` to use default size. <br/><br/>
-- `Rotation`:Offsets shadow rotation. Default rotation is already set. Supports values from `-360` to `360`.
+- `rotoffset`: ModelExtras has predefines rotations set for each light. This adds an offset (NOT absolute rotation) to it. Test it out with `0` as the value. if you want to move it clockwise use `0 to -180` or for counter-clockwise use `0 to 180`.
 
 
