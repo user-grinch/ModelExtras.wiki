@@ -247,11 +247,18 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 - `rear-bumper`
 
 ### ⚫ Shadow 
-- `Offset`: Determines shadow distance from the vehicle. Use `0.0` in both `offsetx` & `offsety` to use default offsets.<br/>
-- `Size` : Determines the size of the shadow. <br/>
-        `0.0` in `sizex` or `sizey` will make the shadow dissappear. <br/>
-        `1.0` in both `sizex` & `sizey` to use default size. <br/><br/>
-- **`rotoffset`**: This adds a rotation **offset** (not an absolute rotation) to the predefined light rotations in `ModelExtras`.  
+- `offsetx`: Determines shadow distance (in the x axis) from the vehicle. 
+        `0.0` -> use default offsets.<br/>
+- `offsety`: Determines shadow distance (in the y axis) from the vehicle. 
+        `0.0` -> use default offsets.<br/>
+- `sizex` : Determines the width of the shadow. <br/>
+        `0.0` -> make the shadow dissappear. <br/>
+        `1.0` -> use default size. <br/><br/>
+- `sizey` : Determines the height of the shadow. <br/>
+        `0.0` -> make the shadow dissappear. <br/>
+        `1.0` -> use default size. <br/><br/>
+
+- **`angleOffset`**: This adds a rotation **offset** (not an absolute rotation) to the predefined light positions (angles) in `ModelExtras`.  
   Set it to `0` to see the default behavior.  
   - Use values from `0` to `-180` to rotate the light **clockwise**.  
   - Use values from `0` to `180` to rotate the light **counter-clockwise**.
