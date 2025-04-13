@@ -251,6 +251,10 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 - `Size` : Determines the size of the shadow. <br/>
         `0.0` in `sizex` or `sizey` will make the shadow dissappear. <br/>
         `1.0` in both `sizex` & `sizey` to use default size. <br/><br/>
-- `rotoffset`: ModelExtras has predefines rotations set for each light. This adds an offset (NOT absolute rotation) to it. Test it out with `0` as the value. if you want to move it clockwise use `0 to -180` or for counter-clockwise use `0 to 180`.
+- **`rotoffset`**: This adds a rotation **offset** (not an absolute rotation) to the predefined light rotations in `ModelExtras`.  
+  Set it to `0` to see the default behavior.  
+  - Use values from `0` to `-180` to rotate the light **clockwise**.  
+  - Use values from `0` to `180` to rotate the light **counter-clockwise**.
+
 
 
