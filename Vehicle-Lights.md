@@ -132,10 +132,10 @@ They turn on according to the times indicated by their respective dummies, worki
 - **⭯ spotlight_dummy** → Object that will be rotated from its pivot along with the spot lights.
 
 ### 🚨 Strobe Lights
-- **⚡ strobe_light1** → `Material Color: 255 200 1`  
-- **⚡ strobe_light2** → `Material Color: 255 200 2`  
-- **⚡ strobe_light3** → `Material Color: 255 200 3`  
-- **⚡ strobe_light255** → `Material Color: 255 200 255`
+- **⚡ strobe_light1** → `Material Color: 255 199 1`  
+- **⚡ strobe_light2** → `Material Color: 255 199 2`  
+- **⚡ strobe_light3** → `Material Color: 255 199 3`  
+- **⚡ strobe_light255** → `Material Color: 255 199 255`
 
 Each strobe dummy must be paired with a specific material color for the plugin to recognize and animate them correctly. You can create **up to 255 unique strobe light instances**, by naming each dummy as `strobe_light1`, `strobe_light2`, ..., up to `strobe_light255`.
 
