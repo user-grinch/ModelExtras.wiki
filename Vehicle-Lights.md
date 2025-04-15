@@ -206,7 +206,7 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
       "shadow": { 
           "offsetx": 0.0,
           "offsety": 0.0,
-          "rotoffset": 45,
+          "angleoffset": 45,
           "sizex": 1.0,
           "sizey": 1.0 
       }
