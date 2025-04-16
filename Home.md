@@ -31,8 +31,6 @@ Perfect! Since that section includes metadata as part of the model/config file, 
 
 Here’s the updated and expanded version of the **Guidelines** section, now including metadata tips:
 
----
-
 ### 4. **Guidelines**
 
 1. **Avoid Undocumented Features**  
