@@ -27,6 +27,42 @@ You can combine these mods for even more customization options.
 ### 3. **Node Name Limitations**  
 The game limits node names to **23 characters**. Exceeding this may cause crashes or problems, so keep names short.  
 
+Perfect! Since that section includes metadata as part of the model/config file, we can add a **Metadata Guidelines** subsection to the existing list for clarity and best practices.
+
+Here’s the updated and expanded version of the **Guidelines** section, now including metadata tips:
+
+---
+
+### 4. **Guidelines**
+
+1. **Avoid Undocumented Features**  
+   Do not use undocumented features, as they are not officially supported and may be changed or removed without warning in future updates. Many *ImVehFt* models rely on such features, which often results in unpredictable behavior and hard-to-debug issues.
+
+2. **Explicitly Define All Parameters**  
+   Never rely on default behavior. Always define every parameter explicitly. For example, even if your model doesn’t require a rotation and the plugin currently defaults to `0.0`, you should still include `rotation: 0.0` in the JSON. This ensures compatibility with future versions, where defaults might change or be removed.
+
+3. **Follow the JSONC Schema Closely**  
+   Stick to the provided JSONC schema and structure. Incorrect nesting, missing brackets, or misplaced fields can lead to silent failures. Always double-check formatting and field names, and validate against a known-good schema when possible.
+
+4. **Provide Accurate Metadata**  
+   Every config should include a `metadata` section to describe the model clearly. For example:
+   ```json
+   {
+     "metadata": {
+       "author": "Grinch_",
+       "desc": "Lamborghini Aventador SVJ",
+       "creationtime": "2023-10-01",
+       "minver": 10700
+     }
+   }
+   ```
+   - **author**: Your username or alias.
+   - **desc**: A short, meaningful description of the model.
+   - **creationtime**: Use the `YYYY-MM-DD` format.
+   - **minver**: Specifies the minimum required version of the plugin for compatibility. Keep this up to date if your model depends on newer features.
+
+   Including accurate metadata makes it easier to track versions, resolve compatibility issues, and support future maintenance.
+
 ## Sidebar Resources 👉 
 
 The sidebar includes detailed guides on:  
