@@ -72,8 +72,6 @@ Whether you're modifying pedestrians, vehicles, or weapons, these resources will
 
 **Happy Modding! 🎮**  
 
----
-
 ## Getting Started
 
 ### 🧾 What is JSONC?
