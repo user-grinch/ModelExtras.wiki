@@ -43,7 +43,7 @@ Here’s the updated and expanded version of the **Guidelines** section, now inc
    Stick to the provided JSONC schema and structure. Incorrect nesting, missing brackets, or misplaced fields can lead to silent failures. Always double-check formatting and field names, and validate against a known-good schema when possible.
 
 4. **Provide Accurate Metadata**  
-   Every config should include a `metadata` section to describe the model clearly. For example:
+   Every config must include a `metadata` section to describe the model clearly. Metadata section is mandatory for JSONC files to be considered valid. For example:
    ```json
    {
      "metadata": {
