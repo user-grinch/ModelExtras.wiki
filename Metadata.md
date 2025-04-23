@@ -1,6 +1,6 @@
 ## 🧾 Overview
 
-This section contains metadata about the vehicle model and its compatibility. This is mostly used for reference and version control, helping you and others quickly identify who made the model, what it's supposed to be, and whether it meets plugin requirements.
+This section of .JSONC file contains metadata about the vehicle model and its compatibility. This is mostly used for reference and version control, helping you and others quickly identify who made the model, what it's supposed to be, and whether it meets plugin requirements.
 
 This section **does not** affect gameplay or visual features but is helpful for organizing and tracking models when working with multiple mods or teams.
 
