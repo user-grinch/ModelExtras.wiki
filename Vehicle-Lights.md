@@ -249,10 +249,10 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 - `rear-bumper`
 
 ### ⚫ Shadow 
-- `offsetx`: Determines shadow distance (in the x axis) from the vehicle. 
-  - `0.0` -> use default offsets.
-- `offsety`: Determines shadow distance (in the y axis) from the vehicle. 
-  - `0.0` -> use default offsets.
+- `offsetx`: Specifies the horizontal distance (X-axis) of the shadow from the vehicle.
+- `0.0` -> default horizontal offset.
+- `offsety`: Specifies the vertical distance (Y-axis) of the shadow from the vehicle.
+- `0.0` -> default vertical offset.
 - `width` : Determines the width of the shadow. This works as a multiplier. <br/>
   - `0.0` -> make the shadow dissappear. <br/>
   - `1.0` -> use default size.
