@@ -199,16 +199,18 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
   "lights": {
     "YOUR_DUMMY_NAME": {
       "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
-      "coronasize": 0.5,
+      "corona": {
+          "size": 0.5,
+          "type": "directional",
+      },
       "strobedelay": 0,
-      "type": "directional",
       "parent": "rear-bumper",
       "shadow": { 
           "offsetx": 0.0,
           "offsety": 0.0,
           "angleoffset": 45,
-          "sizex": 1.0,
-          "sizey": 1.0 
+          "width": 1.0,
+          "height": 1.0 
       }
     }
   }
@@ -251,10 +253,10 @@ Specifies the car part the light is attached to. If the part is damaged or detac
   - `0.0` -> use default offsets.
 - `offsety`: Determines shadow distance (in the y axis) from the vehicle. 
   - `0.0` -> use default offsets.
-- `sizex` : Determines the width of the shadow. <br/>
+- `width` : Determines the width of the shadow. This works as a multiplier. <br/>
   - `0.0` -> make the shadow dissappear. <br/>
   - `1.0` -> use default size.
-- `sizey` : Determines the height of the shadow. <br/>
+- `height` : Determines the height of the shadow. This works as a multiplier. <br/>
   - `0.0` -> make the shadow dissappear. <br/>
   - `1.0` -> use default size.
 - **`angleOffset`**: This adds a rotation **offset** (not an absolute rotation) to the predefined light positions (angles) in ModelExtras.  
