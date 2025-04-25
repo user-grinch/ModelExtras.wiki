@@ -250,17 +250,20 @@ Specifies the car part the light is attached to. If the part is damaged or detac
 
 ### ⚫ Shadow 
 - `offsetx`: Specifies the horizontal distance (X-axis) of the shadow from the vehicle.
-- `0.0` -> default horizontal offset.
+  - `0.0` -> default horizontal offset.
 - `offsety`: Specifies the vertical distance (Y-axis) of the shadow from the vehicle.
-- `0.0` -> default vertical offset.
+  - `0.0` -> default vertical offset.
+
 - `width` : Determines the width of the shadow. This works as a multiplier. <br/>
   - `0.0` -> make the shadow dissappear. <br/>
   - `1.0` -> use default size.
 - `height` : Determines the height of the shadow. This works as a multiplier. <br/>
   - `0.0` -> make the shadow dissappear. <br/>
   - `1.0` -> use default size.
-- **`angleOffset`**: This adds a rotation **offset** (not an absolute rotation) to the predefined light positions (angles) in ModelExtras.  
+
+- `angleOffset`: This adds a rotation **offset** (not an absolute rotation) to the predefined light positions (angles) in ModelExtras.  
   Set it to `0` to see the default behavior.  
   - Use values from `0` to `-180` to rotate the light **clockwise**.  
   - Use values from `0` to `180` to rotate the light **counter-clockwise**.
-  - Alternatively, you have rotate the dummy directly inside the model. In that case that will be used (absolute rotation). This is to preserve compatibility with ImVehFt. (NOT RECOMMENDED) 
+  
+Alternatively, you have rotate the dummy directly inside the model. In that case that will be used (absolute rotation). This is to preserve compatibility with ImVehFt. (NOT RECOMMENDED) 
