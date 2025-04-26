@@ -201,7 +201,7 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
       "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
       "corona": {
           "size": 0.5,
-          "type": "directional",
+          "type": "directional"
       },
       "strobedelay": 0,
       "parent": "rear-bumper",
