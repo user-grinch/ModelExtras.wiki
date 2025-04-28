@@ -4,11 +4,6 @@ This feature **adjusts weapon models based on CJ’s body type** (fat, slim, or 
 
 ## 📌 Requirements  
 ✔️ A **weapon model** (`.dff` file)  
-✔️ **Three versions** of the weapon model:  
-   - `_fat` (for fat CJ)  
-   - `_slim` (for slim CJ)  
-   - `_muscle` (for muscular CJ)  
-
 ✔️ A **dummy object** named `x_body_state` inside the `.dff` file with three child nodes: `fat`, `slim`, and `muscle`.  
 
 ## ⚙️ How to Set It Up  
