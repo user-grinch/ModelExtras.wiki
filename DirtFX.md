@@ -41,6 +41,9 @@ This powerful method allows **any texture** on your vehicle to support dynamic d
 - Both the **clean** and **dirt** textures must be present in the `.txd` file.
 - The `_dt` texture should match the clean texture's resolution and UV layout for a seamless transition.
 - Any texture can use this system — body panels, bumpers, even custom accessories!
+- The textures must be in Raw Raster (uncompressed - no DXT1/3/5 etc) 
+![image](https://github.com/user-attachments/assets/293752c8-2ee7-4c14-ad2b-8b5fa940f49a)
+
 
 ## 🎨 Tips & Best Practices
 
