@@ -27,19 +27,19 @@ This powerful method allows **any texture** on your vehicle to support dynamic d
 ### 📦 How it works:
 
 1. **Assign your clean texture** like normal, e.g. `chassis_texture`.
-2. **Provide a dirty version** of that same texture in your `.txd` file, with `_dirt` added to the name:
-   - `chassis_texture_dirt`
+2. **Provide a dirty version** of that same texture in your `.txd` file, with `_dt` added to the name:
+   - `chassis_texture_dt`
 
-3. DirtFX will automatically detect the `_dirt` suffix and blend between `chassis_texture` and `chassis_texture_dirt` depending on the vehicle's dirt level.
+3. DirtFX will automatically detect the `_dt` suffix and blend between `chassis_texture` and `chassis_texture_dt` depending on the vehicle's dirt level.
 
 > 🧪 **Example**:  
 > - `door_diffuse` (clean)  
-> - `door_diffuse_dirt` (dirty variant)  
+> - `door_diffuse_dt` (dirty variant)  
 > As the dirt level increases, the clean texture gradually mixes with its dirt counterpart for a realistic effect.
 
 ### 📝 Requirements:
 - Both the **clean** and **dirt** textures must be present in the `.txd` file.
-- The `_dirt` texture should match the clean texture's resolution and UV layout for a seamless transition.
+- The `_dt` texture should match the clean texture's resolution and UV layout for a seamless transition.
 - Any texture can use this system — body panels, bumpers, even custom accessories!
 
 ## 🎨 Tips & Best Practices
