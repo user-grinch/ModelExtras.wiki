@@ -38,17 +38,17 @@ This powerful method allows **any texture** on your vehicle to support dynamic d
 > As the dirt level increases, the clean texture gradually mixes with its dirt counterpart for a realistic effect.
 
 ### 📝 Requirements:
-- Both the **clean** and **dirt** textures must be present in the `.txd` file.
+- Both the **clean** and **dirt** textures must be present in the vehicle `.txd` file.
 - The `_dt` texture should match the clean texture's resolution and UV layout for a seamless transition.
 - Any texture can use this system — body panels, bumpers, even custom accessories!
-- The textures must be in Raw Raster (uncompressed - no DXT1/3/5 etc) 
+- The both textures must be in Raw Raster (uncompressed - no DXT1/3/5 etc) 
 ![image](https://github.com/user-attachments/assets/293752c8-2ee7-4c14-ad2b-8b5fa940f49a)
 
 
 ## 🎨 Tips & Best Practices
 
 - 🧽 **Keep your dirt subtle** — Avoid overly aggressive grime unless you're going for a junkyard aesthetic.
-- 💾 **Optimize your `.txd`** — Dirt variants can increase file size. Consider compressing them or only applying dirt to key materials.
+- 💾 **Optimize your `.txd`** — Dirt variants can increase file size. Consider keeping only the dirt textures and their clean variant without compression and applying DirtFx only to the main materials.
 - 🧪 **Test in-game** — Watch how different parts of the vehicle blend as it gets dirty from driving. Fine-tune your textures for the best results.
 
 ## ⚙️ Behind the Scenes
