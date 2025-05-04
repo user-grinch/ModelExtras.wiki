@@ -45,7 +45,8 @@ Minimum required version of the **Model Extras** plugin for the model to work co
 
 Available versions,
 1. `10600` - v1.6
-2. `10700` - v1.7 (for future)
+2. `10700` - v1.7
+3. `20000` - v2.0
 
 ### ✅ Best Practices
 - Keep this section updated when publishing models.
