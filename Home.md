@@ -2,95 +2,97 @@
   <img src="https://github.com/user-grinch/ModelExtras/blob/main/resource/ModelExtras.png" width="400">
 </p>
 
-ModelExtras is a modification that adds extra functionality to pedestrian, vehicle, and weapon models in **GTA: San Andreas**. This mod enhances customization and introduces new features to improve your gaming experience.  
+**ModelExtras** is a modification that adds extra functionality to pedestrian, vehicle, and weapon models in **GTA: San Andreas**. This mod enhances customization and introduces new features to improve your gaming experience.
 
-⚠ **Important:** To work correctly, ModelExtras requires model adaptation. Pedestrian, vehicle, and weapon models must be adjusted accordingly. Detailed adaptation instructions are available in the sidebar.  
+⚠ **Important:** ModelExtras requires model adaptation. Pedestrian, vehicle, and weapon models must be adjusted accordingly. Detailed instructions are available in the sidebar.
 
-## Getting Started ✔️​ 
+## Getting Started ✔️
 
-Follow these key guidelines to use ModelExtras effectively:  
+Follow these key guidelines to use ModelExtras effectively:
 
-### 1. **Model Adaptation is Required**  
-ModelExtras **will not work by default**. You must adapt your pedestrian, vehicle, or weapon models for compatibility. See the sidebar for step-by-step adaptation instructions.  
+### 1. Model Adaptation is Required  
+ModelExtras **will not work by default**. You must adapt your pedestrian, vehicle, or weapon models for compatibility. See the sidebar for step-by-step adaptation instructions.
 
-### 2. **Compatible with Other Mods**  
-ModelExtras works with models designed for:  
-- **EarShot**  (Functionality included in ModelExtras)  
-- **PedFuncs**  (Functionality included in ModelExtras)  
-- **VehFuncs**  
-- **EnhFuncs**  
-- **ImVehFt**  (Functionality included in ModelExtras)  
-- **AVS** (Functionality included in ModelExtras)
+### 2. Compatible with Other Mods  
+ModelExtras works with models designed for:
+- **EarShot** (Functionality included)
+- **PedFuncs** (Functionality included)
+- **VehFuncs**
+- **EnhFuncs**
+- **ImVehFt** (Functionality included)
+- **AVS** (Functionality included)
 
-You can combine these mods for even more customization options.  
+You can combine these mods for even more customization options.
 
-### 3. **Node Name Limitations**  
-The game limits node names to **23 characters**. Exceeding this may cause crashes or problems, so keep names short.  
+### 3. Node Name Limitations  
+The game limits node names to **23 characters**. Exceeding this may cause crashes or problems, so keep names short and descriptive.
 
-Perfect! Since that section includes metadata as part of the model/config file, we can add a **Metadata Guidelines** subsection to the existing list for clarity and best practices.
+### 4. JSONC Configuration Files  
 
-Here’s the updated and expanded version of the **Guidelines** section, now including metadata tips:
+ModelExtras uses `.jsonc` files (JSON with Comments) for configuration. JSONC works like standard JSON but supports inline comments using `//` or `/* */`. These files are loaded from the `ModelExtras/data` folder.
 
-### 4. **Guidelines**
+**Used for:**  
+- ImVehFt carcols `.ivfc`  
+- Enhanced sirens `.eml`  
+- AVS sirens and model configs `.json`
 
-1. **Avoid Undocumented Features**  
-   Do not use undocumented features, as they are not officially supported and may be changed or removed without warning in future updates. Many *ImVehFt* models rely on such features, which often results in unpredictable behavior and hard-to-debug issues.
-
-2. **Explicitly Define All Parameters**  
-   Never rely on default behavior. Always define every parameter explicitly. For example, even if your model doesn’t require a rotation and the plugin currently defaults to `0.0`, you should still include `rotation: 0.0` in the JSON. This ensures compatibility with future versions, where defaults might change or be removed.
-
-3. **Follow the JSONC Schema Closely**  
-   Stick to the provided JSONC schema and structure. Incorrect nesting, missing brackets, or misplaced fields can lead to silent failures. Always double-check formatting and field names, and validate against a known-good schema when possible.
-
-4. **Provide Accurate Metadata**  
-   Every config must include a `metadata` section to describe the model clearly. Metadata section is mandatory for JSONC files to be considered valid. For example:
-   ```json
-   {
-     "metadata": {
-       "author": "Grinch_",
-       "desc": "Lamborghini Aventador SVJ",
-       "creationtime": "2023-10-01",
-       "minver": 10700
-     }
-   }
-   ```
-   - **author**: Your username or alias.
-   - **desc**: A short, meaningful description of the model.
-   - **creationtime**: Use the `YYYY-MM-DD` format.
-   - **minver**: Specifies the minimum required version of the plugin for compatibility. Keep this up to date if your model depends on newer features.
-
-   Including accurate metadata makes it easier to track versions, resolve compatibility issues, and support future maintenance.
-
-## Sidebar Resources 👉 
-
-The sidebar includes detailed guides on:  
-✔ Adapting your models  
-✔ Ensuring compatibility  
-✔ Using ModelExtras to its full potential  
-
-Whether you're modifying pedestrians, vehicles, or weapons, these resources will help you get the best results.  
-
-**Happy Modding! 🎮**  
-
-## Getting Started
-
-### 🧾 What is JSONC?
-
-ModelExtras uses `.jsonc` files (JSON with Comments) for configuration. JSONC is just like regular JSON, but it allows comments using `//` or `/* */`, making files easier to understand and document. The plugin uses these `.jsonc` files for vehicle configurations (ImVehft carcols `.ivfc`, sirens `.eml`, AVS sirens `.json`) are loaded from `ModelExtras/data` folder.
-
-**Recommended editors:**
-- **Visual Studio Code** (with built-in JSONC support)
-- **Notepad++** (with JSON plugins)
+**Recommended Editors:**  
+- **Visual Studio Code** (built-in support)  
+- **Notepad++** (with JSON plugin)  
 - **Sublime Text**
 
-These editors provide syntax highlighting, formatting, and comment support for JSONC files.
+#### Reloading Configuration  
+You can reload `.jsonc` config files without restarting the game by using the `MERELOAD` cheat code.
 
-### 🛠 3D Modeling Software & Plugins
+- Player must be inside a vehicle to reload that vehicle’s config
+- `DeveloperMode` must be enabled in the `.ini` file
 
-To create or adapt models for ModelExtras, use one of the following tools:
+### 5. Guidelines for JSONC Files and Metadata
 
-- **3ds Max** – Use with **Kam's Max Script**
-- **Blender** – Use with **DragonFF Plugin**
-- **ZModeler2** – Built-in support for GTA formats
+- Avoid Undocumented Features  
+Do not rely on undocumented behavior, especially from other mods. These features are unsupported and may change or break at any time. Many *ImVehFt* models suffer from this and may behave unpredictably.
 
-These tools allow you to export compatible models for GTA: San Andreas after proper adaptation.
+- Explicitly Define All Parameters  
+Always define every field in your configuration, even if you think it’s optional:
+```json
+"rotation": 0.0
+````
+
+This ensures your config remains valid in future versions where defaults might be removed or changed.
+
+- Follow the JSONC Schema Closely
+
+Make sure your structure is clean and matches the expected format:
+
+* Properly nest fields
+* Use correct data types
+* Avoid typos or missing commas/brackets
+
+Validate your files against a known working example whenever possible.
+
+- Provide Accurate Metadata
+
+Each config must include a `metadata` section. This helps with debugging, version control, and future compatibility.
+
+```json
+{
+  "metadata": {
+    "author": "Grinch_",
+    "desc": "Lamborghini Aventador SVJ",
+    "creationtime": "2023-10-01",
+    "minver": 10700
+  }
+}
+```
+Read more about it [here](https://github.com/user-grinch/ModelExtras/wiki/Metadata)
+
+## Sidebar Resources 👉
+
+The sidebar includes detailed guides on:
+✔ Adapting your models
+✔ Ensuring compatibility
+✔ Using ModelExtras to its full potential
+
+Whether you're modifying pedestrians, vehicles, or weapons, these resources will help you get the best results.
+
+**Happy Modding! 🎮**
