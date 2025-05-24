@@ -198,14 +198,15 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
 {
   "lights": {
     "YOUR_DUMMY_NAME": {
-      "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
       "corona": {
+          "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
           "size": 0.5,
           "type": "directional"
       },
       "strobedelay": 0,
       "parent": "rear-bumper",
       "shadow": { 
+          "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
           "offsetx": 0.0,
           "offsety": 0.0,
           "angleoffset": 45,
