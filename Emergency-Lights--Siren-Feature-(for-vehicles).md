@@ -25,8 +25,8 @@ Every model with a siren **must** be configured with a JSONC manifest. Without a
 In order for a material to be recognized as a siren material:
 
 🔴 Red: `1-255`<br/>
-🟢 Green `255` <br/>
-🔵 Blue `255` <br/>
+🟢 Green always `255` <br/>
+🔵 Blue always `255` <br/>
 
 Texture: Name should start with `siren`. For example `sirenlight128` <br/>
 
