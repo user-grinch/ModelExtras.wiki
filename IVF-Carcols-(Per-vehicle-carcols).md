@@ -1,4 +1,4 @@
-## IVF Carcols Method (Legacy)
+# IVF Carcols Method (Legacy)
 
 The **IVF Carcols** file (`.ivfc` extension) is used to define **custom vehicle color variations** in *GTA: San Andreas* when using **ModelExtras**. It allows separate color configurations **independent** of `carcols.dat`. <br>
 You can open it with any notepad. The file can have any name (it is preferable to name it with the name of the vehicle model, for better organization), but the `.ivfc` extension is mandatory.
@@ -118,7 +118,7 @@ ModelExtras/data/
 Got it! Here's the updated section in **Markdown format** that includes support for the new **JSONC** format alongside the original `.ivfc` format:
 
 
-## JSONC Configuration Method (Recommended)  
+# JSONC Configuration Method (Recommended)  
 
 Instead of renaming nodes manually, you can **configure the data via JSONC**, allowing easier tuning and adjustments.  
 
