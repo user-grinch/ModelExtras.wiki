@@ -96,10 +96,11 @@ Controls the **diffuse properties** of the material.
 ```
 
 ### 4️⃣ **`radius`**
-Defines the **radius** of the siren corona.
+Defines the viewing angle of the corona 
 ```json
-"radius": 10.0
+"radius": 270.0
 ```
+270 deg - viewable from 3 sides
 
 ### 5️⃣ **`color`**
 Defines the **color** of the siren corona or shadow.
@@ -222,6 +223,14 @@ Defines the style of movement:
 * linear (or 0) – instead of rotating, the part moves back and forth along an axis (e.g., left to right across the vehicle). Useful for strobe or scanning light effects.<br>
 * ease (or 1) – performs a smooth 360° continuous rotation. This is ideal for recreating traditional rotating beacons used on classic emergency vehicles.<br>
 
+**🔄radius** <br>
+Defines rotation angle of the shadow.
+
+**🔄time** <br>
+Time for one rotation of the rotator/shadow.
+
+**🔄Offset** <br>
+Angle from where start the rotation
 
 ### ✨ Example
 ```json
