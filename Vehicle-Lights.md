@@ -213,7 +213,8 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
           "offsety": 0.0,
           "angleoffset": 45,
           "width": 1.0,
-          "height": 1.0 
+          "height": 1.0, 
+          "texture": "pointlight"
       }
     }
   }
