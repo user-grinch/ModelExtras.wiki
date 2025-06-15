@@ -183,11 +183,13 @@ Prefer switching to the recommended method for better features and stability.
 
 
 ## ⚙️ Configuration (Recommended)
-Instead of renaming nodes in the model, use a **JSONC file** stored in `ModelExtras/data/` or anyware in the modloader/
+Instead of renaming nodes in the model, use a **JSONC file** stored in `ModelExtras/data/` or anyware in the `modloader/`
 
 ### 📂 **File Location & Structure**
 
 📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc`
+or
+📌 **Path:** `modloader/AnyFolderInModloader/<FILENAME>.jsonc`
 
 Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both are valid (`602` is the model index for the vehicle 'alpha`). 
 <br/>
