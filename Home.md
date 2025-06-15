@@ -18,7 +18,6 @@ ModelExtras works with models designed for:
 - **EarShot** (Functionality included)
 - **PedFuncs** (Functionality included)
 - **VehFuncs**
-- **EnhFuncs**
 - **ImVehFt** (Functionality included)
 - **AVS** (Functionality included)
 
