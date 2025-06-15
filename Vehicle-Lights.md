@@ -183,7 +183,7 @@ Prefer switching to the recommended method for better features and stability.
 
 
 ## ⚙️ Configuration (Recommended)
-Instead of renaming nodes in the model, use a **JSONC file** stored in `ModelExtras/data/`.
+Instead of renaming nodes in the model, use a **JSONC file** stored in `ModelExtras/data/` or anyware in the modloader/
 
 ### 📂 **File Location & Structure**
 
