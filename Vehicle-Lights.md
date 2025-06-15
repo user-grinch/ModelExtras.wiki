@@ -269,4 +269,6 @@ Specifies the car part the light is attached to. If the part is damaged or detac
   - Use values from `0` to `-180` to rotate the light **clockwise**.  
   - Use values from `0` to `180` to rotate the light **counter-clockwise**.
   
+- `Texture`: Changes texture for the shadow. Allowed names: tightfocused, foglight, headlight_long, headlight_short, indicator, narrow, pointlight, round, spotlight, tailling, taillight_bike
+
 Alternatively, you have rotate the dummy directly inside the model. In that case that will be used (absolute rotation). This is to preserve compatibility with ImVehFt. (NOT RECOMMENDED) 
