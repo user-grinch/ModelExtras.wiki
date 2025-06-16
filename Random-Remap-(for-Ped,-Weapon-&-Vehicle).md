@@ -3,15 +3,16 @@
 This feature allows your model to spawn with a **random texture variation** each time it's loaded!
 Perfect for adding visual variety—like a chainsaw appearing in different colors or designs. 🪚🎨
 
-### 📌 Requirements
+### 📌 Notes
 
-To get started, make sure you have the following:
+To get started, make sure you athe following:
 
 * ✅ A model file (`.dff`) to apply textures to
 * ✅ A default texture
 * ✅ One or more **variation textures**, named using the `_remap` suffix
+* ✅ The texture name doesn't start with `remap` prefix. For example, `remap_911_body2` is not valid.
+* ✅ Don't use this alongside [DirtFX](https://github.com/user-grinch/ModelExtras/wiki/DirtFX)
 
-**Note:** Do **NOT** start your texture name with the `remap` prefix. For example, `remap_911_body2` is not valid.
 ### 🎮 Example
 
 ![image](https://github.com/user-attachments/assets/f797d7bb-89ba-478f-9cf3-cbab457ab108)
