@@ -5,13 +5,14 @@ Perfect for adding visual variety—like a chainsaw appearing in different color
 
 ### 📌 Notes
 
-To get started, make sure you athe following:
+Before you begin, ensure you have the following:
 
-* ✅ A model file (`.dff`) to apply textures to
-* ✅ A default texture
-* ✅ One or more **variation textures**, named using the `_remap` suffix
-* ✅ The texture name doesn't start with `remap` prefix. For example, `remap_911_body2` is not valid.
-* ✅ Don't use this alongside [DirtFX](https://github.com/user-grinch/ModelExtras/wiki/DirtFX)
+* ✅ A model file (`.dff`) to apply the textures to  
+* ✅ A default texture  
+* ✅ One or more **variation textures** with names ending in `_remap` (e.g., `911_body2_remap`)  
+* ⚠️ Texture names **must not** start with the `remap` prefix — for example, `remap_911_body2` is **not valid**  
+* ⚠️ This feature is **not compatible** with [DirtFX](https://github.com/user-grinch/ModelExtras/wiki/DirtFX)  
+
 
 ### 🎮 Example
 
