@@ -87,10 +87,11 @@ Read more about it [here](https://github.com/user-grinch/ModelExtras/wiki/Metada
 
 ## Sidebar Resources 👉
 
-The sidebar includes detailed guides on:
-✔ Adapting your models
-✔ Ensuring compatibility
-✔ Using ModelExtras to its full potential
+The sidebar includes detailed guides on:<br>
+✔ Adapting your models <br>
+✔ Ensuring compatibility <br>
+✔ Using ModelExtras to its full potential <br>
+
 
 Whether you're modifying pedestrians, vehicles, or weapons, these resources will help you get the best results.
 
