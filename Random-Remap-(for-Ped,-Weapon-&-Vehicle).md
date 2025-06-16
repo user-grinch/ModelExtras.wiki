@@ -10,6 +10,8 @@ To get started, make sure you have the following:
 * ✅ A model file (`.dff`) to apply textures to
 * ✅ A default texture
 * ✅ One or more **variation textures**, named using the `_remap` suffix
+
+**Note:** Do **NOT** start your texture name with the `remap` prefix.
 ### 🎮 Example
 
 ![image](https://github.com/user-attachments/assets/f797d7bb-89ba-478f-9cf3-cbab457ab108)
