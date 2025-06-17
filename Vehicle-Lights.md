@@ -149,7 +149,7 @@ Each strobe dummy must be paired with a specific material color for the plugin t
 ## 🎨 Custom ON Textures for Lights
 You can assign a custom texture for any light, which is especially useful when simulating modern LED lighting. In real-world LEDs, the bulb itself is usually clear or white, while the emitted light can be any color.
 
-To achieve this effect in-game:
+🔧 To achieve this effect in-game:
 1. Assign the material with a regular "off" texture, just like you would normally.
 2. Then, add a custom "_on" texture to either the `vehiclename.txd`, vanilla `vehicle.txd` or vehfuncs `vehicle2.txd`.
 
