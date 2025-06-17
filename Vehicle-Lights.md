@@ -151,17 +151,18 @@ You can assign a custom texture for any light, which is especially useful when s
 
 To achieve this effect in-game:
 1. Assign the material with a regular "off" texture, just like you would normally.
-2. Then, add a custom "_on" texture to either the vehiclename.txd or vehicle.txd.
+2. Then, add a custom "_on" texture to either the `vehiclename.txd` or `vehicle.txd` vanilla or `vehicle2.txd` of vehfuncs.
 
 **🧪 Example:** <br>
-Let’s say you use this material setup: <br>
-* led_indicator → used as the OFF state (assigned to the model) <br>
-* led_indicator_on → acts as the ON state (glowing version)
+Let’s say you use this textures setup: <br>
+* `led_indicator` → used as the OFF state (assigned to the model material too). <br>
+* `led_indicator_on` → acts as the ON state (glowing version).
 
-You can place the texutre led_indicator_on inside:<br>
-* banshee.txd → per-vehicle custom glow <br>
-* vehicle.txd → shared glow for multiple vehicles <br>
-🔁 Notice: If both TXDs contain a texture with the same name, the version in vehiclename.txd will take priority.
+You can place the texutre `led_indicator_on` inside:<br>
+* `banshee.txd` → per-vehicle custom glow. <br>
+* `vehicle.txd` → shared glow for multiple vehicles. <br>
+* `vehicle2.txd` → shared glow for multiple vehicles with vehfuncs feature. <br>
+🔁 Notice: If both TXDs contain a texture with the same name, the version in `vehiclename.txd` will take priority.
 
 **💡Pro Tip:** You can combine this method with the VehFunc feature, which allows you to have up to five different vehicle.txd files (vehicle2.txd to vehicle5.txd). However, Model Extras currently only recognizes the off texture from the vehicle2.txd to vehicle5.txd files supported by VehFunc.
 This limitation may be addressed in a future update.
