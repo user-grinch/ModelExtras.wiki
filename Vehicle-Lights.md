@@ -206,7 +206,14 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
           "size": 0.5,
           "type": "directional"
       },
-      "strobedelay": 0,
+      "material": {
+          "on": {
+               "color": { "red": 0, "green": 255, "blue": 0, "alpha": 255 },
+           },
+           "off": {
+               "color": { "red": 255, "green": 0, "blue": 0, "alpha": 255 },
+           },
+      },
       "parent": "rear-bumper",
       "shadow": { 
           "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
@@ -217,6 +224,7 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
           "height": 1.0, 
           "texture": "pointlight"
       }
+      "strobedelay": 0,
     }
   }
 }
@@ -228,6 +236,7 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
 
 ### 🎨 Color 
 Defines corona & shadow colors. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
+- Material Color -> The color material takes when it's in the "ON" or "OFF" state
 
 ### 🔆 Corona Size
 Defines the size of the light corona. <br>
