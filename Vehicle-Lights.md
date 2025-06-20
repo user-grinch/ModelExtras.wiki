@@ -206,7 +206,7 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
           "size": 0.5,
           "type": "directional"
       },
-      "parent": "rear-bumper",
+      "parent": "boot",
       "shadow": { 
           "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
           "offsetx": 0.0,
@@ -244,14 +244,27 @@ Sets the corona viewing direction. Supported types:
 - `non-directional`: The light is visible from every direction. Note: This may appear unrealistic on vehicles, as the glow can shine through geometry.
 
 ### 📍 Parent
-Specifies the car part the light is attached to. If the part is damaged or detached, the light will turn off.
-- `front-left-wing`
-- `front-right-wing`
-- `rear-left-wing`
-- `rear-right-wing`
-- `wind-screen`
-- `front-bumper`
-- `rear-bumper`
+
+Defines the car part to which a light is physically attached. If the parent part is damaged or detached, the corresponding light will automatically turn off.
+
+#### 🧩 Supported Parent Parts
+
+| Part                | Part                 | Part                |
+|---------------------|----------------------|---------------------|
+| `front-left-wing`   | `front-right-wing`   | `rear-left-wing`    |
+| `rear-right-wing`   | `wind-screen`        | `front-bumper`      |
+| `rear-bumper`       | `boonet`             | `boot`              |
+| `front-left-door`   | `front-right-door`   | `rear-left-door`    |
+| `rear-right-door`   | `front-left-light`   | `front-right-light` |
+| `rear-right-light`  | `rear-left-light`    | `front-left-wheel`  |
+| `front-right-wheel` | `rear-right-wheel`   | `rear-left-wheel`   |
+|------------------------------------------------------------------|
+
+#### 🔧 Default Parent Mapping
+
+- Front Left Lights → `front-left-light`  
+- Front Right Lights → `front-right-light`  
+- Rear Lights → `boot`
 
 ### ⚫ Shadow 
 - `offsetx`: Specifies the horizontal distance (X-axis) of the shadow from the vehicle.
