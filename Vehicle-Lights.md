@@ -261,8 +261,8 @@ Defines the car part to which a light is physically attached. If the parent part
 
 #### 🔧 Default Parent Mapping
 
-- Front Left Lights → `front-left-light`  
-- Front Right Lights → `front-right-light`  
+- Front Left Lights → `light-left-front`  
+- Front Right Lights → `light-right-front`  
 - Rear Lights → `boot`
 
 ### ⚫ Shadow 
