@@ -249,6 +249,8 @@ Defines the car part to which a light is physically attached. If the parent part
 
 #### 🧩 Supported Parent Parts
 
+
+|---------------------|----------------------|---------------------|
 | `wing-left-front`   | `wing-right-front`   | `wing-left-rear`    |
 | `wing-right-rear`   | `wind-screen`        | `bumper-front`      |
 | `bumper-rear`       | `boonet`             | `boot`              |
