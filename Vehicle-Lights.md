@@ -251,13 +251,13 @@ Defines the car part to which a light is physically attached. If the parent part
 
 | Part                | Part                 | Part                |
 |---------------------|----------------------|---------------------|
-| `front-left-wing`   | `front-right-wing`   | `rear-left-wing`    |
-| `rear-right-wing`   | `wind-screen`        | `front-bumper`      |
-| `rear-bumper`       | `boonet`             | `boot`              |
-| `front-left-door`   | `front-right-door`   | `rear-left-door`    |
-| `rear-right-door`   | `front-left-light`   | `front-right-light` |
-| `rear-right-light`  | `rear-left-light`    | `front-left-wheel`  |
-| `front-right-wheel` | `rear-right-wheel`   | `rear-left-wheel`   |
+| `wing-left-front`   | `wing-right-front`   | `wing-left-rear`    |
+| `wing-right-rear`   | `wind-screen`        | `bumper-front`      |
+| `bumper-rear`       | `boonet`             | `boot`              |
+| `door-left-front`   | `door-right-front`   | `door-left-rear`    |
+| `door-right-rear`   | `light-left-front`   | `light-right-front` |
+| `light-right-rear`  | `light-left-rear`    | `wheel-left-front`  |
+| `wheel-right-front` | `wheel-right-rear`   | `wheel-left-rear`   |
 
 #### 🔧 Default Parent Mapping
 
