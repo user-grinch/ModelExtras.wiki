@@ -213,7 +213,7 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
           "offsety": 0.0,
           "angleoffset": 45,
           "width": 1.0,
-          "height": 1.0, 
+          "length": 1.0, 
           "texture": "pointlight"
       }
       "strobedelay": 0,
@@ -272,7 +272,7 @@ Defines the car part to which a light is physically attached. If the parent part
 - `width` : Determines the width of the shadow. This works as a multiplier. <br/>
   - `0.0` -> make the shadow dissappear. <br/>
   - `1.0` -> use default size.
-- `height` : Determines the height of the shadow. This works as a multiplier. <br/>
+- `length` : Determines the length of the shadow. This works as a multiplier. <br/>
   - `0.0` -> make the shadow dissappear. <br/>
   - `1.0` -> use default size.
 
