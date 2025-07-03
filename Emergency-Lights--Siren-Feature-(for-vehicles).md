@@ -48,7 +48,7 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
 Used to reference predefined configurations or templates stored elsewhere in the JSONC. This allows for **reusability** and **modularity** in siren configurations.
 
 ### ✨ Example
-```jsonc
+```json
 "colors": {
     "nearlyRed": { "red": 248, "green": 95, "blue": 95, "alpha": 160 },
     "OffWhite": { "red": 255, "green": 255, "blue": 255, "alpha": 160 },
@@ -63,11 +63,11 @@ Used to reference predefined configurations or templates stored elsewhere in the
 }
 ```
 Now, these colors can be referenced anywhere in the JSONC:
-```jsonc
+```json
 "color": "lightblue"
 ```
 Or even use the **customProperties reference**:
-```jsonc
+```json
 "reference": "customProperties"
 ```
 You can put this line inside any corona or shadow property to apply properties of this object to them.
@@ -233,7 +233,7 @@ Time for one rotation of the rotator/shadow.
 Angle from where start the rotation
 
 ### ✨ Example
-```
+```json
   "type": "rotator",
   "rotator": {
     "time": 1000,
@@ -245,7 +245,7 @@ Angle from where start the rotation
 
 ## 📄Complete Example
 
-```
+```json
 {
     "sirens": {
         "references": {
