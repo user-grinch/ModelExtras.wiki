@@ -269,7 +269,7 @@ Angle from where start the rotation
         "states": {  // Defines each siren group, you can rotate between which group is active using hotkeys
             "FirstGroup": {  // Defines group 1 of sirens, can be named anything
                 "1": {  // These siren numbers need to match the dummies inside the model
-                    "color": "lightblue",  // Uses predefined color
+                    "color": "lightblue",  // Use predefined color in the "colors" reference
                     "reference": "myReference",  // References the myReference definition
                     "rotator": { "time": 800 } // Defines rotation speed
                 },
