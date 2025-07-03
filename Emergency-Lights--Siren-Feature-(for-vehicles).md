@@ -247,15 +247,15 @@ Angle from where start the rotation
 
 ```json
 {
-    "sirens": {
-        "references": {
-            "colors": {  // Defines a set of named colors with RGBA values
+    "sirens": {  // Start of siren configuration
+        "references": {  // Start of reference settings
+              "colors": {  // Defines a set of named colors with RGBA values
                 "red":    { "red": 248, "green": 95, "blue": 95, "alpha": 160 },
                 "white":  { "red": 255, "green": 255, "blue": 255, "alpha": 160 },
                 "yellow": { "red": 255, "green": 149, "blue": 0, "alpha": 160 },
                 "blueTint": { "red": 98, "green": 156, "blue": 236, "alpha": 160 },
                 "lightblue": { "red": 52, "green": 255, "blue": 221, "alpha": 160 }
-            },
+               },
 
             "myReference": {  // Defines a reusable myReference object
                 "size": 0.3,  // Defines the size of the rotator
