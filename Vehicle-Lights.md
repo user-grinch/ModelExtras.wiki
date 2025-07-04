@@ -264,6 +264,8 @@ Defines the car part to which a light is physically attached. If the parent part
 - Rear Lights → `boot`
 
 ### ⚫ Shadow 
+Shadows for 'taillights2' & 'headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it.  
+
 - `offsetx`: Specifies the horizontal distance (X-axis) of the shadow from the vehicle.
   - `0.0` -> default horizontal offset.
 - `offsety`: Specifies the vertical distance (Y-axis) of the shadow from the vehicle.
@@ -280,7 +282,7 @@ Defines the car part to which a light is physically attached. If the parent part
   Set it to `0` to see the default behavior.  
   - Use values from `0` to `-180` to rotate the light **clockwise**.  
   - Use values from `0` to `180` to rotate the light **counter-clockwise**.
-  
+
 Alternatively, you have rotate the dummy directly inside the model. In that case that will be used (absolute rotation). This is to preserve compatibility with ImVehFt. (NOT RECOMMENDED) 
 
 - `Texture`: Changes texture for the shadow. Allowed names: tightfocused, foglight, headlight_long, headlight_short, indicator, narrow, pointlight, round, spotlight, tailling, taillight_bike (shadow textures from me_texdb.txd file)
