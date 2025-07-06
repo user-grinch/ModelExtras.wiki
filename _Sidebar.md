@@ -10,6 +10,7 @@
 - [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/Brakes-(for-Bikes))
 - [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/Clutch-(for-Bikes))
 - [DirtFX](https://github.com/user-grinch/ModelExtras/wiki/DirtFX)
+- [Doors](https://github.com/user-grinch/ModelExtras/wiki/Doors)
 - [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/Gear-Switcher-(for-Bikes))
 - [Handlebar](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-Rotation-with-Wheel-(for-Bikes))
 - [Chains](https://github.com/user-grinch/ModelExtras/wiki/Chains-(for-Vehicles))
