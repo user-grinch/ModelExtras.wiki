@@ -35,7 +35,7 @@ Both types of animated doors support a **`reverse` flag** in your model’s `.js
 ### 🧪 Example:
 ```json
 {
-  "door": {
+  "doors": {
     "x_sd_lf": { "reverse": true },
     "x_rd_rf": { "reverse": false }
   }
