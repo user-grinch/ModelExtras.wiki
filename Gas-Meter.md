@@ -4,7 +4,7 @@ The Analog Gas Meter uses a rotating needle object named `x_gm` to visually repr
 
 ## Setup
 
-1. **Needle Node dummy (`x_gm`):**
+1. **Needle Node Dummy (`x_gm`):**
    - Place `x_gm` at the pivot point of the analog fuel gauge where the needle should rotate.
    - Ensure the pivot/origin is properly aligned so that rotation visually sweeps from Empty to Full.
 
