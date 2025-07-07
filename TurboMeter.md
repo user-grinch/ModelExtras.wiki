@@ -20,7 +20,7 @@ Instead of modifying node names manually, use a **JSONC configuration file** for
 📌 **Path:** `ModelExtras/data/<model_id or model_name>.jsonc`  
 📌 **Example File:** `ModelExtras/data/522.jsonc`  
 
-```jsonc
+```json
 {
     "TurboMeter": {
         "MaxTurbo": 15.0,
