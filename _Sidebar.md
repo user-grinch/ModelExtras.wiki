@@ -23,6 +23,7 @@
 - [Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-(for-vehicles))
 - [Speedometer](https://github.com/user-grinch/ModelExtras/wiki/Speedometer-(for-Vehicles))
 - [Spoiler](https://github.com/user-grinch/ModelExtras/wiki/Spoilers-(for-Vehicles))
+- [Turbo Meter](https://github.com/user-grinch/ModelExtras/wiki/TurboMeter)
 - [Wheel Hubs](https://github.com/user-grinch/ModelExtras/wiki/Wheel-Hubs-(for-Vehicles))
 
 # Weapons
