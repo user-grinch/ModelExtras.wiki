@@ -12,18 +12,6 @@ The RPM Meter feature simulates the vehicle's RPM on the dashboard with an analo
 2. **Needle Positioning:**
    - Position the needle to point to 0 on the RPM scale.
 
-## RPM Meter Configuration
-
-1. **Pass Parameters:**
-   - Configure the RPM meter by passing the maximum RPM and the rotation required to point to the maximum speed.
-   - Use the following format for the needle name: `x_rpm_m(max_rpm)r(max_speed_rot)`.
-      - Replace `max_rpm` with the maximum RPM value.
-      - Replace `max_speed_rot` with the rotation value required for the needle to point to the maximum speed.
-
-   Example: `x_rpm_m5000r180`
-
-   By default, 100 is used for both `max_rpm` and `max_speed_rot`.
-
 ## Example
 
 Suppose you want to configure the RPM meter with a maximum RPM of 6000 and a rotation of 200 degrees to point to the maximum speed:
