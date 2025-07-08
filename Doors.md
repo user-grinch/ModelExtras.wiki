@@ -28,9 +28,9 @@ These doors **pivot on a hinge**, emulating traditional car doors.
 
 > 🧠 The game calculates the hinge rotation and speed — you just define the correct node and orientation.
 
-## ⚙️ JSON Integration
+## ⚙️ JSONC Integration
 
-Both types of animated doors support a **`reverse` flag** in your model’s `.json` configuration. This allows you to **invert the default open direction** of any door for custom behavior.
+Both types of animated doors support a **`reverse` flag** in your model’s `.jsonc` configuration. This allows you to **invert the default open direction** of any door for custom behavior.
 
 ### 🧪 Example:
 ```json
