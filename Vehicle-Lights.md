@@ -206,7 +206,6 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
           "size": 0.5,
           "type": "directional"
       },
-      "parent": "boot",
       "shadow": { 
           "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
           "offsetx": 0.0,
@@ -243,26 +242,6 @@ Sets the corona viewing direction. Supported types:
 - `Inversed`: Reverse corona display. Will light in the opposite direction to default.
 - `non-directional`: The light is visible from every direction. Note: This may appear unrealistic on vehicles, as the glow can shine through geometry.
 
-### 📍 Parent
-
-Defines the car part to which a light is physically attached. If the parent part is damaged or detached, the corresponding light will automatically turn off.
-
-#### 🧩 Supported Parent Parts
-
-| `wing-left-front` | `wing-right-front` | `wing-left-rear`    | `wing-right-rear`  |
-|-------------------|--------------------|---------------------|--------------------|
-| `bumper-front`    | `bumper-rear`      | `boot`              | `boonet`           |
-| `wind-screen`     | `door-left-front`  | `door-right-front`  | `door-left-rear`   |
-| `door-right-rear` | `light-left-front` | `light-right-front` | `light-right-rear` |
-| `light-left-rear` | `wheel-left-front` | `wheel-right-front` | `wheel-right-rear` |
-| `wheel-left-rear` | `non-breakable`    |                     |                    |
-
-#### 🔧 Default Parent Mapping
-
-- Front Left Lights → `light-left-front`  
-- Front Right Lights → `light-right-front`  
-- Rear Lights → `boot`
-
 ### ⚫ Shadow 
 Shadows for 'taillights2' & 'headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it.  
 
@@ -287,3 +266,4 @@ Alternatively, you have rotate the dummy directly inside the model. In that case
 
 - `Texture`: Changes texture for the shadow. Allowed names: tightfocused, foglight, headlight_long, headlight_short, indicator, narrow, pointlight, round, spotlight, tailling, taillight_bike (shadow textures from me_texdb.txd file)
 
+- `Damage Detection`: To disable a light when a vehicle part gets damaged put it as the child of the respective dummy. For example, putting the node under `boot_dummy` will disable it when vehicle boot gets damaged.
