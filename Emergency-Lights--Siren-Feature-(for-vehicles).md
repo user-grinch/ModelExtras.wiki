@@ -176,7 +176,7 @@ Defines **shadow properties** for the siren.
 
 ### 🔧 Properties:
 - `size`: Shadow **size**.
-- `type`: Shadow **type**, texture name in "textures" folder (`"pointlight"`, `"narrow"`, `"round"`, `"tightfocued"`). 
+- `type`: Shadow **type**, texture name in "me_texdb.txd" file (`"pointlight"`, `"narrow"`, `"round"`, `"tightfocued"` or any other similar texture). 
 - `offset`: Shadow **offset**.
 
 ### ✨ Example
