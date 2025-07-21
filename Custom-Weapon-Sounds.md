@@ -16,7 +16,7 @@ The **Custom Weapon Sound Loader** enhances the **audio experience** in GTA San 
 🔹 The **subdirectory must contain a `.earshot`** file with the weapon's name in `WEAPON.DAT` or in the `.txt` file (if added via modloader without replacing).  
 
 ### 2️⃣ **Supported Audio Formats**  
-✅ **`.ogg` and `.wav`** are the supported formats.  
+✅ **`.ogg` and `.wav`** are the supported formats. Audio must be in `mono` channel to work.  
 
 ### 3️⃣ **Sound Files**  
 Each weapon folder should contain these files:  
