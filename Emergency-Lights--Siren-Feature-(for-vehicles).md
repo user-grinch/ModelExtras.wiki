@@ -178,13 +178,15 @@ Defines **shadow properties** for the siren.
 - `size`: Shadow **size**.
 - `type`: Shadow **type**, texture name in "me_texdb.txd" file (`"pointlight"`, `"narrow"`, `"round"`, `"tightfocued"` or any other similar texture). 
 - `offset`: Shadow **offset**.
+- `angleoffset`: Adds rotation offset to the model value. Useful for ImVehFt vehicles.
 
 ### ✨ Example
 ```json
   "shadow": {
     "size": 2.0,
     "type": "pointlight",
-    "offset": 1.0
+    "offset": 1.0,
+    "angleoffset": 0.0
   }
 ```
 
