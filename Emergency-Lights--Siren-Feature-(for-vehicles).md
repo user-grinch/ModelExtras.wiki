@@ -82,8 +82,8 @@ Defines the **size** of the corona or shadow. For comparison, a headlight corona
 Controls the **diffuse properties** of the material.
 
 ### 🔧 Properties:
-- `color`: (boolean) Enable/disable color.
-- `transparent`: (boolean) Enable/disable transparency.
+- `color`: (boolean) Enable/disable color. Its `true` or `false`.
+- `transparent`: (boolean) Enable/disable transparency. Its `true` or `false`.
 
 ### ✨ Example
 ```json
