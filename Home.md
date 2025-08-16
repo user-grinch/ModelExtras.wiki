@@ -57,7 +57,7 @@ Always define every field in your configuration, even if you think it’s option
 "rotation": 0.0
 ````
 
-- Do NOT and I repeat do NOT, use features that are not meant for that use case. 
+- Do **NOT **use features that are not meant for that use case<br/>
 For example, using breaklight material as dashboard LEDs. Create a feature request instead. Your vehicle compatibility will NOT be preserved if your model is found using suck tricks.
 
 This ensures your config remains valid in future versions where defaults might be removed or changed.
