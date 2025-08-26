@@ -41,8 +41,8 @@ Suppose you want to create an Analog Odometer for your vehicle:
 
 By following these instructions, you integrate the Odometer feature into your model, ensuring a realistic representation of the distance traveled on the dashboard.
 
-<br/><br/><img src="https://i.ibb.co/k8h7FQS/image.png" width="300" height="300" /><img src="https://i.ibb.co/LCTyT9k/image.png" width="300" height="150" /><img src="https://i.ibb.co/HzWCWp0/image.png" width="300" height="150" /><br/><br/>
-![](https://i.ibb.co/FDmbVy1/image.png)
+<br/><br/><img src="https://i.imgur.com/GuJvtbe.png" width="300" height="300" /><img src="https://i.imgur.com/yB11iSq.png" width="300" height="150" /><img src="https://i.imgur.com/XqbanOA.png" width="300" height="150" /><br/><br/>
+![](https://i.imgur.com/QD7Sidz.png)
 
 ## JSONC Configuration Method (Recommended)  
 
@@ -53,7 +53,7 @@ Instead of renaming nodes manually, you can **configure the data via JSONC**, al
 📌 **Path:** `ModelExtras/data/<model_id or model_name>.jsonc`  
 📌 **Example File:** `ModelExtras/data/522.jsonc` *(for model_ID 522)*  
 
-```jsonc
+```json
 {
     "odometer": {
         "kph": true,
