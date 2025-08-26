@@ -17,7 +17,7 @@ The gear lever animation system responds to vehicle gear changes by rotating the
 2. 🏷️ **Name the file** after your model's numeric ID (e.g., `522.jsonc`) or model name (e.g., `nrg500.jsonc`).
 3. ✏️ **Add this structure** to your JSONC file:
 
-```jsonc
+```json
 {
   "gearlever": {
     "offset": 30.0
@@ -36,7 +36,7 @@ For a vehicle with model ID 522 (NRG-500):
 1. 📋 **Either:**
    - Add a dummy named `x_gearlever_30` to your model
    - **OR** create/update `ModelExtras/data/522.jsonc` containing:
-     ```jsonc
+     ```json
      {
        "gearlever": {
          "offset": 30.0
