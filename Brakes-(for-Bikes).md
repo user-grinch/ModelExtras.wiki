@@ -30,7 +30,7 @@ Instead of renaming dummies, you can define brake rotation values **via a JSONC 
 📌 **Example File:** `ModelExtras/data/522.jsonc` _(for model_ID 522)_  
 
 #### 📝 **Example JSONC Configuration**  
-```jsonc
+```json
 {
     "frontbrake": {
         "maxrotation": 90.0
