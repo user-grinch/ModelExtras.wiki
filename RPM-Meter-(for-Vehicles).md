@@ -33,7 +33,7 @@ Instead of renaming nodes manually, you can **configure the data via JSONC**, al
 📌 **Path:** `ModelExtras/data/<model_id or model_name>.jsonc`  
 📌 **Example File:** `ModelExtras/data/522.jsonc` _(for model_ID 522)_  
 
-```jsonc
+```json
 {
     "rpmmeter": {
         "maxrpm": 100.0,
