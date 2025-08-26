@@ -136,7 +136,7 @@ A JSONC file contains the following fields:
 
 ## 📄 JSONC Example
 
-```jsonc
+```json
 // the name of the json file must either be the model id or model name
 
 {
