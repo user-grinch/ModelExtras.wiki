@@ -23,7 +23,7 @@ Spoilers are configured through a **JSONC** file, stored in `ModelExtras/data/`.
 
 **Tip**: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.
 
-```jsonc
+```json
 {
   "spoilers": {
     "SPOILER_NAME": {
