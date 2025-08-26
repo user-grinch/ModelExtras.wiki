@@ -33,7 +33,7 @@ Instead of renaming nodes, you can **configure the clutch animation via JSONC**,
 📌 **Example File:** `ModelExtras/data/522.jsonc` *(for model ID 522)*
 
 ### **Example JSONC Configuration**  
-```jsonc
+```json
 {
     "clutch": {
         "offset": 45.0
