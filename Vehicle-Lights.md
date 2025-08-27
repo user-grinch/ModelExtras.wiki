@@ -178,7 +178,7 @@ Prefer switching to the recommended method for better features and stability.
 🔹 **RR**: Red color (HEX)  
 🔹 **GG**: Green color (HEX)  
 🔹 **BB**: Blue color (HEX)  
-🔹 **X**: Light type (`0`: Directional, `1`: Inversed, `2`: Non-Directional)  
+🔹 **X**: Light type (`0`: Directional, `1`: Inversed-Directional, `2`: Non-Directional)  
 🔹 **Y**: Corona size (`0-9`)  
 🔹 **Z**: Shadow size (`0-9`)  
 
@@ -239,7 +239,7 @@ Defines the delay time for strobe lights in milliseconds.
 ### 🔃​ Type
 Sets the corona viewing direction. Supported types: 
 - `directional`: Default view of the dummy corona.
-- `Inversed`: Reverse corona display. Will light in the opposite direction to default.
+- `inversed-directional`: Reverse corona display. Will light in the opposite direction to default.
 - `non-directional`: The light is visible from every direction. Note: This may appear unrealistic on vehicles, as the glow can shine through geometry.
 
 ### ⚫ Shadow 
