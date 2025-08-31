@@ -208,11 +208,8 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
       },
       "shadow": { 
           "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
-          "offsetx": 0.0,
-          "offsety": 0.0,
-          "angleoffset": 45,
-          "width": 1.0,
-          "length": 1.0, 
+          "rotationchecks": true,
+          "size": 1.0,
           "texture": "pointlight"
       }
       "strobedelay": 0
@@ -244,25 +241,8 @@ Sets the corona viewing direction. Supported types:
 
 ### ⚫ Shadow 
 Shadows for 'taillights2' & 'headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it.  
-
-- `offsetx`: Specifies the horizontal distance (X-axis) of the shadow from the vehicle.
-  - `0.0` -> default horizontal offset.
-- `offsety`: Specifies the vertical distance (Y-axis) of the shadow from the vehicle.
-  - `0.0` -> default vertical offset.
-
-- `width` : Determines the width of the shadow. This works as a multiplier. <br/>
-  - `0.0` -> make the shadow dissappear. <br/>
-  - `1.0` -> use default size.
-- `length` : Determines the length of the shadow. This works as a multiplier. <br/>
-  - `0.0` -> make the shadow dissappear. <br/>
-  - `1.0` -> use default size.
-
-- `angleOffset`: This adds a rotation **offset** (not an absolute rotation) to the predefined light positions (angles) in ModelExtras.  
-  Set it to `0` to see the default behavior.  
-  - Use values from `0` to `-180` to rotate the light **clockwise**.  
-  - Use values from `0` to `180` to rotate the light **counter-clockwise**.
-
-Alternatively, you have rotate the dummy directly inside the model. In that case that will be used (absolute rotation). This is to preserve compatibility with ImVehFt. (NOT RECOMMENDED) 
+- `rotationchecks`: By default ModelExtras casts shadows only outward from the vehicle. Set this flag to `true` to disable it.
+- `size`: Sets the shadow size.
 
 - `Texture`: Changes texture for the shadow. Allowed names: tightfocused, foglight, headlight_long, headlight_short, indicator, narrow, pointlight, round, spotlight, tailling, taillight_bike (shadow textures from me_texdb.txd file)
 
