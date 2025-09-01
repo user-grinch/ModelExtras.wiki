@@ -227,14 +227,14 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
 ### 💡 Corona 
 Define the corona brightness settings.
 
-## 🎨 Color 
+### 🎨 Color 
 Defines corona color. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
 
-## 🔆 Size
+### 🔆 Size
 Defines the size of the light corona. <br>
 📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
 
-## 🔃​ Type
+### 🔃​ Type
 Sets the corona viewing direction. Supported types: 
 - `directional`: Default view of the dummy corona.
 - `inversed-directional`: Reverse corona display. Will light in the opposite direction to default.
@@ -244,20 +244,20 @@ Sets the corona viewing direction. Supported types:
 Defines the settings for the light projection on the floor.
 📌 **detail:** Shadows for dummies `taillights2` and `headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it. 
 
-## 🎨 Color 
+### 🎨 Color 
 Defines the shadow color. If not set, it will use the corona color value. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
  
-## 🔄​ rotationchecks 
+### 🔄​ rotationchecks 
 By default, ModelExtras casts shadows only outward from the vehicle, relative to its center. Set this flag to `true` to disable it. 
 
-## 🔆 Size
+### 🔆 Size
 Defines the size of the shadow. <br>
 📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
 
-## 🖼️ Texture 
+### 🖼️ Texture 
 Changes texture for the shadow. Allowed names: tightfocused, foglight, narrow, pointlight, round, spotlight, taillight_bike, etc... 
 (shadows textures from me_texdb.txd file).
 
-### 🕒 Strobe Delay
+## 🕒 Strobe Delay
 Defines the delay time for strobe lights in milliseconds. <br> 
 📌 **Examples:** `100, 500, 1000...`
