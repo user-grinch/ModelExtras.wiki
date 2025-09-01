@@ -15,6 +15,20 @@ The name of the dummy determines the type of light. Based on this name, the plug
 
 The visual properties of each corona — such as its color, direction, size, and intensity — are defined in the vehicle’s .jsonc config file (e.g. burrito.jsonc).
 
+## 🎮 Key Controls
+
+### 🔄 Indicator Lights
+- ⬅️ **Z**: Left turn signal
+- ⏹ **Left Shift**: Turns off indicators
+- 🔃 **X**: Activates hazard lights (both turn signals)
+- ➡️ **C**: Right turn signal
+
+### 🔧 Miscellaneous
+- ☁️ **J**: Toggles fog lights
+- 💡 **G**: Toggles long headlights
+- 🌆 **B**: Toggles Spotlights
+- ➶ **RMB**: Rotates Spotlights
+
 ## ✨ Variants
 
 ### 🔄 Indicator Lights
@@ -77,21 +91,6 @@ They turn on according to the times indicated by their respective dummies, worki
 - **🔸 light_day**: will remain on only during the day and will turn off at night.
 - **🔹 light_night**: will remain on during the night and will be off during the day.
 - **🔸 light_allday**: will always be on, regardless of the time.
-
-
-## 🎮 Key Controls
-
-### 🔄 Indicator Lights
-- ⬅️ **Z**: Left turn signal
-- ⏹ **Left Shift**: Turns off indicators
-- 🔃 **X**: Activates hazard lights (both turn signals)
-- ➡️ **C**: Right turn signal
-
-### 🔧 Miscellaneous
-- ☁️ **J**: Toggles fog lights
-- 💡 **G**: Toggles long headlights
-- 🌆 **B**: Toggles Spotlights
-- ➶ **RMB**: Rotates Spotlights
 
 ## 🏷️ Node (dummy), Naming & Material Colors (RGB)
 
