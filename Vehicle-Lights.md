@@ -240,10 +240,11 @@ Sets the corona viewing direction. Supported types:
 - `non-directional`: The light is visible from every direction. Note: This may appear unrealistic on vehicles, as the glow can shine through geometry.
 
 ### ⚫ Shadow 
-Shadows for 'taillights2' & 'headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it.  
-- `rotationchecks`: By default ModelExtras casts shadows only outward from the vehicle. Set this flag to `true` to disable it.
+Defines the settings for the light projection on the floor
+📌 **detail:** Shadows for dummies `taillights2` and `headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it.  
+- `rotationchecks`: By default, ModelExtras casts shadows only outward from the vehicle, relative to its center. Set this flag to `true` to disable it.
 - `size`: Sets the shadow size.
 
-- `Texture`: Changes texture for the shadow. Allowed names: tightfocused, foglight, headlight_long, headlight_short, indicator, narrow, pointlight, round, spotlight, tailling, taillight_bike (shadow textures from me_texdb.txd file)
+- `Texture`: Changes texture for the shadow. Allowed names: tightfocused, foglight, headlight_long, headlight_short, indicator, narrow, pointlight, round, spotlight, tailling, taillight_bike, etc... (shadow textures from me_texdb.txd file)
 
 - `Damage Detection`: To disable a light when a vehicle part gets damaged put it as the child of the respective dummy. For example, putting the node under `boot_dummy` will disable it when vehicle boot gets damaged.
