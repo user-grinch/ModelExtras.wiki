@@ -164,8 +164,12 @@ You can place the texutre `led_indicator_on` inside:<br>
 * `vehicle2.txd` → shared glow for multiple vehicles with vehfuncs feature. <br>
 🔁 Notice: If both TXDs contain a texture with the same name, the version in `vehiclename.txd`(`banshee.txd` in example) will take priority.
 
-**💡Pro Tip:** You can combine this method with the VehFunc feature, which allows you to have up to five different vehicle.txd files (vehicle2.txd to vehicle5.txd). However, Model Extras currently only recognizes the off texture from the vehicle2.txd to vehicle5.txd files supported by VehFunc.
+**💡Pro Tip:** You can combine this method with the VehFuncs feature, which allows you to have up to five different vehicle.txd files (vehicle2.txd to vehicle5.txd). However, Model Extras currently only recognizes the off texture from the vehicle2.txd to vehicle5.txd files supported by VehFunc.
 This limitation may be addressed in a future update.
+
+## 🖼️ Damage Detection 
+A feature designed to deactivate a light when a vehicle part is damaged. To use it, simply place the light dummy as a child of the respective node. 
+📌 **Example:** Placing the "reversingl_l" dummy as a child of the `boot_dummy` node will deactivate the left reverse light when the vehicle's boot is damaged.
 
 ## ⚙️ Configuration `_prm` (Legacy)
 **🚨 This method is for compatibility with older ImVehFt-adapted vehicles.**
@@ -181,7 +185,6 @@ Prefer switching to the recommended method for better features and stability.
 🔹 **X**: Light type (`0`: Directional, `1`: Inversed-Directional, `2`: Non-Directional)  
 🔹 **Y**: Corona size (`0-9`)  
 🔹 **Z**: Shadow size (`0-9`)  
-
 
 ## ⚙️ Configuration (Recommended)
 Instead of renaming nodes in the model, use a **JSONC file** stored in `ModelExtras/data/` or anyware in the `modloader/`
@@ -222,29 +225,40 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
 - It must be the same name that exists in the model. If there is a `_prim` parameter in the dummy name, it should be ignored. Jsonc will override it.
 - You do not need to assign all the parameters to the dummy, if the parameter is not defined, it will use the default configuration. Some dummies, like spotlight for example, will have only some of the functional parameters.
 
-### 🎨 Color 
-Defines corona & shadow colors. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
+### 💡 Corona 
+Define the corona brightness settings.
 
-### 🔆 Corona Size
+## 🎨 Color 
+Defines corona color. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
+
+## 🔆 Size
 Defines the size of the light corona. <br>
 📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
 
-### 🕒 Strobe Delay
-Defines the delay time for strobe lights in milliseconds. <br> 
-📌 **Examples:** `100, 500, 1000...`
-
-### 🔃​ Type
+## 🔃​ Type
 Sets the corona viewing direction. Supported types: 
 - `directional`: Default view of the dummy corona.
 - `inversed-directional`: Reverse corona display. Will light in the opposite direction to default.
 - `non-directional`: The light is visible from every direction. Note: This may appear unrealistic on vehicles, as the glow can shine through geometry.
 
 ### ⚫ Shadow 
-Defines the settings for the light projection on the floor
-📌 **detail:** Shadows for dummies `taillights2` and `headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it.  
-- `rotationchecks`: By default, ModelExtras casts shadows only outward from the vehicle, relative to its center. Set this flag to `true` to disable it.
-- `size`: Sets the shadow size.
+Defines the settings for the light projection on the floor.
+📌 **detail:** Shadows for dummies `taillights2` and `headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it. 
 
-- `Texture`: Changes texture for the shadow. Allowed names: tightfocused, foglight, headlight_long, headlight_short, indicator, narrow, pointlight, round, spotlight, tailling, taillight_bike, etc... (shadow textures from me_texdb.txd file)
+## 🎨 Color 
+Defines the shadow color. If not set, it will use the corona color value. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
+ 
+## 🔄​ rotationchecks 
+By default, ModelExtras casts shadows only outward from the vehicle, relative to its center. Set this flag to `true` to disable it. 
 
-- `Damage Detection`: To disable a light when a vehicle part gets damaged put it as the child of the respective dummy. For example, putting the node under `boot_dummy` will disable it when vehicle boot gets damaged.
+## 🔆 Size
+Defines the size of the shadow. <br>
+📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
+
+## 🖼️ Texture 
+Changes texture for the shadow. Allowed names: tightfocused, foglight, narrow, pointlight, round, spotlight, taillight_bike, etc... 
+(shadows textures from me_texdb.txd file).
+
+### 🕒 Strobe Delay
+Defines the delay time for strobe lights in milliseconds. <br> 
+📌 **Examples:** `100, 500, 1000...`
