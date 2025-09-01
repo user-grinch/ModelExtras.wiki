@@ -224,7 +224,7 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
 - It must be the same name that exists in the model. If there is a `_prim` parameter in the dummy name, it should be ignored. Jsonc will override it.
 - You do not need to assign all the parameters to the dummy, if the parameter is not defined, it will use the default configuration. Some dummies, like spotlight for example, will have only some of the functional parameters.
 
-### 💡 Corona 
+## 💡 Corona 
 Define the corona brightness settings.
 
 ### 🎨 Color 
@@ -240,8 +240,8 @@ Sets the corona viewing direction. Supported types:
 - `inversed-directional`: Reverse corona display. Will light in the opposite direction to default.
 - `non-directional`: The light is visible from every direction. Note: This may appear unrealistic on vehicles, as the glow can shine through geometry.
 
-### ⚫ Shadow 
-Defines the settings for the light projection on the floor.
+## ⚫ Shadow 
+Defines the settings for the light projection on the floor. 
 📌 **detail:** Shadows for dummies `taillights2` and `headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it. 
 
 ### 🎨 Color 
