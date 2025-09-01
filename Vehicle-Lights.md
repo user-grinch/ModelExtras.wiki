@@ -229,8 +229,8 @@ Defines corona & shadow colors. "R" is red, "G" is green, "B" is blue, "A" is al
 Defines the size of the light corona. <br>
 📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
 
-🕒 Strobe Delay
-Defines the delay time for strobe lights in milliseconds. 
+### 🕒 Strobe Delay
+Defines the delay time for strobe lights in milliseconds. <br> 
 📌 **Examples:** `100, 500, 1000...`
 
 ### 🔃​ Type
