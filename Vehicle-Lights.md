@@ -166,7 +166,7 @@ You can place the texutre `led_indicator_on` inside:<br>
 **💡Pro Tip:** You can combine this method with the VehFuncs feature, which allows you to have up to five different vehicle.txd files (vehicle2.txd to vehicle5.txd). However, Model Extras currently only recognizes the off texture from the vehicle2.txd to vehicle5.txd files supported by VehFunc.
 This limitation may be addressed in a future update.
 
-## 🖼️ Damage Detection 
+## 💥​ Damage Detection 
 A feature designed to deactivate a light when a vehicle part is damaged. To use it, simply place the light dummy as a child of the respective node. 
 📌 **Example:** Placing the "reversingl_l" dummy as a child of the `boot_dummy` node will deactivate the left reverse light when the vehicle's boot is damaged.
 
