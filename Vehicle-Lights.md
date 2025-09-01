@@ -241,7 +241,7 @@ Sets the corona viewing direction. Supported types:
 - `non-directional`: The light is visible from every direction. Note: This may appear unrealistic on vehicles, as the glow can shine through geometry.
 
 ## ⚫ Shadow 
-Defines the settings for the light projection on the floor. 
+Defines the settings for the light projection on the floor. <br>
 📌 **detail:** Shadows for dummies `taillights2` and `headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it. 
 
 ### 🎨 Color 
