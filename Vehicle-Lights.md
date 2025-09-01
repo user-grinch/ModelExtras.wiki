@@ -168,7 +168,7 @@ This limitation may be addressed in a future update.
 
 ## 💥​ Damage Detection 
 A feature designed to deactivate a light when a vehicle part is damaged. To use it, simply place the light dummy as a child of the respective node. 
-📌 **Example:** Placing the "reversingl_l" dummy as a child of the `boot_dummy` node will deactivate the left reverse light when the vehicle's boot is damaged.
+🧪 **Example:** Placing the "reversingl_l" dummy as a child of the `boot_dummy` node will deactivate the left reverse light when the vehicle's boot is damaged.
 
 ## ⚙️ Configuration `_prm` (Legacy)
 **🚨 This method is for compatibility with older ImVehFt-adapted vehicles.**
@@ -232,7 +232,7 @@ Defines corona color. "R" is red, "G" is green, "B" is blue, "A" is alpha or int
 
 ### 🔆 Size
 Defines the size of the light corona. <br>
-📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
+🧪 **Examples:** `0.1, 0.2, 0.3, 0.5...`
 
 ### 🔃​ Type
 Sets the corona viewing direction. Supported types: 
@@ -252,7 +252,7 @@ By default, ModelExtras casts shadows only outward from the vehicle, relative to
 
 ### 🔆 Size
 Defines the size of the shadow. <br>
-📌 **Examples:** `0.1, 0.2, 0.3, 0.5...`
+🧪 **Examples:** `0.1, 0.2, 0.3, 0.5...`
 
 ### 🖼️ Texture 
 Changes texture for the shadow. Allowed names: tightfocused, foglight, narrow, pointlight, round, spotlight, taillight_bike, etc... 
@@ -260,4 +260,4 @@ Changes texture for the shadow. Allowed names: tightfocused, foglight, narrow, p
 
 ## 🕒 Strobe Delay
 Defines the delay time for strobe lights in milliseconds. <br> 
-📌 **Examples:** `100, 500, 1000...`
+🧪 **Examples:** `100, 500, 1000...`
