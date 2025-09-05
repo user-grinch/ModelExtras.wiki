@@ -6,6 +6,10 @@
 - [Randomizer](https://github.com/user-grinch/ModelExtras/wiki/Randomizer-(for-peds,-vehicles-&-weapons))
 
 
+# Peds
+- [PedCols](https://github.com/user-grinch/ModelExtras/wiki/PedCols)
+
+
 # Vehicles
 - [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/Brakes-(for-Bikes))
 - [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/Clutch-(for-Bikes))
