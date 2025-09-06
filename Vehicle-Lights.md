@@ -38,6 +38,7 @@ Indicator lights dynamically activate when turning or changing lanes, ensuring t
 
 ### 🌫️ Fog Lights
 Fog lights improve visibility in foggy or low-light conditions by illuminating the road directly ahead. They can be manually toggled by the player.
+Note: FogLights don't cast shadows by default. Mention `size` param in JSONC or `_prm` to enable it.
 
 ### 🔙 Reverse Lights
 Reverse lights activate when the vehicle is in reverse gear, illuminating the area behind the vehicle and signaling other drivers.
