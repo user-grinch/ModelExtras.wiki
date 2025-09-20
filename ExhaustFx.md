@@ -35,3 +35,5 @@ You can customize each exhaust pipe using a JSON config like this:
 - **speed**: Velocity of the smoke emission  
 - **size**: Scale of the smoke particles  
 - **color**: RGBA values for smoke color and transparency (0-255)
+
+Rotation of the smoke effect can be controlled using the dummy rotation
