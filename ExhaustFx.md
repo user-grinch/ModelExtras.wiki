@@ -17,14 +17,15 @@ You can customize each exhaust pipe using a JSON config like this:
 ```json
 "exhausts": {
   "x_exhaust1": {
-    "lifetime": 0.2,
-    "speed": 1.0,
-    "size": 1.0,
-    "color": {
-      "red": 0,
-      "green": 0,
-      "blue": 0,
-      "alpha": 64
+      "lifetime": 0.2,
+      "speed": 1.0,
+      "size": 1.0,
+      "color": {
+          "red": 0,
+          "green": 0,
+          "blue": 0,
+          "alpha": 64
+      }
     }
   }
 ```
