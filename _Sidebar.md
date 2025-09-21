@@ -14,6 +14,7 @@
 - [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/Brakes-(for-Bikes))
 - [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/Clutch-(for-Bikes))
 - [DirtFX](https://github.com/user-grinch/ModelExtras/wiki/DirtFX)
+- [ExhaustFx](https://github.com/user-grinch/ModelExtras/wiki/ExhaustFx)
 - [Doors](https://github.com/user-grinch/ModelExtras/wiki/Doors)
 - [Gas Meter](https://github.com/user-grinch/ModelExtras/wiki/Gas-Meter)
 - [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/Gear-Switcher-(for-Bikes))
