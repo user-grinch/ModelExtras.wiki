@@ -27,7 +27,6 @@ You can customize each exhaust pipe using a JSON config like this:
       "alpha": 64
     }
   }
-}
 ```
 
 ### 🎨 Parameters Explained  
