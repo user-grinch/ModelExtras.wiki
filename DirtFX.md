@@ -31,6 +31,7 @@ This powerful method allows **any texture** on your vehicle to support dynamic d
    - `chassis_texture_dt`
 
 3. DirtFX will automatically detect the `_dt` suffix and blend between `chassis_texture` and `chassis_texture_dt` depending on the vehicle's dirt level.
+4. Your dirt textures shouldn't start with the `remap` keyword.
 
 > 🧪 **Example**:  
 > - `door_diffuse` (clean)  
