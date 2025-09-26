@@ -13,6 +13,7 @@
 # Vehicles
 - [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/Brakes-(for-Bikes))
 - [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/Clutch-(for-Bikes))
+- [Convertible Roofs](https://github.com/user-grinch/ModelExtras/wiki/Convertible-Roofs)
 - [DirtFX](https://github.com/user-grinch/ModelExtras/wiki/DirtFX)
 - [ExhaustFx](https://github.com/user-grinch/ModelExtras/wiki/ExhaustFx)
 - [Doors](https://github.com/user-grinch/ModelExtras/wiki/Doors)
