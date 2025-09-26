@@ -8,7 +8,12 @@ RoofFx introduces support for animated convertible roofs, allowing multiple roof
 To define convertible roof components, name your dummies using the following format:
 
 ```
-x_convertable_roof, x_convertable_roof2, x_convertable_roof3, ...
+x_convertible_roof, x_convertible_roof2, x_convertible_roof3, ...
+```
+
+Also optional boot dummies (trucks that hide the roofs) can be added
+```
+x_convertible_boot, x_convertible_boot2, x_convertible_boot3, ...
 ```
 
 
