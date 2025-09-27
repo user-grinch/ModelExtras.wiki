@@ -26,15 +26,15 @@ Customize each roof element with rotation and speed parameters using the followi
     "rotation": 60,
     "speed": 2.0
   },
-  "x_convertable_roof": {
+  "x_convertible_roof": {
     "rotation": 60,
     "speed": 2.0
   },
-  "x_convertable_roof2": {
+  "x_convertible_roof2": {
     "rotation": -60,
     "speed": 2.0
   },
-  "x_convertable_roof3": {
+  "x_convertible_roof3": {
     "rotation": 175,
     "speed": 2.0
   }
