@@ -22,7 +22,10 @@ Customize each roof element with rotation and speed parameters using the followi
 
 ```json
 "roofs": {
-
+  "x_convertible_boot": {
+    "rotation": 60,
+    "speed": 2.0
+  },
   "x_convertable_roof": {
     "rotation": 60,
     "speed": 2.0
