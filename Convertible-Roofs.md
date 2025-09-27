@@ -46,4 +46,4 @@ Customize each roof element with rotation and speed parameters using the followi
 - **speed**: Rate of rotation (higher values = faster animation)
 
 ### 🚘 Example Vehicle  
-See a working example: 🔗 [Convertible Roof Demo Vehicle](https://github.com/user-grinch/ModelExtras/tree/examples/vehicles/convertable_roofs)
+See a working example: 🔗 [Convertible Roof Demo Vehicle](https://github.com/user-grinch/ModelExtras/tree/examples/vehicles/convertible_roofs)
