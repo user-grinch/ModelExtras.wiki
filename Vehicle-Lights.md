@@ -214,7 +214,7 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
           "rotationchecks": true,
           "size": 1.0,
           "texture": "pointlight"
-      }
+      },
       "strobedelay": 0
     }
   }
