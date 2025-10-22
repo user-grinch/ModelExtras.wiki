@@ -69,9 +69,9 @@ Read more about it [here](https://github.com/user-grinch/ModelExtras/wiki/Metada
 Do not rely on undocumented behavior, especially from other mods. These features are unsupported and may change or break at any time. Many *ImVehFt* models suffer from this and may behave unpredictably.
 
 - Explicitly Define All Parameters  
-Always define every field in your configuration, even if you think it’s optional:
+Always define every field in your configuration, even if you think it’s optional, like:
 ```json
-"rotation": 0.0
+"size": 1.0
 ````
 
 - Do not misuse features outside their intended purpose <br/>
