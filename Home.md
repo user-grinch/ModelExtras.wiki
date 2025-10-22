@@ -18,7 +18,7 @@ ModelExtras **will not work by default**. You must adapt your pedestrian, vehicl
 - **PedFuncs**
 - **ImVehFt**
 - **AVS**
-#### If you have any of them, remove them.
+#### If you have any of them, remove. Just ModelExtras is enough.
 
 ### 3. ModelExtras works with models designed for:
 - **VehFuncs**
