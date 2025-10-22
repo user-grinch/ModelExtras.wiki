@@ -22,8 +22,7 @@ ModelExtras **will not work by default**. You must adapt your pedestrian, vehicl
 
 ### 3. ModelExtras works with models designed for:
 - **VehFuncs**
-
-You can combine these mods for even more customization options.
+#### You can combine these mods for even more customization options.
 
 ### 4. Node Name Limitations  
 The game limits node names to **23 characters**. Exceeding this may cause crashes or problems, so keep names short and descriptive.
