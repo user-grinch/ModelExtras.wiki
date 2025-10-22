@@ -13,20 +13,21 @@ Follow these key guidelines to use ModelExtras effectively:
 ### 1. Model Adaptation is Required  
 ModelExtras **will not work by default**. You must adapt your pedestrian, vehicle, or weapon models for compatibility. See the sidebar for step-by-step adaptation instructions.
 
-### 2. Compatible with Other Mods  
-ModelExtras works with models designed for:
-- **EarShot** (Functionality included)
-- **PedFuncs** (Functionality included)
+### 2. Mods that have functionality fully integrated into ModelExtras:
+- **EarShot**
+- **PedFuncs**
+- **ImVehFt**
+- **AVS**
+
+### 3. ModelExtras works with models designed for:
 - **VehFuncs**
-- **ImVehFt** (Functionality included)
-- **AVS** (Functionality included)
 
 You can combine these mods for even more customization options.
 
-### 3. Node Name Limitations  
+### 4. Node Name Limitations  
 The game limits node names to **23 characters**. Exceeding this may cause crashes or problems, so keep names short and descriptive.
 
-### 4. JSONC Configuration Files  
+### 5. JSONC Configuration Files  
 
 ModelExtras uses `.jsonc` files (JSON with Comments) for configuration. JSONC works like standard JSON but supports inline comments using `//` or `/* */`. These files are loaded from the `ModelExtras/data` folder.
 
@@ -46,7 +47,23 @@ You can reload `.jsonc` config files without restarting the game by using the `M
 - Player must be inside a vehicle to reload that vehicle’s config
 - `DeveloperMode` must be enabled in the `.ini` file
 
-### 5. Guidelines for JSONC Files and Metadata
+### 6. Guidelines for JSONC Files and Metadata
+
+- Provide Accurate Metadata
+
+Each config must include a `metadata` section. This helps with debugging, version control, and future compatibility.
+
+```json
+{
+  "metadata": {
+    "author": "Grinch_",
+    "desc": "Lamborghini Aventador SVJ",
+    "creationtime": "2023-10-01",
+    "minver": 10700
+  }
+}
+```
+Read more about it [here](https://github.com/user-grinch/ModelExtras/wiki/Metadata)
 
 - Avoid Undocumented Features  
 Do not rely on undocumented behavior, especially from other mods. These features are unsupported and may change or break at any time. Many *ImVehFt* models suffer from this and may behave unpredictably.
@@ -71,22 +88,6 @@ Make sure your structure is clean and matches the expected format:
 * Avoid typos or missing commas/brackets
 
 Validate your files against a known working example whenever possible.
-
-- Provide Accurate Metadata
-
-Each config must include a `metadata` section. This helps with debugging, version control, and future compatibility.
-
-```json
-{
-  "metadata": {
-    "author": "Grinch_",
-    "desc": "Lamborghini Aventador SVJ",
-    "creationtime": "2023-10-01",
-    "minver": 10700
-  }
-}
-```
-Read more about it [here](https://github.com/user-grinch/ModelExtras/wiki/Metadata)
 
 ## Sidebar Resources 👉
 
