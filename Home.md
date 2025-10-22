@@ -13,11 +13,12 @@ Follow these key guidelines to use ModelExtras effectively:
 ### 1. Model Adaptation is Required  
 ModelExtras **will not work by default**. You must adapt your pedestrian, vehicle, or weapon models for compatibility. See the sidebar for step-by-step adaptation instructions.
 
-### 2. Mods that have functionality fully integrated into ModelExtras:
+### 2. Mods that have been fully integrated into ModelExtras:
 - **EarShot**
 - **PedFuncs**
 - **ImVehFt**
 - **AVS**
+#### If you have any of them, remove them.
 
 ### 3. ModelExtras works with models designed for:
 - **VehFuncs**
