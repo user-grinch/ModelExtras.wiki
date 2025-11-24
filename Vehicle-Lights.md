@@ -144,7 +144,7 @@ Each strobe dummy must be paired with a specific material color for the plugin t
 ### ☀️ Other Light Types
 - **🔆 light_day** → Day Light `Material Color: 0 18 255`
 - **🌙 light_night** → Night Light `Material Color: 0 16 255`
-- **⏳ light_allday** → All Day Light `Material Color: 17 18 255`
+- **⏳ light_allday** → All Day Light `Material Color: 0 17 255`
 
 ## 🎨 Custom ON Textures for Lights
 You can assign a custom texture for any light, which is especially useful when simulating modern LED lighting. In real-world LEDs, the bulb itself is usually clear or white, while the emitted light can be any color.
