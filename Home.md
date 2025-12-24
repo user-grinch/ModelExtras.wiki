@@ -14,20 +14,15 @@ Follow these key guidelines to use ModelExtras effectively:
 ModelExtras **will not work by default**. You must adapt your pedestrian, vehicle, or weapon models for compatibility. See the sidebar for step-by-step adaptation instructions.
 
 ### 2. Mods that have been fully integrated into ModelExtras:
-- **EarShot**
 - **PedFuncs**
 - **ImVehFt**
 - **AVS**
 #### If you have any of them, remove. Just ModelExtras is enough.
 
-### 3. ModelExtras works with models designed for:
-- **VehFuncs**
-#### You can combine these mods for even more customization options.
-
-### 4. Node Name Limitations  
+### 3. Node Name Limitations  
 The game limits node names to **23 characters**. Exceeding this may cause crashes or problems, so keep names short and descriptive.
 
-### 5. JSONC Configuration Files  
+### 4. JSONC Configuration Files  
 
 ModelExtras uses `.jsonc` files (JSON with Comments) for configuration. JSONC works like standard JSON but supports inline comments using `//` or `/* */`. These files are loaded from the `ModelExtras/data` folder.
 
