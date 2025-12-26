@@ -3,8 +3,6 @@
 
 # Common
 - [Random Remap](https://github.com/user-grinch/ModelExtras/wiki/Random-Remap-(for-Ped,-Weapon-&-Vehicle))
-- [Randomizer](https://github.com/user-grinch/ModelExtras/wiki/Randomizer-(for-peds,-vehicles-&-weapons))
-
 
 # Peds
 - [PedCols](https://github.com/user-grinch/ModelExtras/wiki/PedCols)
@@ -35,4 +33,3 @@
 
 # Weapons
 - [BodyState](https://github.com/user-grinch/ModelExtras/wiki/BodyState-(for-Weapons))
-- [Custom Sounds](https://github.com/user-grinch/ModelExtras/wiki/Custom-Weapon-Sounds)
