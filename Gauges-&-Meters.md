@@ -1,47 +1,47 @@
-## General Instructions (For All Gauges/Meters)
+# 🚗 General Instructions for All Gauges & Meters
 
-* You can add **as many gauges/meters as you want**.
+✨ You can add **as many gauges/meters as you want**.
 
-* **Analog gauges:**
+### ⚙️ Analog Gauges
 
-  * Place the node at the **pivot point** of the gauge where the needle should rotate.
-  * Ensure the **pivot/origin is centered on the needle base** so that rotation visually sweeps from Empty → Full.
-  * Align the needle properly in 3D space: make sure it **points at 0 value** initially.
-  * Scale the needle to fit your model’s dashboard; you can adjust length and thickness to match the gauge size.
-  * You can add multiple dummies by appending numbers: `x_gauge_fixed1`, `x_gauge_fixed2`, etc.
-  * If adapting a model with multiple needles (e.g., speed + RPM), ensure each needle has its **own node** and pivot.
+* Place the node at the **pivot point** where the needle should rotate.
+* Make sure the **pivot is at the needle base**, so rotation sweeps correctly from Empty → Full.
+* Align the needle in 3D space so it **points at 0 value initially**.
+* Scale the needle to match your dashboard: adjust **length & thickness**.
+* Multiple needles? Add numbers: `x_gauge_fixed1`, `x_gauge_fixed2`, …
+* Each needle needs its **own pivot node**.
 
-* **Digital meters:**
+### 💻 Digital Meters
 
-  * Create parent nodes with **child nodes representing digits or states**.
-  * Position and scale digits so they align correctly on your model’s display.
-  * Name children sequentially (`0, 1, 2, …`) and assign textures or materials accordingly.
+* Create a **parent node** with **child nodes representing digits or states**.
+* Position & scale digits so they fit perfectly on your display.
+* Name children sequentially: `0, 1, 2…` and assign textures/materials.
 
-* **JSON files:** All configurations go in:
+### 📁 JSON Files
 
-  ```text
-  ModelExtras/data/<model_id or model_name>.jsonc
-  ```
+All configurations go here:
 
-  Example: `ModelExtras/data/522.jsonc`
+```
+ModelExtras/data/<model_id_or_model_name>.jsonc
+```
 
-* **Adapting gauges to your model:**
+Example: `ModelExtras/data/522.jsonc`
 
-  * Match **dashboard layout**: adjust pivot points, rotation angles, and needle/digit positions.
-  * Check **rotation direction**: clockwise or counter-clockwise depending on your model’s orientation.
-  * If using **multiple gauges**, keep naming consistent to avoid conflicts.
-  * Test each gauge in-game to ensure proper sweep and alignment.
+### 🔧 Adapting Gauges to Your Model
+
+* Match **dashboard layout**: pivot points, rotation angles, needle/digit positions.
+* Check **rotation direction**: clockwise or counter-clockwise.
+* Keep **naming consistent** if you have multiple gauges.
+* **Test in-game** to ensure proper sweep & alignment.
 
 ---
 
-## Analog Gauges
+# 📊 Analog Gauges
 
-### 1. Fixed Gauge – `x_gauge_fixed`
+### 1️⃣ Fixed Gauge – `x_gauge_fixed`
 
-* A dummy gauge displaying a **fixed/random value**.
-* Value can be set via JSON.
-
-**JSON Example:**
+* Displays a **fixed/random value**.
+* Set the value in JSON:
 
 ```jsonc
 {
@@ -52,15 +52,13 @@
 ```
 
 ---
-![](https://i.ibb.co/wJz3wJ7/speedometer.png)
+![Speed Gauge](https://i.ibb.co/wJz3wJ7/speedometer.png)
 
 
-### 2. Speed Gauge – `x_sm`
+### 2️⃣ Speed Gauge – `x_sm`
 
-* Displays the **vehicle speed**.
-* When adapting: ensure the needle **rotates from 0 → max speed** according to your model’s scale.
-
-**JSON Example:**
+* Displays **vehicle speed**.
+* Make sure needle rotates correctly according to your model’s scale.
 
 ```jsonc
 {
@@ -73,13 +71,12 @@
 ```
 
 ---
-![](https://i.ibb.co/4gygx0D/68747470733a2f2f692e6962622e636f2f774a7a33774a372f73706565646f6d657465722e706e67.png)
-### 3. RPM Gauge – `x_rpm`
+![RPM Gauge](https://i.ibb.co/4gygx0D/68747470733a2f2f692e6962622e636f2f774a7a33774a372f73706565646f6d657465722e706e67.png)
+
+### 3️⃣ RPM Gauge – `x_rpm`
 
 * Displays **engine RPM** (estimated).
-* Make sure the needle pivot matches your RPM dial.
-
-**JSON Example:**
+* Align needle pivot with your RPM dial.
 
 ```jsonc
 {
@@ -92,12 +89,10 @@
 
 ---
 
-### 4. Turbo Gauge – `x_tm`
+### 4️⃣ Turbo Gauge – `x_tm`
 
 * Displays **turbo pressure** (estimated).
-* Align the needle with your turbo gauge scale.
-
-**JSON Example:**
+* Align the needle to match turbo gauge scale.
 
 ```jsonc
 {
@@ -110,20 +105,21 @@
 
 ---
 
-## Digital Meters
+# 💻 Digital Meters
 
-### 5. Gear Indicator – `x_gearmeter`
+### 5️⃣ Gear Indicator – `x_gearmeter`
 
-* Displays the **current vehicle gear** using textures.
-* Setup:
+* Shows **current vehicle gear** using textures.
 
-  1. Create a **parent object** named `x_gearmeter`.
-  2. Add **child nodes** representing each gear.
-  3. Name child nodes sequentially (`0, 1, 2, …`).
-  4. Assign corresponding **number textures** to each node.
-  5. Scale and position digits to fit your dashboard.
+**Setup:**
 
-**Example Hierarchy:**
+1. Create a **parent object** `x_gearmeter`.
+2. Add **child nodes** for each gear.
+3. Name children sequentially: `0, 1, 2…`
+4. Assign **number textures**.
+5. Position & scale to fit the dashboard.
+
+**Hierarchy Example:**
 
 ```
 x_gearmeter
@@ -137,19 +133,18 @@ x_gearmeter
 
 ---
 
-### 6. Mileage Indicator / Odometer – `x_odometer`
+### 6️⃣ Mileage Indicator / Odometer – `x_odometer`
 
-* Digital odometer to measure distance traveled.
-* Supports **up to 6 digits** (max value 999999).
+* Measures **distance traveled**, up to 6 digits (999999 max).
 
 **Setup for Analog Odometer:**
 
-1. Add a dummy node named `x_odometer`.
-2. Add **6 cylinder-shaped objects** with 10 faces each, representing digits.
-3. Position, scale, and rotate cylinders to match your dashboard’s layout.
-4. Ensure **digits are visible** and correctly oriented from the driver’s view.
+1. Add dummy node `x_odometer`.
+2. Add **6 cylinder-shaped objects** (10 faces each) for digits.
+3. Position, scale, and rotate cylinders to match dashboard.
+4. Ensure digits are visible to the driver.
 
-**Example Hierarchy:**
+**Hierarchy Example:**
 
 ```
 x_odometer
@@ -172,5 +167,4 @@ x_odometer
 }
 ```
 
-**Visual References:** <br/> <img src="https://i.imgur.com/GuJvtbe.png" width="300" height="300" /> <img src="https://i.imgur.com/yB11iSq.png" width="300" height="150" /> <img src="https://i.imgur.com/XqbanOA.png" width="300" height="150" /><br/>
-![](https://i.imgur.com/QD7Sidz.png)
+**Visual References:** <img src="https://i.imgur.com/GuJvtbe.png" width="300" /> <img src="https://i.imgur.com/yB11iSq.png" width="300" /> <img src="https://i.imgur.com/XqbanOA.png" width="300" /> <img src="https://i.imgur.com/QD7Sidz.png" width="300" />
