@@ -53,3 +53,14 @@ This one is for displaying the engine RPM (Revolutions per minute). This isn't a
     }
 }
 ```
+
+4. Turbo Gauge `x_tm`
+This one is for displaying the real-time turbo of a vehicle. This isn't a real calculation but an estimation of it
+```json
+{
+    "x_tm4": {
+        "maxturbo": 100.0,
+        "maxrotation": 100.0,
+    }
+}
+```
