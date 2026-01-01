@@ -161,8 +161,7 @@ x_odometer
 ```jsonc
 {
     "x_odometer5": {
-        "kph": true,
-        "digital": false
+        "kph": true
     }
 }
 ```
