@@ -8,7 +8,7 @@ Analog,
 5. Mileage Gauge/ Odometer
 
 Digital,
-1. Mileage Gauge/ Odometer
+1. Mileage Indicator 
 5. Gear Indicator
 
 // this section is common for all
@@ -76,7 +76,32 @@ x_gearmeter
 ├── 4 (Texture: "4")
 ├── 5 (Texture: "5")
 
+6. Mileage Indicator `x_odometer`
+This is a digital variant.  Odometer feature measures the distance traveled by the vehicle and displays the digits on the dashboard, supporting up to 6 numbers with a maximum value of 999999.
 
+Suppose you want to create an Analog Odometer for your vehicle:
 
+Add a dummy to your model and name it x_odometer.
 
+Under x_odometer, add 6 cylinder-shaped objects with 10 faces each, positioned and rotated appropriately to display the odometer digits.
 
+x_odometer
+├── Cylinder_6 (10 faces)
+├── Cylinder_5 (10 faces)
+├── Cylinder_4 (10 faces)
+├── Cylinder_3 (10 faces)
+├── Cylinder_2 (10 faces)
+├── Cylinder_1 (10 faces)
+
+By following these instructions, you integrate the Odometer feature into your model, ensuring a realistic representation of the distance traveled on the dashboard.
+
+<br/><br/><img src="https://i.imgur.com/GuJvtbe.png" width="300" height="300" /><img src="https://i.imgur.com/yB11iSq.png" width="300" height="150" /><img src="https://i.imgur.com/XqbanOA.png" width="300" height="150" /><br/><br/>
+![](https://i.imgur.com/QD7Sidz.png)
+
+```json
+{
+    "x_odometer5": {
+        "kph": true,
+        "digital": false
+    }
+}
