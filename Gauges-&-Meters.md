@@ -1,39 +1,68 @@
-These are the types of gauges/ meters available,
+## General Instructions (For All Gauges/Meters)
 
-Analog,
-1. Fixed Gauge
-2. Speed Gauge
-3. RPM Gauge
-4. Gas Gauge
-5. Mileage Gauge/ Odometer
+* You can add **as many gauges/meters as you want**.
 
-Digital,
-1. Mileage Indicator 
-5. Gear Indicator
+* **Analog gauges:**
 
-// this section is common for all
-You can have as many of these gauges/ meters as you want. For analog gauges, - Place the node at the pivot point of the analog fuel gauge where the needle should rotate. Ensure the pivot/origin is properly aligned so that rotation visually sweeps from Empty to Full. You can have more dummies by adding 1, 2,3, 4 etc at the end. Ex The dummy can have names like `x_gauge_fixed1, x_gauge_fixed2, x_gauge_fixed3...` For analog meters the nodes should be the needles. Position the needle at the value 0 in your gauge/ meter. As alwys JSONC files go here Path: ModelExtras/data/<model_id or model_name>.jsonc
-📌 Example File: ModelExtras/data/522.jsonc (for model_ID 522)
+  * Place the node at the **pivot point** of the gauge where the needle should rotate.
+  * Ensure the **pivot/origin is centered on the needle base** so that rotation visually sweeps from Empty → Full.
+  * Align the needle properly in 3D space: make sure it **points at 0 value** initially.
+  * Scale the needle to fit your model’s dashboard; you can adjust length and thickness to match the gauge size.
+  * You can add multiple dummies by appending numbers: `x_gauge_fixed1`, `x_gauge_fixed2`, etc.
+  * If adapting a model with multiple needles (e.g., speed + RPM), ensure each needle has its **own node** and pivot.
 
+* **Digital meters:**
 
+  * Create parent nodes with **child nodes representing digits or states**.
+  * Position and scale digits so they align correctly on your model’s display.
+  * Name children sequentially (`0, 1, 2, …`) and assign textures or materials accordingly.
 
-1. Fixed Gauge `x_gauge_fixed`
-This is a dummy gauge. It will just pick a random value (can be configured though JSON too) and stay there. There will be a random value for each vehicle or if you use JSON you can set each gauge to a particular value too.
+* **JSON files:** All configurations go in:
 
+  ```text
+  ModelExtras/data/<model_id or model_name>.jsonc
+  ```
 
-JSON Example
-```json
+  Example: `ModelExtras/data/522.jsonc`
+
+* **Adapting gauges to your model:**
+
+  * Match **dashboard layout**: adjust pivot points, rotation angles, and needle/digit positions.
+  * Check **rotation direction**: clockwise or counter-clockwise depending on your model’s orientation.
+  * If using **multiple gauges**, keep naming consistent to avoid conflicts.
+  * Test each gauge in-game to ensure proper sweep and alignment.
+
+---
+
+## Analog Gauges
+
+### 1. Fixed Gauge – `x_gauge_fixed`
+
+* A dummy gauge displaying a **fixed/random value**.
+* Value can be set via JSON.
+
+**JSON Example:**
+
+```jsonc
 {
-"x_gauge_fixed1" : {
-"angle": 70,
-},
+    "x_gauge_fixed1": {
+        "angle": 70
+    }
 }
 ```
 
-![](https://i.ibb.co/wJz3wJ7/speedometer.png)<br/><br/>
-2. Speed Gauge `x_sm`
-This one is for displaying the speed of the vehicle. Simple as that. 
-```json
+---
+![](https://i.ibb.co/wJz3wJ7/speedometer.png)
+
+
+### 2. Speed Gauge – `x_sm`
+
+* Displays the **vehicle speed**.
+* When adapting: ensure the needle **rotates from 0 → max speed** according to your model’s scale.
+
+**JSON Example:**
+
+```jsonc
 {
     "x_sm2": {
         "maxspeed": 100.0,
@@ -43,31 +72,60 @@ This one is for displaying the speed of the vehicle. Simple as that.
 }
 ```
 
-3. RPM Gauge `x_rpm`
-This one is for displaying the engine RPM (Revolutions per minute). This isn't a real calculation but an estimation of it
-```json
+---
+![](https://i.ibb.co/4gygx0D/68747470733a2f2f692e6962622e636f2f774a7a33774a372f73706565646f6d657465722e706e67.png)
+### 3. RPM Gauge – `x_rpm`
+
+* Displays **engine RPM** (estimated).
+* Make sure the needle pivot matches your RPM dial.
+
+**JSON Example:**
+
+```jsonc
 {
     "x_rpm3": {
         "maxrpm": 100.0,
-        "maxrotation": 100.0,
+        "maxrotation": 100.0
     }
 }
 ```
 
-4. Turbo Gauge `x_tm`
-This one is for displaying the real-time turbo of a vehicle. This isn't a real calculation but an estimation of it
-```json
+---
+
+### 4. Turbo Gauge – `x_tm`
+
+* Displays **turbo pressure** (estimated).
+* Align the needle with your turbo gauge scale.
+
+**JSON Example:**
+
+```jsonc
 {
     "x_tm4": {
         "maxturbo": 100.0,
-        "maxrotation": 100.0,
+        "maxrotation": 100.0
     }
 }
 ```
 
-5. Gear Indicator `x_gearmeter`
-This is a digital meter that displays the current vehicle gear. This is a digital variant that works based on textures. To implement this, create a parent object named x_gearmeter and add numbered child nodes representing each gear. The nodes should be named sequentially (0, 1, 2, 3, 4, 5...) and have textures with corresponding numbered texts assigned.
+---
 
+## Digital Meters
+
+### 5. Gear Indicator – `x_gearmeter`
+
+* Displays the **current vehicle gear** using textures.
+* Setup:
+
+  1. Create a **parent object** named `x_gearmeter`.
+  2. Add **child nodes** representing each gear.
+  3. Name child nodes sequentially (`0, 1, 2, …`).
+  4. Assign corresponding **number textures** to each node.
+  5. Scale and position digits to fit your dashboard.
+
+**Example Hierarchy:**
+
+```
 x_gearmeter
 ├── 0 (Texture: "0")
 ├── 1 (Texture: "1")
@@ -75,16 +133,25 @@ x_gearmeter
 ├── 3 (Texture: "3")
 ├── 4 (Texture: "4")
 ├── 5 (Texture: "5")
+```
 
-6. Mileage Indicator `x_odometer`
-This is a digital variant.  Odometer feature measures the distance traveled by the vehicle and displays the digits on the dashboard, supporting up to 6 numbers with a maximum value of 999999.
+---
 
-Suppose you want to create an Analog Odometer for your vehicle:
+### 6. Mileage Indicator / Odometer – `x_odometer`
 
-Add a dummy to your model and name it x_odometer.
+* Digital odometer to measure distance traveled.
+* Supports **up to 6 digits** (max value 999999).
 
-Under x_odometer, add 6 cylinder-shaped objects with 10 faces each, positioned and rotated appropriately to display the odometer digits.
+**Setup for Analog Odometer:**
 
+1. Add a dummy node named `x_odometer`.
+2. Add **6 cylinder-shaped objects** with 10 faces each, representing digits.
+3. Position, scale, and rotate cylinders to match your dashboard’s layout.
+4. Ensure **digits are visible** and correctly oriented from the driver’s view.
+
+**Example Hierarchy:**
+
+```
 x_odometer
 ├── Cylinder_6 (10 faces)
 ├── Cylinder_5 (10 faces)
@@ -92,16 +159,18 @@ x_odometer
 ├── Cylinder_3 (10 faces)
 ├── Cylinder_2 (10 faces)
 ├── Cylinder_1 (10 faces)
+```
 
-By following these instructions, you integrate the Odometer feature into your model, ensuring a realistic representation of the distance traveled on the dashboard.
+**JSON Example:**
 
-<br/><br/><img src="https://i.imgur.com/GuJvtbe.png" width="300" height="300" /><img src="https://i.imgur.com/yB11iSq.png" width="300" height="150" /><img src="https://i.imgur.com/XqbanOA.png" width="300" height="150" /><br/><br/>
-![](https://i.imgur.com/QD7Sidz.png)
-
-```json
+```jsonc
 {
     "x_odometer5": {
         "kph": true,
         "digital": false
     }
 }
+```
+
+**Visual References:** <br/> <img src="https://i.imgur.com/GuJvtbe.png" width="300" height="300" /> <img src="https://i.imgur.com/yB11iSq.png" width="300" height="150" /> <img src="https://i.imgur.com/XqbanOA.png" width="300" height="150" /><br/>
+![](https://i.imgur.com/QD7Sidz.png)
