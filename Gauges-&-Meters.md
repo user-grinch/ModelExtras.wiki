@@ -45,8 +45,10 @@ Example: `ModelExtras/data/522.jsonc`
 
 ```jsonc
 {
-    "x_gauge_fixed1": {
-        "angle": 70
+    "gauges": {
+        "x_gauge_fixed1": {
+            "angle": 70
+        }
     }
 }
 ```
@@ -62,10 +64,12 @@ Example: `ModelExtras/data/522.jsonc`
 
 ```jsonc
 {
-    "x_sm2": {
-        "maxspeed": 100.0,
-        "maxrotation": 100.0,
-        "kph": true
+    "gauges": {
+        "x_sm2": {
+            "maxspeed": 100.0,
+            "maxrotation": 100.0,
+            "kph": true
+        }
     }
 }
 ```
@@ -80,10 +84,12 @@ Example: `ModelExtras/data/522.jsonc`
 
 ```jsonc
 {
-    "x_rpm3": {
-        "maxrpm": 100.0,
-        "maxrotation": 100.0
-    }
+    "gauges": {
+        "x_rpm3": {
+            "maxrpm": 100.0,
+            "maxrotation": 100.0
+        }
+     }
 }
 ```
 
@@ -96,10 +102,12 @@ Example: `ModelExtras/data/522.jsonc`
 
 ```jsonc
 {
-    "x_tm4": {
-        "maxturbo": 100.0,
-        "maxrotation": 100.0
-    }
+    "gauges": {
+        "x_tm4": {
+            "maxturbo": 100.0,
+            "maxrotation": 100.0  
+        }
+     }
 }
 ```
 
@@ -160,10 +168,12 @@ x_odometer
 
 ```jsonc
 {
-    "x_odometer5": {
-        "kph": true
-    }
+    "gauges": {
+        "x_odometer5": {
+            "kph": true
+        }
+     }
 }
 ```
 
-**Visual References:** <img src="https://i.imgur.com/GuJvtbe.png" width="300" /> <img src="https://i.imgur.com/yB11iSq.png" width="300" /> <img src="https://i.imgur.com/XqbanOA.png" width="300" /> <img src="https://i.imgur.com/QD7Sidz.png" width="300" />
+**Visual References:** <img src="https://i.imgur.com/GuJvtbe.png" width="300" /> <img src="https://i.imgur.com/yB11iSq.png" width="300" /><img src="https://i.imgur.com/QD7Sidz.png" width="300" />
