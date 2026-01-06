@@ -40,12 +40,12 @@ Both types of animated doors support a **`reverse` flag** in your model’s `.js
 {
   "doors": {
     "x_sd_lf": { 
-        "mul": 1.0f, 
-        "popout": 0.15f, 
+        "mul": 1.0, 
+        "popout": 0.15, 
     },
     "x_rd_lf": { 
-        "mul": 1.0f, 
-        "popout": 0.15f, 
+        "mul": 1.0, 
+        "popout": 0.15, 
     },
   }
 }
