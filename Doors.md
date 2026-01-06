@@ -32,11 +32,20 @@ These doors **pivot on a hinge**, emulating traditional car doors.
 
 Both types of animated doors support a **`reverse` flag** in your model’s `.jsonc` configuration. This allows you to **invert the default open direction** of any door for custom behavior.
 
+* Mul -> Multiplier for how far and fast it slides/ rotates. Can be negative to indicate reverse direction.
+* Popup -> Amount that the door pops out from the chassis. Can be negative to indicate reverse direction.
+
 ### 🧪 Example:
 ```json
 {
   "doors": {
-    "x_sd_lf": { "reverse": true },
-    "x_rd_rf": { "reverse": false }
+    "x_sd_lf": { 
+        "mul": 1.0f, 
+        "popout": 0.15f, 
+    },
+    "x_rd_lf": { 
+        "mul": 1.0f, 
+        "popout": 0.15f, 
+    },
   }
 }
