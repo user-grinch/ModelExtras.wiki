@@ -25,6 +25,8 @@ These doors **pivot on a hinge**, emulating traditional car doors.
 - `x_rd_rf` – right front rotating door  
 - `x_rd_lr` – left rear rotating door  
 - `x_rd_rr` – right rear rotating door
+- `x_rd_bonnet` – bonnet 
+- `x_rd_boot` – boot 
 
 > 🧠 The game calculates the hinge rotation and speed — you just define the correct node and orientation.
 
