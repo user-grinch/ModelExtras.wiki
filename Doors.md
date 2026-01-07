@@ -2,6 +2,8 @@
 
 **AnimatedDoors** brings dynamic realism to your vehicle mods by enabling smooth, believable door animations — from sleek sliding mechanisms to satisfying hinges. Whether you're crafting a futuristic minivan or a retro coupe, doors can now **slide** or **rotate** open and closed automatically using preset bone animations.
 
+You can use as many of these nodes as you want by adding suffix 1, 2, 3... (Ex: x_sd_lf1,x_sd_lf2, x_sd_lf3...)
+
 There are **two main animation types**, each triggered by specific node names:
 
 ## 🔄 Type 1 – Slider Doors
