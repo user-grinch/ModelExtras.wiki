@@ -131,7 +131,7 @@ Example: `ModelExtras/data/522.jsonc`
 
 ```
 x_gearmeter
-├── 0 (Texture: "0")
+├── 0 (Texture: "0") // Reverse Gear
 ├── 1 (Texture: "1")
 ├── 2 (Texture: "2")
 ├── 3 (Texture: "3")
