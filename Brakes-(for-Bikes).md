@@ -13,23 +13,7 @@ Each brake rotates a specific part of the bike based on the applied brake and a 
 - **Rear Brake (`x_rbrake`)** → Rotates the **frame dummies along the X-axis**.  
 - Rotation **activates dynamically** based on brake input.  
 
-## 🛠️ How to Set Up  
-
-### 🔹 **Method 1: Using Dummy Objects (Basic Setup)**  
-1. **Add two dummy objects** inside your bike model:  
-   - `x_fbrake_<rotation_value>` → _(e.g., `x_fbrake_90` for a 90° front brake rotation)_  
-   - `x_rbrake_<rotation_value>` → _(e.g., `x_rbrake_45` for a 45° rear brake rotation)_  
-2. **Attach brake components** (calipers, discs, pads) to these dummies.  
-3. **Save your model** and test in-game.  
-
-### 🔹 **Method 2: Using JSONC Configuration (Recommended)**  
-Instead of renaming dummies, you can define brake rotation values **via a JSONC file** inside `ModelExtras/data/`.  
-
-#### 📂 **File Location & Naming**  
-📌 **Path:** `ModelExtras/data/<model_id or model_name>.jsonc`  
-📌 **Example File:** `ModelExtras/data/522.jsonc` _(for model_ID 522)_  
-
-#### 📝 **Example JSONC Configuration**  
+## 🛠️ JSONC Configuration **  
 ```json
 {
     "frontbrake": {
