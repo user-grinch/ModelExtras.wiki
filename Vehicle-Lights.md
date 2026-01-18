@@ -93,6 +93,8 @@ They turn on according to the times indicated by their respective dummies, worki
 - **🔹 light_night**: will remain on during the night and will be off during the day.
 - **🔸 light_allday**: will always be on, regardless of the time.
 
+Note: Night materials are removed during daytime & day materials are removed during night time.
+
 ## 🏷️ Node (dummy), Naming & Material Colors (RGB)
 
 ### 🚥 Turn Signals
