@@ -17,10 +17,10 @@ Each brake rotates a specific part of the bike based on the applied brake and a 
 ```json
 {
     "frontbrake": {
-        "maxrotation": 90.0
+        "offset": 90.0
     },
     "rearbrake": {
-        "maxrotation": 45.0
+        "offset": 45.0
     }
 }
 ```  
