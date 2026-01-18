@@ -10,29 +10,10 @@ The clutch animation is controlled by either of the following methods:
 1. **Node Naming Convention** → A quick and straightforward approach (Basic method).  
 2. **JSONC Configuration** → A more flexible and recommended method for advanced control.
 
-## 🛠️ Method 1: Using Dummy Node Naming (Basic Setup)  
+## 🛠️ JSONC Configuration
 
-To define the clutch's rotation, create a **node** in your model using the following naming pattern:
-
-📌 **Node Format:**  
-`x_clutch_<rotation_value>`
-
-📌 **Example:**  
-- `x_clutch_45` → The clutch **rotates 45 degrees** on the Z-axis when shifting gears.
-
-This method works well for simpler setups but lacks flexibility. For more **fine-tuned control**, use **Method 2 (JSONC)**.
-
-
-## 🛠️ Method 2: Using JSONC Configuration (Recommended)  
-
-Instead of renaming nodes, you can **configure the clutch animation via JSONC**, providing more flexibility and ease of tuning.
-
-### **📂 JSONC File Location & Structure**  
-
-📌 **Path:** `ModelExtras/data/<model_id>.jsonc`  
-📌 **Example File:** `ModelExtras/data/522.jsonc` *(for model ID 522)*
-
-### **Example JSONC Configuration**  
+You can **configure the clutch animation via JSONC**, providing more flexibility and ease of tuning.
+ 
 ```json
 {
     "clutch": {
