@@ -41,13 +41,14 @@ Example: `ModelExtras/data/522.jsonc`
 ### 1️⃣ Fixed Gauge – `x_gauge_fixed`
 
 * Displays a **fixed/random value**.
-* Set the value in JSON:
+* Set the value in JSON: (ME will choose a random value without that range)
 
 ```jsonc
 {
     "gauges": {
         "x_gauge_fixed1": {
-            "angle": 70
+            "minangle": 20,
+            "maxangle": 70
         }
     }
 }
