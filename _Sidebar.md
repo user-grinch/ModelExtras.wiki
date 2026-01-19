@@ -13,7 +13,7 @@
 - [Dashboard LEDs](https://github.com/user-grinch/ModelExtras/wiki/Dashboard-LEDs)
 - [DirtFX](https://github.com/user-grinch/ModelExtras/wiki/DirtFX)
 - [ExhaustFx](https://github.com/user-grinch/ModelExtras/wiki/ExhaustFx)
-- [Handlebar](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-Rotation-with-Wheel-(for-Bikes))
+- [Handlebar & Steering Wheel](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-&-Steering-Wheel)
 - [Doors](https://github.com/user-grinch/ModelExtras/wiki/Doors)
 - [Gauges & Meters](https://github.com/user-grinch/ModelExtras/wiki/Gauges-&-Meters)
 - [Chains](https://github.com/user-grinch/ModelExtras/wiki/Chains-(for-Vehicles))
