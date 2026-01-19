@@ -13,6 +13,7 @@
 - [Dashboard LEDs](https://github.com/user-grinch/ModelExtras/wiki/Dashboard-LEDs)
 - [DirtFX](https://github.com/user-grinch/ModelExtras/wiki/DirtFX)
 - [ExhaustFx](https://github.com/user-grinch/ModelExtras/wiki/ExhaustFx)
+- [Handlebar](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-Rotation-with-Wheel-(for-Bikes))
 - [Doors](https://github.com/user-grinch/ModelExtras/wiki/Doors)
 - [Gauges & Meters](https://github.com/user-grinch/ModelExtras/wiki/Gauges-&-Meters)
 - [Chains](https://github.com/user-grinch/ModelExtras/wiki/Chains-(for-Vehicles))
@@ -28,5 +29,4 @@
 # Deprecated
 - [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Brakes-(for-Bikes))
 - [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Clutch-(for-Bikes))
-- [Handlebar](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Handlebar-Rotation-with-Wheel-(for-Bikes))
 - [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Gear-Switcher-(for-Bikes))
