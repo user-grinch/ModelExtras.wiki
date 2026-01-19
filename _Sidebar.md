@@ -26,7 +26,7 @@
 - [BodyState](https://github.com/user-grinch/ModelExtras/wiki/BodyState-(for-Weapons))
 
 # Deprecated
-- [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/Brakes-(for-Bikes))
-- [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/Clutch-(for-Bikes))
-- [Handlebar](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-Rotation-with-Wheel-(for-Bikes))
-- [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/Gear-Switcher-(for-Bikes))
+- [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Brakes-(for-Bikes))
+- [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Clutch-(for-Bikes))
+- [Handlebar](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Handlebar-Rotation-with-Wheel-(for-Bikes))
+- [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Gear-Switcher-(for-Bikes))
