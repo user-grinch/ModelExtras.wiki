@@ -17,25 +17,18 @@ These are base reference colors. Runtime selections are randomized from the JSON
 
 ## 🧾 JSON Configuration
 
-```json
-"pedcols": {
-    "primary": [
-        [255, 0, 0],
-        [0, 255, 0],
-        [0, 0, 255]
-    ],
-    "secondary": [
-        [255, 0, 0],
-        [0, 255, 0],
-        [0, 0, 255],
-        [255, 255, 255]
-    ],
-    "tertiary": [
-        [0, 0, 255],
-        [192, 192, 192]
-    ],
-    "quaternary": [
-        [255, 255, 0],
-        [0, 255, 255]
-    ]
+```jsonc
+{
+    "pedcols": {
+        "colors": [
+            { "red": 255, "green": 0, "blue": 0 },     // Index 0
+            { "red": 0, "green": 255, "blue": 0 },     // Index 1
+            { "red": 0, "green": 0, "blue": 255 },     // Index 2
+            { "red": 255, "green": 255, "blue": 255 }  // Index 3
+        ],
+        "variations": [
+            { "primary": 0, "secondary": 1, "tertiary": 2, "quaternary": 3 },
+            { "primary": 1, "secondary": 1, "tertiary": 3, "quaternary": 0 }
+        ]
+    }
 }
