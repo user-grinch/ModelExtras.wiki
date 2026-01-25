@@ -1,6 +1,6 @@
 Available from ModelExtras v2.1+
 
-# 🧬 VCS PedCols
+# 🧬 PedCols
 
 This module enables randomized selection of pedestrian clothing and skin colors in VCS. Each material layer (Primary, Secondary, etc.) supports multiple RGB presets for dynamic variation.
 
