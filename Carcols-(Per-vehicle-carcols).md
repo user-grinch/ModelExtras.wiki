@@ -9,7 +9,7 @@ A JSONC file contains the following fields:
   - `"colors"` – A list of RGB color values.
   - `"variations"` – A list of color combinations using indices from the color list.
 
-## 📄 JSONC Example
+## Example
 
 ```jsonc
 {
