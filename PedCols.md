@@ -1,7 +1,5 @@
 Available from ModelExtras v2.1+
 
-# 🧬 PedCols
-
 This module enables randomized selection of pedestrian clothing and skin colors in VCS. Each material layer (Primary, Secondary, etc.) supports multiple RGB presets for dynamic variation.
 
 ## 🎨 Material Colors
@@ -17,6 +15,13 @@ These are base reference colors. Runtime selections are randomized from the JSON
 
 ## 🧾Configuration
 
+A JSONC file contains the following fields:
+
+- `"carcols"` – The main object.
+  - `"colors"` – A list of RGB color values.
+  - `"variations"` – A list of color combinations using indices from the color list.
+
+### Example
 ```jsonc
 {
     "pedcols": {
