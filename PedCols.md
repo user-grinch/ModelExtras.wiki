@@ -17,7 +17,7 @@ These are base reference colors. Runtime selections are randomized from the JSON
 
 A JSONC file contains the following fields:
 
-- `"carcols"` – The main object.
+- `"pedcols"` – The main object.
   - `"colors"` – A list of RGB color values.
   - `"variations"` – A list of color combinations using indices from the color list.
 
