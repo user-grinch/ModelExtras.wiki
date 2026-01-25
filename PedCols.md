@@ -15,7 +15,7 @@ This module enables randomized selection of pedestrian clothing and skin colors 
 
 These are base reference colors. Runtime selections are randomized from the JSON pool below.
 
-## 🧾 JSON Configuration
+## 🧾Configuration
 
 ```jsonc
 {
