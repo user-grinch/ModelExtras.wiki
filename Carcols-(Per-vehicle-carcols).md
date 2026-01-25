@@ -17,7 +17,7 @@ A JSONC file contains the following fields:
     "colors": [
       { "red": 255, "green": 0, "blue": 0 },     // Index 0
       { "red": 0, "green": 255, "blue": 0 },     // Index 1
-      { "red": 0, "green": 0, "blue": 255 },     // Index 2
+      { "red": 0, "green": 0, "blue": 255 }     // Index 2
     ],
     "variations": [
       { "primary": 0, "secondary": 0, "tertiary": 0, "quaternary": 0 },
