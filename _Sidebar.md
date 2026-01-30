@@ -9,7 +9,7 @@
 
 
 # Vehicles
-- [New Carcols](https://github.com/user-grinch/ModelExtras/wiki/Carcols-(Per-vehicle-carcols))
+- [New Carcols](https://github.com/user-grinch/ModelExtras/wiki/New-Carcols-(Custom-vehicle-colours))
 - [Chains](https://github.com/user-grinch/ModelExtras/wiki/Chains-(for-Vehicles))
 - [Convertible Roofs](https://github.com/user-grinch/ModelExtras/wiki/Convertible-Roofs)
 - [Dashboard LEDs](https://github.com/user-grinch/ModelExtras/wiki/Dashboard-LEDs)
