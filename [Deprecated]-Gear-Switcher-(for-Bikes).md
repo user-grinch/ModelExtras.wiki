@@ -1,7 +1,9 @@
-![](https://i.ibb.co/wzY9PBg/gear-lever.png)
+### ⚠️ Attention: This function has been discontinued. We recommend using the [VehIK](https://zzpumazone.blogspot.com/?m=1) mod method created by zzpuma.
 
 ## 📋 Overview
 The gear lever animation system responds to vehicle gear changes by rotating the lever along the X-axis. You can implement this through two methods: using a specially named dummy or JSONC configuration.
+
+![](https://i.ibb.co/wzY9PBg/gear-lever.png)
 
 ## 📄 JSONC Configuration
 
