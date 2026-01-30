@@ -1,3 +1,5 @@
+### ⚠️ Attention: This function has been discontinued. We recommend using the [VehIK](https://zzpumazone.blogspot.com/?m=1) mod method created by zzpuma.
+
 ## 🏍️ Overview  
 
 This feature enables **realistic, functional brakes** for **bike models**, allowing separate control of:  
