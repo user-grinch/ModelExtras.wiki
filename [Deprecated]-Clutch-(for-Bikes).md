@@ -1,3 +1,5 @@
+### ⚠️ Attention: This function has been discontinued. We recommend using the [VehIK](https://zzpumazone.blogspot.com/?m=1) mod method created by zzpuma.
+
 
 ![423014584-f00585b7-84ab-4515-b252-7e6564037fd7](https://github.com/user-attachments/assets/8a31f1e4-ae38-4747-823e-884d1cc7632c)
 
