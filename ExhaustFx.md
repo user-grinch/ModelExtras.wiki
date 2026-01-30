@@ -36,4 +36,4 @@ You can customize each exhaust pipe using a JSON config like this:
 - **size**: Scale of the smoke particles  
 - **color**: RGBA values for smoke color and transparency (0-255)
 
-## ✨ Tip: Rotation of the smoke effect can be controlled using the dummy rotation and also works with VehFuncs extras, being emitted or not depending on whether it's inside an extra node!
+### ✨ Tip: Rotation of the smoke effect can be controlled using the dummy rotation and also works with VehFuncs extras, being emitted or not depending on whether it's inside an extra node!
