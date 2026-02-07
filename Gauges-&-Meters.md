@@ -178,3 +178,27 @@ x_odometer
 ```
 
 **Visual References:** <img src="https://i.imgur.com/GuJvtbe.png" width="300" /> <img src="https://i.imgur.com/yB11iSq.png" width="300" /><img src="https://i.imgur.com/QD7Sidz.png" width="300" />
+
+### 7️⃣ Digital Clock  – `x_dclock`
+In-game hour & minute for the vehicle dashboard.
+
+You need **10 models**, one for each number from `0` to `9`.  
+- These models will represent the digits of your speedometer.  
+- The **order of the models matters** — make sure they are arranged from `0` to `9`.  
+- The position of digits doesn't matter; it will be deleted during the game.
+
+Digit1, Digit2 are the positions for the hour & Digit3, Digit4 are for the minute.
+
+<img width="317" height="406" alt="image" src="https://github.com/user-attachments/assets/50a07d6f-7114-441b-81f2-2455b2a46844" />
+
+
+**JSON Example:**
+
+```jsonc
+{
+    "clocks": {
+        "x_dclock1": {
+            "12hformat": true
+        }
+     }
+}
