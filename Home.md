@@ -15,8 +15,8 @@ ModelExtras **will not work by default**. You must adapt your pedestrian, vehicl
 
 ### 2. Mods that have been fully integrated into ModelExtras:
 - **PedFuncs**
-- **ImVehFt**
-- **AVS**
+- **ImVehFt (IVF)**
+- **Advanced Vehicle Sirens (AVS)**
 #### If you have any of them, remove. Just ModelExtras is enough.
 
 ### 3. Node Name Limitations  
