@@ -1,4 +1,4 @@
-### ⚠️ Attention: This function has been discontinued. We recommend using the [VehIK](https://zzpumazone.blogspot.com/?m=1) mod method created by zzpuma.
+### ⚠️ Attention: This function has been discontinued. We recommend using the method of [VehIK](https://zzpumazone.blogspot.com/?m=1) mod created by zzpuma.
 
 ## 🚲 Overview  
 
