@@ -1,4 +1,4 @@
-### ⚠️ Attention: This function has been discontinued. We recommend using the [VehIK](https://zzpumazone.blogspot.com/?m=1) mod method created by zzpuma.
+### ⚠️ Attention: This function has been discontinued. We recommend using the method of [VehIK](https://zzpumazone.blogspot.com/?m=1) mod created by zzpuma.
 
 ## 📋 Overview
 The gear lever animation system responds to vehicle gear changes by rotating the lever along the X-axis. You can implement this through two methods: using a specially named dummy or JSONC configuration.
