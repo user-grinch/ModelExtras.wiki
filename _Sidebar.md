@@ -21,11 +21,13 @@
 - [Spoiler](https://github.com/user-grinch/ModelExtras/wiki/Spoilers-(for-Vehicles))
 - [Wheel Hubs](https://github.com/user-grinch/ModelExtras/wiki/Wheel-Hubs-(for-Vehicles))
 
+# Peds
+- [PedCols](https://github.com/user-grinch/ModelExtras/wiki/PedCols)
+
 # Deprecated
 - [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Brakes-(for-Bikes))
 - [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Clutch-(for-Bikes))
 - [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Gear-Switcher-(for-Bikes))
 - [BodyState](https://github.com/user-grinch/ModelExtras/wiki/BodyState-(for-Weapons))
-- [PedCols](https://github.com/user-grinch/ModelExtras/wiki/PedCols)
 - [Handlebar & Steering Wheel](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-&-Steering-Wheel)
 - [Custom Weapon Sounds](https://github.com/user-grinch/ModelExtras/wiki/Custom-Weapon-Sounds)
