@@ -204,7 +204,21 @@ Defines the **smoothness of transitions** between siren states.
 ### 1️⃣3️⃣​ **`ImVehFt`**
 Makes IVF siren dummies and materials compatible with JSON ModelExtras configurations. Use this only for ImVehFT-adapted vehicles.
 ```json
-"ImVehFt": true,
+"ImVehFt": true
+```
+
+### 1️⃣4️⃣ **`delay`**
+Sets a delay in milliseconds before the siren light begins its pattern sequence:
+```json
+"delay": 250
+```
+
+### 1️⃣5️⃣ **`angleoffset`**
+Sets an angle offset in degrees for directional shadows (e.g. `180.0` for rear-facing emergency lights):
+```json
+"shadow": {
+    "angleoffset": 180.0
+}
 ```
 
 ## 🚨 Rotators

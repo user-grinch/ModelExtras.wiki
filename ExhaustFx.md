@@ -27,6 +27,7 @@ Configure smoke particle properties in `ModelExtras/data/<model_id_or_name>.json
             "lifetime": 0.2,
             "speed": 1.0,
             "size": 1.0,
+            "nitro_effect": true,
             "color": {
                 "red": 0,
                 "green": 0,
@@ -40,8 +41,9 @@ Configure smoke particle properties in `ModelExtras/data/<model_id_or_name>.json
 
 ### 🎨 Parameters Explained  
 - **lifetime**: Duration of the smoke particle in seconds (default: `0.2`).
-- **speed**: Velocity multiplier of the smoke emission.
+- **speed**: Velocity multiplier of the smoke emission (default: `1.0`).
 - **size**: Scale of the smoke particles (default: `1.0`).
+- **nitro_effect**: Whether nitrous oxide (NOS) flame particles emit from this specific exhaust dummy (default: `true`).
 - **color**: RGBA color and opacity of the exhaust smoke (0–255).
 
 ---

@@ -34,6 +34,17 @@ Example: `ModelExtras/data/522.jsonc`
 * Keep **naming consistent** if you have multiple gauges.
 * **Test in-game** to ensure proper sweep & alignment.
 
+### 🔄 VehFuncs & Custom Modder Compatibility Aliases
+ModelExtras supports VehFuncs and custom gauge naming conventions out of the box:
+| ModelExtras Node | VehFuncs / Alternate Node | Description |
+| :--- | :--- | :--- |
+| `x_sm` | `fc_sm`, `speedook` | Speedometer needle |
+| `x_rpm` | `fc_rpm`, `tahook` | RPM Tachometer needle |
+| `x_odometer` | `fc_om` | Odometer cylinder digits |
+| `x_gearmeter` | `fc_gm` | Gear indicator frames |
+| `x_gauge_fixed` | `x_gasmeter`, `x_gm`, `petrolok` | Fixed / Fuel level gauge |
+| `x_chain` | `fc_chain` | Animated bike/bicycle chain |
+
 ---
 
 # 📊 Analog Gauges
