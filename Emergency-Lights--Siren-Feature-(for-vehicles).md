@@ -207,20 +207,6 @@ Makes IVF siren dummies and materials compatible with JSON ModelExtras configura
 "ImVehFt": true
 ```
 
-### 1️⃣4️⃣ **`delay`**
-Sets a delay in milliseconds before the siren light begins its pattern sequence:
-```json
-"delay": 250
-```
-
-### 1️⃣5️⃣ **`angleoffset`**
-Sets an angle offset in degrees for directional shadows (e.g. `180.0` for rear-facing emergency lights):
-```json
-"shadow": {
-    "angleoffset": 180.0
-}
-```
-
 ## 🚨 Rotators
 ### Overview
 The rotator works by creating a node named after the siren (e.g., siren1) and assigning a geometry (such as a rotating mirror used in classic police beacons) as its child object. When siren1 is defined as a rotator in the JSON configuration, the child geometry will perform a continuous rotation when the sirens are activated, accurately simulating the behavior of real-world rotating emergency lights.
