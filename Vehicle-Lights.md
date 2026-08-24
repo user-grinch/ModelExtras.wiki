@@ -97,6 +97,15 @@ Note: Night materials are removed during daytime & day materials are removed dur
 
 ## 🏷️ Node (dummy), Naming & Material Colors (RGB)
 
+### 💡 Headlights
+- **⚪ headlights / headlight_l** → Left Headlight `Material Color: 255 175 0`
+- **⚪ headlights / headlight_r** → Right Headlight `Material Color: 0 255 200`
+- *Note: Pressing **G** (LongLightKey) toggles high beam mode, boosting headlight material brightness and casting extended pointlights.*
+
+### 🛑 Taillights
+- **🔴 taillights / taillight_l** → Left Taillight `Material Color: 185 255 0`
+- **🔴 taillights / taillight_r** → Right Taillight `Material Color: 255 60 0`
+
 ### 🚥 Turn Signals
 - **🔸 indicator_lf / turnl_lf** → Left Front Indicator `Material Color: 183 255 0`
 - **🔹 indicator_rf / turnl_rf** → Right Front Indicator `Material Color: 255 58 0`
@@ -144,9 +153,12 @@ Each strobe dummy must be paired with a specific material color for the plugin t
 📌 *You can add `strobedelay (in milliseconds)` in the JSONC  to specify the amount of delay time*
 
 ### ☀️ Other Light Types
-- **🔆 light_day** → Day Light `Material Color: 0 18 255`
-- **🌙 light_night** → Night Light `Material Color: 0 16 255`
-- **⏳ light_allday** → All Day Light `Material Color: 0 17 255`
+- **🔆 light_day** → Day Light (Primary) `Material Color: 0 18 255`
+- **🔆 light_day2** → Day Light (Secondary) `Material Color: 255 7 128`
+- **🌙 light_night** → Night Light (Primary) `Material Color: 0 16 255`
+- **🌙 light_night2** → Night Light (Secondary) `Material Color: 255 8 128`
+- **⏳ light_allday** → All Day Light (Primary) `Material Color: 0 17 255`
+- **⏳ light_allday2** → All Day Light (Secondary) `Material Color: 255 9 128`
 
 ## 🎨 Custom ON Textures for Lights
 You can assign a custom texture for any light, which is especially useful when simulating modern LED lighting. In real-world LEDs, the bulb itself is usually clear or white, while the emitted light can be any color.
