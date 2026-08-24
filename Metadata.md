@@ -41,12 +41,12 @@ Minimum required version of the **Model Extras** plugin for the model to work co
 📌 **Format:** A number that represents the plugin version code (not a date).  
 📌 **Example:** `10600`  
 
-⚠️ A warning message will be displayed to the user if a lower version is being used
-
-Available versions,
+Available versions:
 1. `10600` - v1.6
 2. `10700` - v1.7
 3. `20000` - v2.0
+4. `20100` - v2.1
+5. `30000` - v3.0
 
 ### ✅ Best Practices
 - Keep this section updated when publishing models.

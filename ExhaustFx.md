@@ -1,6 +1,6 @@
 **Available from ModelExtras v2.1+**
 
-## 🚗 ExhaustFx & Backfire Flames
+# 💨 ExhaustFx & Backfire (for Vehicles)
 
 The **ExhaustFx** and **Backfire** features bring high-performance vehicle exhausts to life in GTA San Andreas. They support multiple customizable exhaust pipes, realistic smoke particle emission, and dynamic pop-and-bang backfire flames during aggressive driving and gear shifts.
 

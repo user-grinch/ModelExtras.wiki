@@ -14,10 +14,9 @@ Follow these key guidelines to use ModelExtras effectively:
 ModelExtras **will not work by default**. You must adapt your pedestrian, vehicle, or weapon models for compatibility. See the sidebar for step-by-step adaptation instructions.
 
 ### 2. Mods that have been fully integrated into ModelExtras:
-- **PedFuncs**
 - **ImVehFt (IVF)**
 - **Advanced Vehicle Sirens (AVS)**
-#### If you have any of them, remove. Just ModelExtras is enough.
+#### If you have any of them, remove them. Just ModelExtras is enough.
 
 ### 3. Node Name Limitations  
 The game limits node names to **23 characters**. Exceeding this may cause crashes or problems, so keep names short and descriptive.
