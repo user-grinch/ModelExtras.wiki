@@ -1,5 +1,15 @@
-# Carcols
-This feature allows you have provide particular color combinations for your vehicle outside carcols.dat.
+## 🎨 Material Colors (3D Model Setup)
+
+To assign which parts of your vehicle receive custom colors, assign the following RGB material colors in your 3D modeling program (3ds Max, ZModeler, Blender):
+
+| Color Slot | Material RGB Color | Description |
+| :--- | :--- | :--- |
+| **Primary (Color 1)** | `RGB(60, 255, 0)` | Main bodywork / chassis paint |
+| **Secondary (Color 2)** | `RGB(255, 0, 175)` | Secondary accents, roof, bumpers, stripes |
+| **Tertiary (Color 3)** | `RGB(0, 255, 255)` | Interior trim, stitching, or third paint layer |
+| **Quaternary (Color 4)** | `RGB(255, 0, 255)` | Wheel rims, brake calipers, or detail highlights |
+
+---
 
 # 🧾 Configuration 
 
