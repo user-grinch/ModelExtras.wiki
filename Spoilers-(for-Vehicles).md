@@ -20,3 +20,4 @@ Spoilers are defined via a **JSONC** file located in `ModelExtras/data/`. Use th
     }
   }
 }
+```

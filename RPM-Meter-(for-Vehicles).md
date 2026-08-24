@@ -40,5 +40,4 @@ Instead of renaming nodes manually, you can **configure the data via JSONC**, al
         "maxrotation": 100.0
     }
 }
-
-
+```

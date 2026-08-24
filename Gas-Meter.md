@@ -17,3 +17,4 @@ The Analog Gas Meter uses a rotating needle object named `x_gm` to visually repr
 ```plaintext
 Dashboard
 └── x_gm (Needle that rotates)
+```

@@ -60,3 +60,4 @@ Instead of renaming nodes manually, you can **configure the data via JSONC**, al
         "digital": false
     }
 }
+```

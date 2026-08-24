@@ -37,3 +37,4 @@ A JSONC file contains the following fields:
         ]
     }
 }
+```
