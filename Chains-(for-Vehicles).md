@@ -7,7 +7,7 @@ Each vehicle chain consists of **multiple chain models**, each representing a st
 ## 🛠 Setup Instructions  
 
 ### 1️⃣ Create the Parent Node  
-- Add a **parent object** named **`x_chain`**.  
+- Add a **parent object** named **`x_chain`** (or **`fc_chain`** for VehFuncs compatibility).  
 - This acts as the **container** for all chain models involved in the animation.  
 
 ### 2️⃣ Add Chain Models  

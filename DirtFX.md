@@ -15,6 +15,8 @@ For this method, simply **use any of the following predefined textures** in your
 - `vehiclegrunge_iv`
 - `vehiclegrunge256`
 - `vehiclegrunge512`
+- `dirt_vehicle1` through `dirt_vehicle8`
+- Any material with `[dirt]` in the texture name
 
 These special textures are automatically replaced or blended depending on the vehicle’s dirt level. No extra setup needed — just assign them like normal materials in your model.
 
