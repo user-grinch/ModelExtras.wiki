@@ -17,8 +17,9 @@ Every model with a siren **must** be configured with a JSONC manifest. Without a
 ### 🔹 Key Controls
 - **H** or **CapsLock**: Turn on siren (and turn on from muted state).
 - **L**: Toggles muted siren on/off.
-- **R**: Switch siren state forwards.
+- **R**: Switch siren state forwards (accompanied by an authentic cabin switch click sound).
 - **Shift**+**R**: Switch siren state backwards.
+- **1 - 9**: Directly switch to the corresponding siren state number (if `SirenStateNumbers` is enabled).
 - **Shift**: Clear turn lights.
 
 ## 🗂️ **Register Materials & Dummies**
@@ -31,7 +32,10 @@ In order for a material to be recognized as a siren material:
 Texture: Name should start with `siren`. For example `sirenlight128` <br/>
 
 In order for dummies to be recognized,<br/>
-They must begin with the name `sirenX`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have siren1, siren2, siren3...
+They must begin with the name `sirenX`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have `siren1`, `siren1.01`, `siren1.02`...
+
+💡 **Material-less Coronas (ID > 255):**
+If you only want to create flashing light coronas from dummies without illuminating any 3D mesh material on the model, set the material ID key in the JSON to any number above `255` (e.g. `"256"`, `"257"`). The coronas will illuminate based on dummy positions while mesh materials remain untouched.
 
 
 ## 📜 JSONC Configuration Guide
@@ -166,9 +170,9 @@ When a pattern resets, the siren state also resets to its initial setting, regar
 Defines the **type** of siren's corona or sets a special type 'rotator'.
 
 ### 🔧 Allowed Values: (Defaults to `directional`)
-- `directional` → Corona is **directional** `IVF type 0`
-- `non-directional` → Corona is **omnidirectional** `IVF type 2` Can be seen from all angles.
-- `inversed-directional` → Directional corona, but **inverted** `IVF type 1`
+- `directional` → Corona is **directional** (`IVF type 0`).
+- `inversed-directional` → Directional corona, but **inverted 180°** (`IVF type 1`).
+- `non-directional` → Corona is **omnidirectional** (360° visible from all angles, `IVF type 4`).
 - `rotator` → This is a special type that alters the behavior of the shadow and the corona (enabling rotation) and allows the creation of the rotating parts! More information can be found in the **'Rotators'** section.
 
 ### 🔟 **`shadow`**
@@ -197,14 +201,41 @@ Defines a **delay** before the siren effect starts.
 ```
 
 ### 1️⃣2️⃣ **`inertia`**
-Defines the **smoothness of transitions** between siren states.
+Defines the **smoothness of transitions** between siren states (simulating halogen bulb fade-out).
 ```json
 "inertia": 0.5
 ```
-### 1️⃣3️⃣​ **`ImVehFt`**
-Makes IVF siren dummies and materials compatible with JSON ModelExtras configurations. Use this only for ImVehFT-adapted vehicles.
+
+### 1️⃣3️⃣ **`paintjob` (State Paintjob Filter)**
+You can bind specific siren states to specific vehicle paintjobs (liveries/remaps) by placing `"paintjob": <index>` inside the state object.
+```json
+"paintjob": 0
+```
+When toggling states with `R` or `1-9`, ModelExtras checks the vehicle's current remap index (`GetRemapIndex()`). States assigned to other paintjob indices are automatically skipped, allowing a single vehicle model to support distinct siren lightbars for LSPD (Paintjob 0), LSSD (Paintjob 1), or State Patrol (Paintjob 2).
+
+### 1️⃣4️⃣ **`ImVehFt` (EML Integration & Override)**
+Makes IVF siren dummies and materials compatible with JSON ModelExtras configurations. Use this for ImVehFt-adapted vehicles or `.eml` configurations.
 ```json
 "ImVehFt": true
+```
+
+💡 **Overriding IVF EML Lights (`256 - IVF_ID`):**
+When overriding individual lights from an ImVehFt `.eml` configuration or adding custom states to an IVF vehicle, reference the material index calculated as `256 - IVF_ID`:
+* IVF ID 1 $\rightarrow$ `"255"`
+* IVF ID 2 $\rightarrow$ `"254"`
+* IVF ID 3 $\rightarrow$ `"253"`
+
+**Example:**
+```json
+{
+  "ImVehFt": {
+    "255": {
+      "size": 0.35,
+      "color": { "red": 255, "green": 0, "blue": 0, "alpha": 255 },
+      "type": "non-directional"
+    }
+  }
+}
 ```
 
 ## 🚨 Rotators

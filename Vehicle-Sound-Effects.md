@@ -27,7 +27,7 @@ Place your custom `.wav` files inside `ModelExtras/audio/`:
 
 ## ⚙️ INI Configuration (`ModelExtras.ini`)
 
-You can individually toggle, adjust volume, or configure which vehicle models receive heavy vehicle sound effects:
+You can individually toggle, adjust volume, or configure which vehicle models receive heavy vehicle sound effects. All sounds feature realistic real-time 3D positional audio and distance attenuation:
 
 ```ini
 [FEATURES]
@@ -50,8 +50,8 @@ SoundEffects_GlobalReverseSound = True
 SoundEffects_NonPlayerVehicles = True
 
 [TWEAKS]
-; Global volume multiplier for ModelExtras audio effects (default: 1.0)
-SoundMult = 1.0
+; Global volume multiplier for ModelExtras audio effects (default: 0.6)
+SoundMult = 0.6
 
 [TABLE]
 ; List of model IDs classified as big vehicles (Buses, Trucks, Heavy Machinery)

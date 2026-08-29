@@ -25,16 +25,37 @@ The visual properties of each corona — such as its color, direction, size, and
 
 ### 🔧 Miscellaneous
 - ☁️ **J**: Toggles fog lights
-- 💡 **G**: Toggles long headlights
+- 💡 **G**: Toggles long headlights (high beams)
 - 🌆 **B**: Toggles Spotlights
 - ➶ **RMB**: Rotates Spotlights
 
-## ✨ Variants
+> 💡 **RequireCtrlModifier (INI Setting):**  
+> If `RequireCtrlModifier = True` is set under `[KEYS]` in `ModelExtras.ini`, all light and indicator toggles will require holding the **Ctrl** key (e.g. `Ctrl + Z`, `Ctrl + X`, `Ctrl + C`, `Ctrl + J`, `Ctrl + G`, `Ctrl + B`) to prevent unintentional activation during typing or standard driving controls.
 
-### 🔄 Indicator Lights
+---
+
+## ✨ Variants & Advanced Lighting Features
+
+### 🔄 Indicator Lights & Auto-Turn
 Indicator lights dynamically activate when turning or changing lanes, ensuring that vehicles visually communicate their intentions.
+- 🟢 **Supports both player & NPC vehicles**
+- 🏎️ **AutoIndicatorsOnSteer (INI Setting):** When enabled (`AutoIndicatorsOnSteer = True` in `ModelExtras.ini`), turning the steering wheel or holding steering keys (`A` / `D` / Arrow keys) automatically engages the corresponding turn signal, and cancels it once the steering wheel straightens out.
 
-🟢 **Supports both player & NPC vehicles**
+### 🚗 Global Indicator Lights (Non-Adapted Vehicles)
+On stock vehicles that lack custom indicator dummies/materials, enabling `StandardLights_GlobalIndicatorLights = True` under `[TWEAKS]` in `ModelExtras.ini` will automatically flash the vehicle's rear taillights as turn signals, complete with synchronized real-time dynamic point lights!
+
+### 💡 High Beams & Volumetric Light Beams (`HeadLightBeams`)
+- **Long Lights (High Beams):** Pressing **G** toggles high-beam headlights, amplifying headlight material intensity and extending dynamic point light range.
+- **Volumetric Beams:** Controlled via `HeadLightBeams = True` under `[TWEAKS]` in `ModelExtras.ini` to render classic volumetric light beam cones extending from the headlights.
+
+### 💡 Dynamic Real-Time Point Lights & 3D Leaning Shadows
+ModelExtras renders dynamic, real-time ground point lights across all vehicle lighting elements:
+- Headlights & High-Beams
+- Taillights & Brake Lights
+- Turn Indicators & Hazard Lights
+- Fog Lights & Reverse Lights
+- Spotlights & Siren Strobes
+- Ground shadows feature realistic **3D vehicle leaning orientation**, tilting accurately as the vehicle turns, pitches, or navigates uneven terrain.
 
 ### 🌫️ Fog Lights
 Fog lights improve visibility in foggy or low-light conditions by illuminating the road directly ahead. They can be manually toggled by the player.

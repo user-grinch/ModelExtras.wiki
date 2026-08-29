@@ -55,7 +55,8 @@ When sports cars and performance vehicles accelerate aggressively, reach high RP
 ### ⚙️ How It Works for Modders:
 * **Custom Dummy Orientation:** If your vehicle has `x_exhaust` dummies, the flame effect (`GUNFLASH`) automatically shoots out from the exact 3D position and orientation (pointing vector) of each exhaust dummy!
 * **Stock Exhaust Support:** If no `x_exhaust` dummy is present, flames shoot out from the game's default exhaust dummy, respecting the `DOUBLE_EXHAUST` handling flag.
-* **Nitro Boost Flames:** Backfire triggers reliably when utilizing nitrous oxide (NOS) and releasing full throttle.
+* **Nitro Boost Flames & Dynamic Point Light:** Backfire triggers reliably when utilizing nitrous oxide (NOS) and releasing full throttle. Additionally, engaging nitrous oxide casts a vibrant, real-time dynamic blue point light onto the road right beneath the exhaust tip!
+* **3D Positional Audio:** Backfire pops and bangs utilize real-time 3D spatial audio with distance attenuation.
 
 ### 🛠️ INI Configuration (`ModelExtras.ini`)
 You can control which vehicle models are eligible for backfire flames:
