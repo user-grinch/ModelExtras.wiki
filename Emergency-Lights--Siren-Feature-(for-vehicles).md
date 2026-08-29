@@ -170,10 +170,10 @@ When a pattern resets, the siren state also resets to its initial setting, regar
 Defines the **type** of siren's corona or sets a special type 'rotator'.
 
 ### 🔧 Allowed Values: (Defaults to `directional`)
-- `directional` → Corona is **directional** (`IVF type 0`).
-- `inversed-directional` → Directional corona, but **inverted 180°** (`IVF type 1`).
-- `non-directional` → Corona is **omnidirectional** (360° visible from all angles, `IVF type 4`).
-- `rotator` → This is a special type that alters the behavior of the shadow and the corona (enabling rotation) and allows the creation of the rotating parts! More information can be found in the **'Rotators'** section.
+- `directional` → Corona is **directional** (faces forward, `_prm` type `0` / IVF type `0`).
+- `inversed-directional` → Directional corona, but **inverted 180°** (faces backward, `_prm` type `1` / IVF type `1`).
+- `non-directional` → Corona is **omnidirectional** (360° visible from all angles, `_prm` type `2` / IVF type `4`).
+- `rotator` → This is a special type that alters the behavior of the shadow and the corona (enabling rotation) and allows the creation of rotating parts! More information can be found in the **'Rotators'** section.
 
 ### 🔟 **`shadow`**
 Defines **shadow properties** for the siren.
