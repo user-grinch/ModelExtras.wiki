@@ -1,14 +1,14 @@
-**Available from ModelExtras v2.1+**
+﻿**Available from ModelExtras v2.1+**
 
 # 💨 ExhaustFx & Backfire (for Vehicles)
 
-The **ExhaustFx** and **Backfire** features bring high-performance vehicle exhausts to life in GTA San Andreas. They support multiple customizable exhaust pipes, realistic smoke particle emission, and dynamic pop-and-bang backfire flames during aggressive driving and gear shifts.
+The **ExhaustFx** and **Backfire** features bring high-performance vehicle exhausts to life in GTA San Andreas. They support multiple customizable exhaust pipes, realistic smoke particle emission, authentic Anti-Lag System (ALS), dynamic gear-shift flames, and high-performance NOS nitrous effects.
 
 ---
 
 ## 💨 1. Multi-Exhaust Smoke Emission
 
-Allows you to place custom exhaust pipes anywhere on the vehicle (e.g. side exhausts, roof stacks, quad rear pipes) with custom smoke velocity, color, and particle size.
+Allows placing custom exhaust pipes anywhere on the vehicle (e.g. side exhausts, hood stacks, quad rear pipes) with custom smoke velocity, color, and particle size.
 
 ### 🔧 Dummy Naming Convention  
 To define multiple exhaust points, place dummy nodes on your vehicle model named:
@@ -24,7 +24,7 @@ Configure smoke particle properties in `ModelExtras/data/<model_id_or_name>.json
 {
     "exhausts": {
         "x_exhaust1": {
-            "lifetime": 0.2,
+            "lifetime": 0.4,
             "speed": 1.0,
             "size": 1.0,
             "nitro_effect": true,
@@ -40,7 +40,7 @@ Configure smoke particle properties in `ModelExtras/data/<model_id_or_name>.json
 ```
 
 ### 🎨 Parameters Explained  
-- **lifetime**: Duration of the smoke particle in seconds (default: `0.2`).
+- **lifetime**: Duration of the smoke particle in seconds (default: `0.4`).
 - **speed**: Velocity multiplier of the smoke emission (default: `1.0`).
 - **size**: Scale of the smoke particles (default: `1.0`).
 - **nitro_effect**: Whether nitrous oxide (NOS) flame particles emit from this specific exhaust dummy (default: `true`).
@@ -50,12 +50,14 @@ Configure smoke particle properties in `ModelExtras/data/<model_id_or_name>.json
 
 ## 🔥 2. Backfire & Exhaust Flames
 
-When sports cars and performance vehicles accelerate aggressively, reach high RPM, or abruptly release the throttle (deceleration pop & bang), ModelExtras triggers a fiery backfire explosion and realistic pop sound (`audio/backfire.wav`).
+When sports cars and performance vehicles accelerate aggressively, reach high RPMs, release throttle abruptly (deceleration pop & bang), or shift gears, ModelExtras triggers realistic fiery backfire explosions and popping audio (`audio/backfire.wav`).
 
 ### ⚙️ How It Works for Modders:
-* **Custom Dummy Orientation:** If your vehicle has `x_exhaust` dummies, the flame effect (`GUNFLASH`) automatically shoots out from the exact 3D position and orientation (pointing vector) of each exhaust dummy!
-* **Stock Exhaust Support:** If no `x_exhaust` dummy is present, flames shoot out from the game's default exhaust dummy, respecting the `DOUBLE_EXHAUST` handling flag.
-* **Nitro Boost Flames & Dynamic Point Light:** Backfire triggers reliably when utilizing nitrous oxide (NOS) and releasing full throttle. Additionally, engaging nitrous oxide casts a vibrant, real-time dynamic blue point light onto the road right beneath the exhaust tip!
+* **Authentic ALS & Deceleration Pops:** Deceleration from high RPM automatically triggers multi-fire backfire bursts with realistic timing.
+* **Gear-Shift Flames:** Integrated gear detection (compatible with VehFuncs and Soundize) triggers quick backfire pops during rapid upshifts.
+* **Custom Dummy Orientation:** If your vehicle has `x_exhaust` dummies, flame effects (`GUNFLASH`) shoot out from the exact 3D position and orientation (pointing vector) of each dummy.
+* **Stock Exhaust Parity:** If no `x_exhaust` dummy is present, flames shoot out from the game's default exhaust dummy, respecting the `DOUBLE_EXHAUST` handling flag.
+* **Nitro Boost Point Light:** When engaging nitrous oxide (NOS), vibrant real-time blue point lights project onto the ground beneath each active exhaust pipe tip.
 * **3D Positional Audio:** Backfire pops and bangs utilize real-time 3D spatial audio with distance attenuation.
 
 ### 🛠️ INI Configuration (`ModelExtras.ini`)
@@ -63,6 +65,9 @@ You can control which vehicle models are eligible for backfire flames:
 
 ```ini
 [FEATURES]
+; Master switch for backfire flames and pop audio
+BackfireEffect = true
+
 ; Enable backfire only on specific vehicle models listed below (true) or all sports cars (false)
 BackfireEffect_OnlySelectedModels = true
 

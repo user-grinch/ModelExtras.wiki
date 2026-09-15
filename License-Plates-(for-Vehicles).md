@@ -48,4 +48,5 @@ ModelExtras automatically:
 ### 💡 Features Summary for Modders:
 * **Fully IVF Compatible:** Any vehicle model adapted for IVF license plates will automatically work in ModelExtras without modification.
 * **Dynamic Characters:** Renders sharp license plate characters using `plate_char` raster font texture.
-* **Realistic Ambience:** Ambient brightness levels can be fine-tuned via `[VISUAL] MaterialAmbientOn` and `MaterialAmbientOff` in `ModelExtras.ini`.
+* **SA-MP & open.mp Support:** Fully renders server-defined custom vehicle license plate text in high-definition without text disappearing at distance.
+* **Realistic Ambience:** Ambient brightness levels can be fine-tuned via `[LIGHTS] MaterialAmbientMul` in `ModelExtras.ini`.

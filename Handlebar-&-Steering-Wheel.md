@@ -1,4 +1,7 @@
-## 🚴 Overview  
+> ⚠️ **[Deprecated in v3.0]**  
+> The internal steering wheel and handlebar rotation features have been removed in ModelExtras v3.0 in favor of **[VehIK](https://github.com/JuniorDjjr/VehIK)**, which provides comprehensive, advanced inverse kinematics and steering animation.
+
+## 🚴 Overview (Legacy Reference)  
 This feature adds **realistic steering wheel and handlebar rotation** that syncs with wheel movement. By using specific nodes, you can achieve **dynamic steering motion**, making vehicle controls feel significantly more immersive.
 
 ## 📌 Requirements  

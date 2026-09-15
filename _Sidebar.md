@@ -1,5 +1,7 @@
-# Core
+﻿# Core
 - [Metadata](https://github.com/user-grinch/ModelExtras/wiki/Metadata)
+- [Developer API](https://github.com/user-grinch/ModelExtras/wiki/Developer-API)
+- [SA-MP & open.mp Integration](https://github.com/user-grinch/ModelExtras/wiki/SA-MP-&-open.mp-Integration)
 
 # Common
 - [Random Remap](https://github.com/user-grinch/ModelExtras/wiki/Random-Remap-%28for-Ped,-Weapon-&-Vehicle%29)

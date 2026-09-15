@@ -14,12 +14,12 @@ Every model with a siren **must** be configured with a JSONC manifest. Without a
 - The **first key** in the object is always the **default state**.
 - There is **no limit** to the number of states you can define.
 
-### 🔹 Key Controls
 - **H** or **CapsLock**: Turn on siren (and turn on from muted state).
 - **L**: Toggles muted siren on/off.
 - **R**: Switch siren state forwards (accompanied by an authentic cabin switch click sound).
 - **Shift**+**R**: Switch siren state backwards.
 - **1 - 9**: Directly switch to the corresponding siren state number (if `SirenStateNumbers` is enabled).
+- **Ctrl + 1 - 9**: Switch custom siren audio tone / sound effect on the fly.
 - **Shift**: Clear turn lights.
 
 ## 🗂️ **Register Materials & Dummies**
@@ -237,6 +237,16 @@ When overriding individual lights from an ImVehFt `.eml` configuration or adding
   }
 }
 ```
+
+### 1️⃣5️⃣ **`sound` (Custom Siren Audio / Tone)**
+Defines a custom 3D audio file for the siren state. When playing, the sound continues to play in 3D space around the vehicle even if the player exits the car with the engine off.
+```json
+"1. Code 3 Emergency": {
+  "sound": "audio/siren_code3.wav",
+  "1": { "reference": "customProperties" }
+}
+```
+Players can also cycle through siren sound tones on the fly using `Ctrl + 1..9`.
 
 ## 🚨 Rotators
 ### Overview

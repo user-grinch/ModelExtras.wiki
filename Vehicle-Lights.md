@@ -29,9 +29,6 @@ The visual properties of each corona — such as its color, direction, size, and
 - 🌆 **B**: Toggles Spotlights
 - ➶ **RMB**: Rotates Spotlights
 
-> 💡 **RequireCtrlModifier (INI Setting):**  
-> If `RequireCtrlModifier = True` is set under `[KEYS]` in `ModelExtras.ini`, all light and indicator toggles will require holding the **Ctrl** key (e.g. `Ctrl + Z`, `Ctrl + X`, `Ctrl + C`, `Ctrl + J`, `Ctrl + G`, `Ctrl + B`) to prevent unintentional activation during typing or standard driving controls.
-
 ---
 
 ## ✨ Variants & Advanced Lighting Features
@@ -57,15 +54,19 @@ ModelExtras renders dynamic, real-time ground point lights across all vehicle li
 - Spotlights & Siren Strobes
 - Ground shadows feature realistic **3D vehicle leaning orientation**, tilting accurately as the vehicle turns, pitches, or navigates uneven terrain.
 
-### 🌫️ Fog Lights
-Fog lights improve visibility in foggy or low-light conditions by illuminating the road directly ahead. They can be manually toggled by the player.
-Note: FogLights don't cast shadows by default. Mention `size` param in JSONC or `_prm` to enable it.
+### 🌫️ Fog Lights & Smart Weather Activation
+Fog lights improve visibility in foggy or low-light conditions by illuminating the road directly ahead.
+- **Manual Toggle:** Can be toggled manually by the player using the `FogLightKey` (default: **J**).
+- **Weather-Reactive:** When foggy weather occurs in San Andreas, fog lights automatically illuminate.
+- **FoglightTiedToHeadlight (INI Setting):** When enabled (`FoglightTiedToHeadlight = 1` in `ModelExtras.ini`), fog lights will only turn on if main headlights are active. Set to `0` for completely independent toggle.
+- *Note:* FogLights don't cast shadows by default. Specify `size` in JSONC or `_prm` to enable ground shadows.
 
-### 🔙 Reverse Lights
-Reverse lights activate when the vehicle is in reverse gear, illuminating the area behind the vehicle and signaling other drivers.
+### 🛑 Brake Lights & Player Idle Brake Lights
+- **Brake Lights:** Engage dynamically when braking or decelerating.
+- **PlayerIdleBrakeLights (INI Setting):** When enabled (`PlayerIdleBrakeLights = 1` in `ModelExtras.ini`), the player's brake lights automatically remain illuminated while the vehicle is stopped and idling, releasing smoothly upon acceleration.
 
-### 🛑 Brake Lights
-Brake lights engage when the vehicle slows down or stops. This is recommended if the vehicle has a separate mesh for brake lights. If the vehicle uses the same mesh for both taillights and brakelights, this function will not be needed; the game will run as vanilla.
+### 💡 Pop-Up Headlights (Opening Delay Synchronization)
+For vehicles equipped with pop-up retractable headlights (e.g. ZR-350, custom mod models), ModelExtras synchronizes light coronas, dynamic point lights, and volumetric beams with the pop-up cover animation, activating illumination only after the covers finish fully opening.
 
 ### 📛 North America - Dual Setup 
 This is the modern rear lighting system commonly found on American vehicles from the 1990s to the present day. In this setup, the brake and turn signal functions share the same light unit, while the tail light is a completely separate element — often a thin strip or dedicated section of the rear light cluster (for those just use **🌙 light_night**). This system is ideal for modern vehicles intended for use under North American traffic laws.
@@ -235,10 +236,13 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
 **💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
 
 
-```json
+```jsonc
 {
   "lights": {
+    "inertia": 0.45, // Global halogen bulb fade-in / fade-out time (seconds). Set 0.0 for instant LED response.
+
     "YOUR_DUMMY_NAME": {
+      "inertia": 0.45, // Per-light override for halogen bulb fade time
       "corona": {
           "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
           "size": 0.5,
@@ -250,50 +254,61 @@ Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both a
           "size": 1.0,
           "texture": "pointlight"
       },
+      "material": {
+          "color_off": { "red": 30, "green": 0, "blue": 0 } // Custom RGB color applied to mesh material when light is OFF
+      },
       "strobedelay": 0
     }
   }
 }
-
 ```
-📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`). 
-- It must be the same name that exists in the model. If there is a `_prim` parameter in the dummy name, it should be ignored. Jsonc will override it.
-- You do not need to assign all the parameters to the dummy, if the parameter is not defined, it will use the default configuration. Some dummies, like spotlight for example, will have only some of the functional parameters.
+📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`, `taillights`). 
+- It must be the same name that exists in the model. If there is a `_prm` parameter in the dummy name, it should be ignored. JSONC will override it.
+- You do not need to assign all parameters to every dummy. Omitted parameters use default configurations.
+
+## ⚡ Inertia (`inertia`)
+Defines the transition / fade-out time (in seconds) simulating incandescent and halogen bulb filament cooldown.
+* **Global Scope:** `"lights": { "inertia": 0.45 }` applies to all lights on the vehicle unless overridden.
+* **Per-Light Scope:** `"taillights": { "inertia": 0.45 }` overrides inertia specifically for that light.
+* **Instant LED Lights:** Set `"inertia": 0.0` for modern crisp LED indicators, strobes, or emergency flashers.
+
+## 🎨 Material Off Color (`color_off`)
+Allows customizing the material RGB tint when the light is toggled off:
+```jsonc
+"material": {
+    "color_off": { "red": 40, "green": 0, "blue": 0 }
+}
+```
 
 ## 💡 Corona 
 Define the corona brightness settings.
 
 ### 🎨 Color 
-Defines corona color. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
+Defines corona color. "red", "green", "blue", "alpha" (0–255).
 
 ### 🔆 Size
-Defines the size of the light corona. <br>
-🧪 **Examples:** `0.1, 0.2, 0.3, 0.5...`
+Defines the size of the light corona (e.g. `0.2`, `0.35`, `0.5`).
 
-### 🔃​ Type
-Sets the corona viewing direction. Supported types: 
-- `directional`: Default view of the dummy corona.
-- `inversed-directional`: Reverse corona display. Will light in the opposite direction to default.
-- `non-directional`: The light is visible from every direction. Note: This may appear unrealistic on vehicles, as the glow can shine through geometry.
+### 🔃 Type
+Sets the corona viewing direction:
+- `directional`: Visible primarily from the direction the dummy is pointing.
+- `inversed-directional`: Reverse corona display. Lights in the opposite direction (useful for rear-facing auxiliary lights).
+- `non-directional`: The light is visible from all angles.
 
 ## ⚫ Shadow 
-Defines the settings for the light projection on the floor. <br>
-📌 **detail:** Shadows for dummies `taillights2` and `headlights2` are disabled by default. Putting a "shadow" section inside it's JSONC entry will force enable it. 
+Defines the settings for the ground light shadow projection.
 
 ### 🎨 Color 
-Defines the shadow color. If not set, it will use the corona color value. "R" is red, "G" is green, "B" is blue, "A" is alpha or intensity. (`0-255`).
- 
-### 🔄​ rotationchecks 
-By default, ModelExtras casts shadows only outward from the vehicle, relative to its center. Set this flag to `true` to disable it. 
+Defines shadow color. If omitted, inherits the corona color.
+
+### 🔄 rotationchecks 
+By default, ModelExtras casts shadows only outward from the vehicle, relative to its center. Set this to `true` to allow unrestricted 360° shadow orientation.
 
 ### 🔆 Size
-Defines the size of the shadow. <br>
-🧪 **Examples:** `0.1, 0.2, 0.3, 0.5...`
+Defines the size scale of the ground shadow (e.g. `0.8`, `1.0`, `1.5`).
 
 ### 🖼️ Texture 
-Changes texture for the shadow. Allowed names: tightfocused, foglight, narrow, pointlight, round, spotlight, taillight_bike, etc... 
-(shadows textures from me_texdb.txd file).
+Shadow texture from `me_texdb.txd` (e.g. `round`, `pointlight`, `foglight`, `taillight`, `narrow`, `tightfocused`, `spotlight`).
 
-## 🕒 Strobe Delay
-Defines the delay time for strobe lights in milliseconds. <br> 
-🧪 **Examples:** `100, 500, 1000...`
+## 🕒 Strobe Delay (`strobedelay`)
+Defines the delay time for strobe lights in milliseconds (e.g. `100`, `250`, `500`).
