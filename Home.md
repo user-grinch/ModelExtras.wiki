@@ -59,6 +59,7 @@ You can reload `.jsonc` data files and INI configuration dynamically while in-ga
 ## 📚 Documentation Index
 
 Check the sidebar for comprehensive documentation:
+* [Metadata Specification](https://github.com/user-grinch/ModelExtras/wiki/Metadata)
 * [Vehicle Lights & Inertia](https://github.com/user-grinch/ModelExtras/wiki/Vehicle-Lights)
 * [Emergency Lights & Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-%28for-vehicles%29)
 * [ExhaustFx & Backfire](https://github.com/user-grinch/ModelExtras/wiki/ExhaustFx)
@@ -66,6 +67,5 @@ Check the sidebar for comprehensive documentation:
 * [Vehicle Sound Effects](https://github.com/user-grinch/ModelExtras/wiki/Vehicle-Sound-Effects)
 * [Developer C-ABI API](https://github.com/user-grinch/ModelExtras/wiki/Developer-API)
 * [SA-MP & open.mp Integration](https://github.com/user-grinch/ModelExtras/wiki/SA-MP-&-open.mp-Integration)
-* [Metadata Specification](https://github.com/user-grinch/ModelExtras/wiki/Metadata)
 
 **Happy Modding! 🎮**
