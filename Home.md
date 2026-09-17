@@ -2,19 +2,7 @@
   <img src="https://github.com/user-grinch/ModelExtras/blob/main/resource/ModelExtras.png" width="400">
 </p>
 
-**ModelExtras** is a high-performance C++20 modification that brings advanced functionality to vehicles, pedestrians, and weapons in **GTA: San Andreas (v1.0 US)**. It integrates and modernizes legacy vehicle lighting (ImVehFt / IVF), emergency siren patterns (AVS), custom license plates, exhaust smoke, backfire flames, interactive dashboard gauges, and dynamic animations into a unified, zero-allocation rendering engine.
-
----
-
-## ✨ Key Highlights in ModelExtras v3.0
-
-* 🏎️ **Next-Gen Lighting Engine:** Real-time directional coronas, dynamic 3D ground shadows, halogen filament inertia fading (`inertia`), unlit lens tinting (`color_off`), pop-up headlight animation synchronization, smart weather-reactive fog lights, and idle brake lights.
-* 🚨 **Advanced Emergency Sirens & Strobes:** Multi-stage emergency lighting patterns, `CTRL + 1..9` custom siren tone switching, and persistent 3D spatial audio when exiting vehicles.
-* 💨 **Dynamic ExhaustFx & ALS Backfire:** Multi-exhaust pipe support, custom smoke particle velocities, realistic deceleration pop-and-bang flames, dynamic NOS pointlights, and gear-shift integration.
-* 🏷️ **HD License Plates:** Crisp high-definition 3D font text generation with automatic **SA-MP / open.mp** server plate text synchronization and distance LOD preservation.
-* 🌐 **Multiplayer & SA-MP Native Support:** Out-of-the-box compatibility with SA-MP 0.3.7 (R1/R3/R5), 0.3.DL, and open.mp.
-* 💻 **Public Developer C-ABI API:** Full exported C API (`ModelExtrasAPI.h`) for ASI plugins, MoonLoader Lua scripts, and CLEO mods to inspect and control lights, sirens, plates, and animations.
-* 🔄 **Live Hot-Reloading (`MERELOAD`):** Instant configuration and model re-reading at runtime without restarting the game.
+**ModelExtras** is a modification that brings advanced functionality to vehicles in **GTA: San Andreas (v1.0 US)**. It integrates and modernizes legacy vehicle lighting (ImVehFt / IVF), emergency siren patterns (AVS), custom license plates, exhaust smoke, backfire flames, interactive dashboard gauges, and dynamic animations into a unified, zero-allocation rendering engine.
 
 ---
 
@@ -29,7 +17,7 @@ ModelExtras natively replaces:
 * **Advanced Vehicle Sirens (AVS)**
 * Legacy carcols and plate plugins
 
-Remove any duplicate copies of IVF (`IVF.asi`, `ImVehFt.asi`) or AVS to avoid hook conflicts.
+Remove any duplicate copies of ImVehFt or AVS to avoid hook conflicts.
 
 ### 3. Node Name Character Limits
 The RenderWare engine limits frame node names to **23 characters**. Ensure custom dummy names (e.g. `x_exhaust1`, `foglight_l`, `indicator_rf`) stay within this limit.
