@@ -242,7 +242,7 @@ When overriding individual lights from an ImVehFt `.eml` configuration or adding
 Defines a custom 3D audio file for the siren state. When playing, the sound continues to play in 3D space around the vehicle even if the player exits the car with the engine off.
 ```json
 "1. Code 3 Emergency": {
-  "sound": "audio/siren_code3.wav",
+  "sound": "audio/siren3.wav",
   "1": { "reference": "customProperties" }
 }
 ```
