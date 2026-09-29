@@ -17,8 +17,20 @@ To define multiple exhaust points, place dummy nodes on your vehicle model named
 x_exhaust1, x_exhaust2, x_exhaust3, ...
 ```
 
-### 🛠️ JSON Configuration Example  
-Configure smoke particle properties in `ModelExtras/data/<model_id_or_name>.jsonc`:
+## 🛠️ Use a **JSONC file** to configure the Exhaust Effects
+
+### 📂 **File Location & Structure**
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
+
+Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
+<br/>
+**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+
+### ⚠️​ **Attention:**
+**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
+
+### ⚙️ JSON Configuration Example  
+Configure smoke particle properties:
 
 ```jsonc
 {
