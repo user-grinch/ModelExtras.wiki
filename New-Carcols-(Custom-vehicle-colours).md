@@ -13,6 +13,18 @@ To assign which parts of your vehicle receive custom colors, assign the followin
 
 # 🧾 Configuration 
 
+Use a **JSONC file** (JSON with Comments) to configure the new custom vehicle colors.
+
+### 📂 **File Location & Structure**
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
+
+Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
+<br/>
+**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+
+### ⚠️​ **Attention:**
+**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
+
 A JSONC file contains the following fields:
 
 - `"carcols"` – The main object.
