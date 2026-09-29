@@ -23,7 +23,19 @@ x_convertible_boot, x_convertible_boot2, x_convertible_boot3, ...
 ```
 
 
-### 🛠️ JSON Configuration Example  
+### 🛠️ Use a **JSONC file** (JSON with Comments) to configure the Convertible Roofs.
+
+### 📂 **File Location & Structure**
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
+
+Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
+<br/>
+**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+
+### ⚠️​ **Attention:**
+**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
+
+➡️​ **Configuration Example**  
 Customize each roof element with rotation and speed parameters using the following JSON structure:
 
 ```json
