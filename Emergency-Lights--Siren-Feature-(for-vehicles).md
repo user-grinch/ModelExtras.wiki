@@ -42,10 +42,11 @@ If you only want to create flashing light coronas from dummies without illuminat
 
 ### 📂 **File Location & Structure**
 
-📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc`
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or inside a modloader folder where your model is located
 
-Both model & modelname are valid `FILENAME`. `602.jsonc` or `alpha.jsonc` both are valid (`602` is the model index for the vehicle 'alpha`). 
-<br/>**It is recommended to use modelnames instead of model index to avoid ID issues with other mods**
+Both `ID` or `modelname` are valid `FILENAME`. Example: `602.jsonc` or `alpha.jsonc` both are valid (`602` is ID of the model index for the vehicle 'alpha`). 
+<br/>
+**It is recommended to use modelnames instead of ID of the model index to avoid ID issues with other mods**
 
 
 ### 1️⃣ **`references`**
