@@ -31,7 +31,7 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
   - `"colors"` – A list of RGB color values.
   - `"variations"` – A list of color combinations using indices from the color list.
 
-### **Example:**
+### ✨ **Example:**
 ```json
 {
     "pedcols": {
