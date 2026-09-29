@@ -32,7 +32,7 @@ These doors **pivot on a hinge**, emulating traditional car doors.
 
 > 🧠 The game calculates the hinge rotation and speed — you just define the correct node and orientation.
 
-## ⚙️ Use a **JSONC file** (JSON with Comments) integration to config the doors.
+## ⚙️ Use a **JSONC file** integration to config the Doors
 
 ### 📂 **File Location & Structure**
 📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
