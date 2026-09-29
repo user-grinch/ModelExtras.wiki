@@ -32,9 +32,19 @@ These doors **pivot on a hinge**, emulating traditional car doors.
 
 > 🧠 The game calculates the hinge rotation and speed — you just define the correct node and orientation.
 
-## ⚙️ JSONC Integration
+## ⚙️ Use a **JSONC file** (JSON with Comments) integration to config the doors.
 
-Both types of animated doors support custom speed, direction, and pop-out offset in your model’s `.jsonc` configuration:
+### 📂 **File Location & Structure**
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
+
+Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
+<br/>
+**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+
+### ⚠️​ **Attention:**
+**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
+
+➡️​ **Both types of animated doors support custom speed, direction, and pop-out offset in your model’s `.jsonc` configuration:**
 
 * **`movmul`** (for Sliding Doors `x_sd_*`): Multiplier for how far and fast the door slides. Negative values invert the slide direction.
 * **`mul`** (for Rotating Doors `x_rd_*`): Multiplier for the hinge rotation speed/range. Negative values invert the rotation direction.
