@@ -17,15 +17,17 @@
 * Position & scale digits so they fit perfectly on your display.
 * Name children sequentially: `0, 1, 2…` and assign textures/materials.
 
-### 📁 JSON Files
+## 📄 Use a​ **JSONC file** (JSON with Comments) to configure the Gauges & Meters
 
-All configurations go here:
+### 📂 **File Location & Structure**
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
 
-```
-ModelExtras/data/<model_id_or_model_name>.jsonc
-```
+Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
+<br/>
+**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
 
-Example: `ModelExtras/data/522.jsonc`
+### ⚠️​ **Attention:**
+**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
 
 ### 🔧 Adapting Gauges to Your Model
 
