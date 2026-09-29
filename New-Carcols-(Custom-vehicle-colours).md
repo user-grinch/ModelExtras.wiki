@@ -25,7 +25,7 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
 ### ⚠️​ **Attention:**
 **Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
 
-A JSONC file contains the following fields:
+➡️​ A JSONC file contains the following fields:
 
 - `"carcols"` – The main object.
   - `"colors"` – A list of RGB color values.
