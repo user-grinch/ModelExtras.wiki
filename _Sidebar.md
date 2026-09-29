@@ -33,4 +33,3 @@
 - [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Gear-Switcher-%28for-Bikes%29)
 - [BodyState](https://github.com/user-grinch/ModelExtras/wiki/BodyState-%28for-Weapons%29)
 - [Handlebar & Steering Wheel](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-&-Steering-Wheel)
-- [Custom Weapon Sounds](https://github.com/user-grinch/ModelExtras/wiki/Custom-Weapon-Sounds)
