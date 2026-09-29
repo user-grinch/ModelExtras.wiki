@@ -29,7 +29,7 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
 ### ⚠️​ **Attention:**
 **Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
 
-### 🔧 Adapting Gauges to Your Model
+## 🔧 Adapting Gauges to Your Model:
 
 * Match **dashboard layout**: pivot points, rotation angles, needle/digit positions.
 * Check **rotation direction**: clockwise or counter-clockwise.
