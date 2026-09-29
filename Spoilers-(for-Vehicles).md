@@ -7,10 +7,21 @@ There are two ways to implement this:
 
 ---
 
-### ⚙️ Configuration
-Spoilers are defined via a **JSONC** file located in `ModelExtras/data/`. Use the structure below to map animation properties to specific model parts.
+## ⚙️ Use a **JSONC file** (JSON with Comments) to configuration
 
-```jsonc
+### 📂 **File Location & Structure**
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
+
+Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
+<br/>
+**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+
+### ⚠️​ **Attention:**
+**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
+
+### ➡️ **Use the structure below to map animation properties to specific model parts.**
+
+```json
 {
   "spoilers": {
     "movspoiler": {         // Must match the dummy name in the model
