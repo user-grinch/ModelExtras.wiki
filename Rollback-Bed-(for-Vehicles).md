@@ -33,11 +33,21 @@ chassis
 
 ---
 
-### 🛠️ JSONC Configuration (`ModelExtras/data/<model_id_or_name>.jsonc`)
+### 🛠️ Use a **JSONC file** (JSON with Comments) to Configuration
 
-Create or edit your vehicle's JSONC file (e.g., `ModelExtras/data/455.jsonc` for Flatbed):
+### 📂 **File Location & Structure**
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
 
-```jsonc
+Both model ID and model name are valid `FILENAME` (e.g. `455.jsonc` or `flatbed.jsonc`). 
+<br/>
+**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+
+### ⚠️​ **Attention:**
+**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
+
+## ➡️ **Configuration example:**
+
+```json
 {
     "rollback_bed": {
         "bed": {
