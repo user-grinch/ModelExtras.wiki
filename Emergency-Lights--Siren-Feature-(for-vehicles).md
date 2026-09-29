@@ -7,7 +7,7 @@ Additionally, this update introduces the long-awaited support for rotating siren
 ## 📌 Getting Started
 
 ### 🔹 Siren Manifest Requirement
-Every model with a siren **must** be configured with a JSONC manifest. Without a JSONC manifest, **ModelExtras** will not recognize the model as being adapted.
+Every model with a siren **must** be configured with a JSONC manifest (JSON with Comments). Without a JSONC manifest, **ModelExtras** will not recognize the model as being adapted.
 
 ### 🔹 How the Siren Manifest Works
 - The siren manifest is an **object** where the keys represent **different siren states**, toggled using the `R` key. Groups can be switched using keys `1-9`
@@ -48,6 +48,8 @@ Both `ID` or `modelname` are valid `FILENAME`. Example: `602.jsonc` or `alpha.js
 <br/>
 **It is recommended to use modelnames instead of ID of the model index to avoid ID issues with other mods**
 
+### ⚠️​ **Attention:**
+**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
 
 ### 1️⃣ **`references`**
 Used to reference predefined configurations or templates stored elsewhere in the JSONC. This allows for **reusability** and **modularity** in siren configurations.
