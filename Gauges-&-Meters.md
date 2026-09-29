@@ -54,9 +54,9 @@ ModelExtras supports VehFuncs and custom gauge naming conventions out of the box
 ### 1️⃣ Fixed Gauge – `x_gauge_fixed`
 
 * Displays a **fixed/random value**.
-* Set the value in JSON: (ME will choose a random value without that range)
+* Set the value in JSONC: (ME will choose a random value without that range)
 
-```jsonc
+```json
 {
     "gauges": {
         "x_gauge_fixed1": {
@@ -76,7 +76,7 @@ ModelExtras supports VehFuncs and custom gauge naming conventions out of the box
 * Displays **vehicle speed**.
 * Make sure needle rotates correctly according to your model’s scale.
 
-```jsonc
+```json
 {
     "gauges": {
         "x_sm2": {
@@ -96,7 +96,7 @@ ModelExtras supports VehFuncs and custom gauge naming conventions out of the box
 * Displays **engine RPM** (estimated).
 * Align needle pivot with your RPM dial.
 
-```jsonc
+```json
 {
     "gauges": {
         "x_rpm3": {
@@ -114,7 +114,7 @@ ModelExtras supports VehFuncs and custom gauge naming conventions out of the box
 * Displays **turbo pressure** (estimated).
 * Align the needle to match turbo gauge scale.
 
-```jsonc
+```json
 {
     "gauges": {
         "x_tm4": {
@@ -178,9 +178,9 @@ x_odometer
 ├── Cylinder_1 (10 faces)
 ```
 
-**JSON Example:**
+**JSONC Example:**
 
-```jsonc
+```json
 {
     "gauges": {
         "x_odometer5": {
@@ -205,9 +205,9 @@ Digit1, Digit2 are the positions for the hour & Digit3, Digit4 are for the minut
 <img width="317" height="406" alt="image" src="https://github.com/user-attachments/assets/50a07d6f-7114-441b-81f2-2455b2a46844" />
 
 
-**JSON Example:**
+**JSONC Example:**
 
-```jsonc
+```json
 {
     "clocks": {
         "x_dclock1": {
