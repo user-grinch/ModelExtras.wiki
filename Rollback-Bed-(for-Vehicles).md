@@ -33,7 +33,7 @@ chassis
 
 ---
 
-### 🛠️ Use a **JSONC file** (JSON with Comments) to Configuration
+## 🛠️ Use a **JSONC file** (JSON with Comments) to Configuration
 
 ### 📂 **File Location & Structure**
 📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
@@ -45,7 +45,7 @@ Both model ID and model name are valid `FILENAME` (e.g. `455.jsonc` or `flatbed.
 ### ⚠️​ **Attention:**
 **Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
 
-## ➡️ **Configuration example:**
+### ➡️ **Configuration example:**
 
 ```json
 {
