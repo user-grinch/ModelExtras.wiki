@@ -10,7 +10,7 @@ RoofFx introduces support for animated convertible roofs, allowing multiple roof
 
 ---
 
-### 🔧 Dummy Naming Convention  
+## 🔧 Dummy Naming Convention  
 To define convertible roof components, name your dummies using the following format:
 
 ```
@@ -23,7 +23,7 @@ x_convertible_boot, x_convertible_boot2, x_convertible_boot3, ...
 ```
 
 
-### 🛠️ Use a **JSONC file** (JSON with Comments) to configure the Convertible Roofs.
+## 🛠️ Use a **JSONC file** (JSON with Comments) to configure the Convertible Roofs.
 
 ### 📂 **File Location & Structure**
 📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
