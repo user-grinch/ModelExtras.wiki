@@ -13,16 +13,26 @@ This module enables randomized selection of pedestrian clothing and skin colors 
 
 These are base reference colors. Runtime selections are randomized from the JSON pool below.
 
-## 🧾Configuration
+## ⚙️ Use a **JSONC file** (JSON with Comments) to configuration
 
-A JSONC file contains the following fields:
+### 📂 **File Location & Structure**
+📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
+
+Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
+<br/>
+**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+
+### ⚠️​ **Attention:**
+**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
+
+### ➡️ **A JSONC file contains the following fields:**
 
 - `"pedcols"` – The main object.
   - `"colors"` – A list of RGB color values.
   - `"variations"` – A list of color combinations using indices from the color list.
 
-### Example
-```jsonc
+### **Example:**
+```json
 {
     "pedcols": {
         "colors": [
