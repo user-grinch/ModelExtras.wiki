@@ -82,36 +82,41 @@ Defines the **size** of the corona or shadow. For comparison, a headlight corona
 "size": 1.5
 ```
 
-### 3️⃣ **`diffuse`**
-Controls the **diffuse properties** of the material.
-
-### 🔧 Properties:
-- `color`: (boolean) Enable/disable color. Its `true` or `false`.
-- `transparent`: (boolean) Enable/disable transparency. Its `true` or `false`.
-
-### ✨ Example
-```json
-{
-  "diffuse": {
-    "color": true,
-    "transparent": false
-  }
-}
-```
-
-### 4️⃣ **`radius`**
+### 3️⃣ **`radius`**
 Defines the viewing angle of the corona 
 ```json
 "radius": 270.0
 ```
 270 deg - viewable from 3 sides
 
-### 5️⃣ **`color`**
-Defines the **color** of the siren corona or shadow.
+### 4️⃣ **`color`**
+Defines the **color** of the siren material, corona and shadow in ON state.
 
 ### 🔧 Behavior:
 - If `color` is a **string**, it references a predefined color from `references`.
 - If `color` is an **object**, it specifies the color using `red`, `green`, `blue`, and `alpha` values.
+
+### ✨ Example
+```json
+"color": "lightBlue"
+```
+OR
+```json
+"color": {
+  "red": 255,
+  "green": 0,
+  "blue": 0,
+  "alpha": 255
+}
+```
+
+### 5️⃣ **`color_off`**
+Defines the **color** of the siren material when its in OFF state.
+
+### 🔧 Behavior:
+- This configuration is not mandatory. If not configured, for legacy IVF materials, the "off" state color will be the same as the "on" state color but less intense. For AVS and ME materials, the "off" state color will be white.
+- If `color_off` is a **string**, it references a predefined color from `references`.
+- If `color_off` is an **object**, it specifies the color using `red`, `green`, `blue`, and `alpha` values.
 
 ### ✨ Example
 ```json
