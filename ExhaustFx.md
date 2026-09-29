@@ -89,6 +89,11 @@ Unlike simple fixed particle spawns, ModelExtras runs independent dual low/high 
 
 ---
 
+## ✨ Pro Tips for Modders:
+
+- **Directional Smoke & Flame:** Rotate your `x_exhaust` dummy in 3ds Max/ZModeler so that its **Up vector** points backward (or in the direction you want the smoke and flame to exit).
+- **VehFuncs Extra Compatibility:** Exhaust dummies placed inside VehFuncs extra nodes (`f_extra_xx`) dynamically emit smoke and flames only when that specific extra part is spawned on the vehicle!
+
 ## 🛠️ INI Configuration (`ModelExtras.ini`)
 
 You can toggle the backfire feature and configure which vehicle models receive backfire effects:
@@ -147,6 +152,3 @@ BackFireEffect_VehicleModels = 402, 411, 415, 424, 429, 434, 439, 451, 461, 468,
 
 ---
 
-### ✨ Pro Tips for Modders:
-- **Directional Smoke & Flame:** Rotate your `x_exhaust` dummy in 3ds Max/ZModeler so that its **Up vector** points backward (or in the direction you want the smoke and flame to exit).
-- **VehFuncs Extra Compatibility:** Exhaust dummies placed inside VehFuncs extra nodes (`f_extra_xx`) dynamically emit smoke and flames only when that specific extra part is spawned on the vehicle!
