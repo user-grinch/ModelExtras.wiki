@@ -121,14 +121,14 @@ Defines the **color** of the siren material when its in OFF state.
 
 ### ✨ Example
 ```json
-"color": "lightBlue"
+"color": "nearlyRed"
 ```
 OR
 ```json
-"color": {
-  "red": 255,
+"color_off": {
+  "red": 0,
   "green": 0,
-  "blue": 0,
+  "blue": 255,
   "alpha": 255
 }
 ```
