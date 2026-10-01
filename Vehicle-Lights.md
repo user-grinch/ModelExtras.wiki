@@ -130,7 +130,7 @@ They turn on according to the times indicated by their respective dummies, worki
 ### 🛑 Taillights
 - **🔴 taillights / taillights2** → Left Taillight `Material Color: 185 255 0`
 - **🔴 taillights / taillights2** → Right Taillight `Material Color: 255 60 0`
-- *Note: You only need to add noe **taillights** or **taillights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
+- *Note: You only need to add one **taillights** or **taillights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
 
 ### 🚥 Turn Signals
 - **🔸 indicator_lf / turnl_lf** → Left Front Indicator `Material Color: 183 255 0`
