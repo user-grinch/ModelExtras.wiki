@@ -1,10 +1,7 @@
-﻿# Core
+# Core
 - [Metadata](https://github.com/user-grinch/ModelExtras/wiki/Metadata)
 - [Developer API](https://github.com/user-grinch/ModelExtras/wiki/Developer-API)
 - [SA-MP & open.mp Integration](https://github.com/user-grinch/ModelExtras/wiki/SA-MP-&-open.mp-Integration)
-
-# Common
-- [Random Remap](https://github.com/user-grinch/ModelExtras/wiki/Random-Remap-%28for-Ped,-Weapon-&-Vehicle%29)
 
 # Vehicles
 - [New Carcols](https://github.com/user-grinch/ModelExtras/wiki/New-Carcols-%28Custom-vehicle-colours%29)
@@ -18,6 +15,7 @@
 - [Gauges & Meters](https://github.com/user-grinch/ModelExtras/wiki/Gauges-&-Meters)
 - [License Plates](https://github.com/user-grinch/ModelExtras/wiki/License-Plates-%28for-Vehicles%29)
 - [Lights](https://github.com/user-grinch/ModelExtras/wiki/Vehicle-Lights)
+- [Random Remap](https://github.com/user-grinch/ModelExtras/wiki/Random-Remap-%28for-Vehicles%29)
 - [Rollback Bed](https://github.com/user-grinch/ModelExtras/wiki/Rollback-Bed-%28for-Vehicles%29)
 - [Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-%28for-vehicles%29)
 - [Spoiler](https://github.com/user-grinch/ModelExtras/wiki/Spoilers-%28for-Vehicles%29)
