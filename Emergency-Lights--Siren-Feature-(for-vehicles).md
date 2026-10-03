@@ -51,6 +51,10 @@ Both `ID` or `modelname` are valid `FILENAME`. Example: `602.jsonc` or `alpha.js
 ### ⚠️​ **Attention:**
 **Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
 
+### ✨​ **Useful tip:**
+**CRLO777** created an excellent, highly intuitive tool for creating siren patterns. You might prefer using it instead of creating your JSONC manually.<br/>
+[**CHECK IT OUT HERE!**](https://crlo77702.github.io/MODEL-EXTRAS-SIREN-EDITOR/)
+
 ### 1️⃣ **`references`**
 Used to reference predefined configurations or templates stored elsewhere in the JSONC. This allows for **reusability** and **modularity** in siren configurations.
 
