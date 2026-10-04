@@ -31,10 +31,10 @@ In order for a material to be recognized as a siren material:
 
 Texture: Name should start with `siren`. For example `sirenlight128` <br/>
 
-In order for dummies to be recognized, they must begin with the name `sirenX`, X standing for the material index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have `siren1`, `siren1.01`, `siren1.02`...
+In order for dummies to be recognized, they must begin with the name `sirenX`, X standing for the material ID index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have `siren1`, `siren1.01`, `siren1.02`...
 
 ✨​ **Material-less Coronas:**<br/>
-If you only want to create flashing light coronas from dummies without illuminating any 3D mesh material on the model, simply set the mesh material color to pure white, any color other than the siren detection colors or set the material ID key in the JSON to any number above `255` (e.g. `"256"`, `"257"`). The coronas will illuminate based on dummy positions while mesh materials remain untouched.
+If you only want to create flashing light coronas from dummies without illuminating any 3D mesh material on the model, simply set the mesh material color to pure white, any color other than the siren detection colors or set the material ID in the JSONC to any number above `255` (e.g. `"256"`, `"257"`). The coronas will illuminate based on dummy positions while mesh materials remain untouched.
 
 
 ## 📜 JSONC Configuration Guide
