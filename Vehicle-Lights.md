@@ -330,5 +330,6 @@ Defines the size scale of the ground shadow (e.g. `0.8`, `1.0`, `1.5`).
 
 ### 🖼️ Texture 
 Shadow texture loaded from `me_texdb.txd` (e.g. `round`, `pointlight`, `foglight`, `taillight`, `narrow`, `tightfocused`, `spotlight`).
+> **✨​ TIP:** Some shadows of lights are stretched within the code, like turn lights. So, the `pointlight` texture may appear oval-shaped. To fix this, use the `oval` texture to counteract the stretching, making it truly round in the game.
 
 ---
