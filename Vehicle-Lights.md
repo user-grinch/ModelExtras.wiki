@@ -245,16 +245,16 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
 ```jsonc
 {
   "lights": {
-    "inertia": 0.45, // Global halogen bulb fade-in / fade-out time (seconds). Set 0.0 for instant LED response.
-
-    "YOUR_DUMMY_NAME": {
+     "inertia": 0.45, // Global halogen bulb fade-in / fade-out time (seconds). Set 0.0 for instant LED response.
+     "strobedelay": 0,
+     "YOUR_DUMMY_NAME": {
       "inertia": 0.45, // Per-light override for halogen bulb fade time
       "corona": {
           "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
           "size": 0.5,
           "type": "directional"
       },
-      "shadow": { 
+     "shadow": { 
           "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
           "rotationchecks": true,
           "size": 1.0,
@@ -262,8 +262,7 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
       },
       "material": {
           "color_off": { "red": 30, "green": 0, "blue": 0 } // Custom RGB color applied to mesh material when light is OFF
-      },
-      "strobedelay": 0
+      }
     }
   }
 }
