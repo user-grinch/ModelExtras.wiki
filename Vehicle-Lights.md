@@ -183,7 +183,7 @@ Each strobe dummy must be paired with a specific material color for the plugin t
 - **🌙 light_night2** → Night Light (Secondary) `Material Color: 255 8 128`
 - **⏳ light_allday** → All Day Light (Primary) `Material Color: 0 17 255`
 - **⏳ light_allday2** → All Day Light (Secondary) `Material Color: 255 9 128`
->  **✨TIP:** You can add an unlimited number of indices for the same light type to create separate configurations in the JSONC, such as "light_night3", "light_allday9", "light_night57" or "light_night72".(/br)
+>  **✨TIP:** You can add an unlimited number of indices for the same light type to create separate configurations in the JSONC, such as "light_night3", "light_allday9", "light_night57" or "light_night72".
 However, they will not have linked materials, only coronas and shadows. Linked material colors work only for the primary and secondary dummies.
 ---
 
