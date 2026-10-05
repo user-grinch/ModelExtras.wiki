@@ -283,6 +283,11 @@ Defines the transition / fade-out time (in seconds) simulating incandescent and 
 
 ---
 
+## 🕒 Strobe Delay (`strobedelay`)
+Defines the delay time for strobe lights in milliseconds (e.g. `100`, `250`, `500`).
+
+---
+
 ## 🎨 Material Off Color (`color_off`)
 Allows customizing the material RGB tint when the light is toggled off:
 ```jsonc
@@ -328,6 +333,3 @@ Defines the size scale of the ground shadow (e.g. `0.8`, `1.0`, `1.5`).
 Shadow texture loaded from `me_texdb.txd` (e.g. `round`, `pointlight`, `foglight`, `taillight`, `narrow`, `tightfocused`, `spotlight`).
 
 ---
-
-## 🕒 Strobe Delay (`strobedelay`)
-Defines the delay time for strobe lights in milliseconds (e.g. `100`, `250`, `500`).
