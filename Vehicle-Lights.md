@@ -1,6 +1,6 @@
-﻿## 🚦 Overview
+## 🚦 Overview
 
-To activate lights in-game using the Model Extras plugin, you need to assign a specific material with the correct color to the mesh of the vehicle model. The plugin recognizes the material''s purpose (e.g. brake, turn, tail) based on its color and automatically adjusts its brightness to simulate the light being turned on.
+To activate lights in-game using the Model Extras plugin, you need to assign a specific material with the correct color to the mesh of the vehicle model. The plugin recognizes the material's purpose (e.g. brake, turn, tail) based on its color and automatically adjusts its brightness to simulate the light being turned on.
 
 Each light material has two states:
 
@@ -41,7 +41,7 @@ Indicator lights dynamically activate when turning or changing lanes, ensuring t
 - 🏎️ **AutoIndicatorsOnSteer (INI Setting):** When enabled (`AutoIndicatorsOnSteer = 1` in `ModelExtras.ini`), turning the steering wheel or holding steering keys (`A` / `D` / Arrow keys) automatically engages the corresponding turn signal, and cancels it once the steering wheel straightens out.
 
 ### 🚗 Global Indicator Lights (Non-Adapted Vehicles)
-On stock vehicles that lack custom indicator dummies/materials, enabling `StandardLights_GlobalIndicatorLights = 1` under `[LIGHTS]` in `ModelExtras.ini` will automatically flash the vehicle''s rear taillights as turn signals, complete with synchronized real-time dynamic point lights!
+On stock vehicles that lack custom indicator dummies/materials, enabling `StandardLights_GlobalIndicatorLights = 1` under `[LIGHTS]` in `ModelExtras.ini` will automatically flash the vehicle's rear taillights as turn signals, complete with synchronized real-time dynamic point lights!
 
 ### 💡 High Beams & Volumetric Light Beams (`HeadLightBeams`)
 - **Long Lights (High Beams):** Pressing **G** toggles high-beam headlights, amplifying headlight material intensity and extending dynamic point light range. High-beam toggle requires headlights to be active.
@@ -61,14 +61,14 @@ Fog lights improve visibility in foggy or low-light conditions by illuminating t
 - **Manual Toggle:** Can be toggled manually by the player using the `FogLightKey` (default: **J**).
 - **Weather-Reactive:** When foggy weather occurs in San Andreas, fog lights automatically illuminate.
 - **FoglightTiedToHeadlight (INI Setting):** When enabled (`FoglightTiedToHeadlight = 1` in `ModelExtras.ini`), fog lights will only turn on if main headlights are active. Set to `0` for completely independent toggle.
-- *Note:* FogLights don''t cast shadows by default. Specify `size` in JSONC or `_prm` to enable ground shadows.
+- *Note:* FogLights don't cast shadows by default. Specify `size` in JSONC or `_prm` to enable ground shadows.
 
 ### 🔙 Reverse Lights
 Reverse lights activate dynamically when the vehicle shifts into reverse gear, illuminating the ground and area behind the vehicle with white light and signaling reversing maneuvers.
 
 ### 🛑 Brake Lights & Player Idle Brake Lights
 - **Brake Lights:** Engage dynamically when the vehicle slows down, stops, or applies brakes. This is recommended if the vehicle has a separate mesh for brake lights. If the vehicle uses the same mesh for both taillights and brake lights, the game runs as vanilla.
-- **PlayerIdleBrakeLights (INI Setting):** When enabled (`PlayerIdleBrakeLights = 1` in `ModelExtras.ini`), the player''s brake lights automatically remain illuminated while the vehicle is stopped and idling, releasing smoothly upon throttle input.
+- **PlayerIdleBrakeLights (INI Setting):** When enabled (`PlayerIdleBrakeLights = 1` in `ModelExtras.ini`), the player's brake lights automatically remain illuminated while the vehicle is stopped and idling, releasing smoothly upon throttle input.
 
 ### 💡 Pop-Up Headlights (Opening Delay Synchronization)
 For vehicles equipped with pop-up retractable headlights (e.g. ZR-350, custom mod models), ModelExtras synchronizes light coronas, dynamic point lights, and volumetric beams with the pop-up cover animation, activating illumination only after the covers finish fully opening.
@@ -248,22 +248,24 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
      "inertia": 0.45, // Global halogen bulb fade-in / fade-out time (seconds). Set 0.0 for instant LED response.
      "strobedelay": 0,
      "YOUR_DUMMY_NAME": {
-      "inertia": 0.45, // Per-light override for halogen bulb fade time
-      "corona": {
-          "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
-          "size": 0.5,
-          "type": "directional"
-      },
-     "shadow": { 
-          "color": { "red": 0, "green": 255, "blue": 0, "alpha": 200 },
-          "rotationchecks": true,
-          "size": 1.0,
-          "texture": "pointlight"
-      },
-      "material": {
-          "color_off": { "red": 30, "green": 0, "blue": 0 } // Custom RGB color applied to mesh material when light is OFF
-      }
-    }
+       "inertia": 0.45, // Per-light override for halogen bulb fade time
+       "material": {
+           "color": { "red": 255, "green": 212, "blue": 95 },    // Custom RGB color applied to mesh material when light is ON
+           "color_off": { "red": 40, "green": 40, "blue": 40 }   // Custom RGB color applied to mesh material when light is OFF
+       },
+       "corona": {
+           "color": { "red": 255, "green": 212, "blue": 95, "alpha": 85 },
+           "size": 0.4,
+           "type": "directional"
+       },
+       "shadow": { 
+           "color": { "red": 255, "green": 200, "blue": 80, "alpha": 70 },
+           "rotationchecks": true,
+           "size": 1.1,
+           "texture": "headlight_short",
+           "offset": { "x": 0.0, "y": 0.5 } // 2D ground shadow offset (supports number, object {x, y}, or array [x, y])
+       }
+     }
   }
 }
 ```
@@ -287,13 +289,27 @@ Defines the delay time for strobe lights in milliseconds (e.g. `100`, `250`, `50
 
 ---
 
-## 🎨 Material Off Color (`color_off`)
-Allows customizing the material RGB tint when the light is toggled off:
+## 🎨 Material Colors (`material`)
+ModelExtras allows independently customizing both the **active (ON)** and **idle (OFF)** appearance of the 3D vehicle light mesh material, completely separate from floating corona flares.
+
+### 💡 Material On Color (`color` / `color_on`)
+Defines the emissive tint applied to the 3D mesh material when the light is turned ON:
 ```jsonc
 "material": {
-    "color_off": { "red": 40, "green": 0, "blue": 0 }
+    "color": { "red": 255, "green": 212, "blue": 95 }
 }
 ```
+*Also supports HEX strings (`"#FFD45F"`, `"0xFFD45F"`) and RGB arrays (`[255, 212, 95]`).*
+
+### 🌙 Material Off Color (`color_off`)
+Defines the tint applied to the 3D mesh material when the light is turned OFF:
+```jsonc
+"material": {
+    "color_off": { "red": 40, "green": 40, "blue": 40 }
+}
+```
+
+> **💡 Decoupled Architecture:** Corona flare colors (`corona.color`) only affect the floating glow effect and ground pointlights. They do **not** alter the 3D mesh material color. To tint the vehicle's glass or light lens itself, define the `"material"` block.
 
 ---
 
@@ -331,5 +347,22 @@ Defines the size scale of the ground shadow (e.g. `0.8`, `1.0`, `1.5`).
 ### 🖼️ Texture 
 Shadow texture loaded from `me_texdb.txd` (e.g. `round`, `pointlight`, `foglight`, `taillight`, `narrow`, `tightfocused`, `spotlight`).
 > **✨​ TIP:** Some shadows of lights are stretched within the code, like turn lights. So, the `pointlight` texture may appear oval-shaped. To fix this, use the `oval` texture to counteract the stretching, making it truly round in the game.
+
+### 📐 offset
+Defines a 2D positional displacement for the ground shadow projection relative to the light dummy point. This is particularly useful when dummies are placed deep inside bumper/headlamp recesses or when ground shadows need precise forward/backward or lateral alignment.
+
+Supported formats:
+- **Number (Y axis offset / forward-backward):**
+  ```jsonc
+  "offset": 0.5
+  ```
+- **Object (X and Y axis offsets):**
+  ```jsonc
+  "offset": { "x": -0.15, "y": 0.5 }
+  ```
+- **Array (`[X, Y]`):**
+  ```jsonc
+  "offset": [-0.15, 0.5]
+  ```
 
 ---
