@@ -45,6 +45,23 @@ ModelExtras automatically:
 
 ---
 
+### ⚙️ 4. JSONC Configuration (Custom Plate Colors)
+
+You can customize license plate text color and plate background material color via the vehicle's `.jsonc` configuration file in `ModelExtras/data/` or `modloader/`:
+
+```jsonc
+{
+  "plate": {
+    "color": { "red": 255, "green": 212, "blue": 95 },      // Emissive tint applied when headlights are ON
+    "color_off": { "red": 255, "green": 212, "blue": 95 }  // Base tint applied when headlights are OFF
+  }
+}
+```
+
+*Supports RGBA objects (`{ "red": ..., "green": ..., "blue": ... }`), HEX strings (`"#FFD45F"`), or RGB arrays (`[255, 212, 95]`).*
+
+---
+
 ### 💡 Features Summary for Modders:
 * **Fully IVF Compatible:** Any vehicle model adapted for IVF license plates will automatically work in ModelExtras without modification.
 * **Dynamic Characters:** Renders sharp license plate characters using `plate_char` raster font texture.
