@@ -292,7 +292,7 @@ Defines the delay time for strobe lights in milliseconds (e.g. `100`, `250`, `50
 ## 🎨 Material Colors (`material`)
 ModelExtras allows independently customizing both the **active (ON)** and **idle (OFF)** appearance of the 3D vehicle light mesh material, completely separate from floating corona flares.
 
-### 💡 Material On Color (`color` / `color_on`)
+### 💡 Material On Color (`color`)
 Defines the emissive tint applied to the 3D mesh material when the light is turned ON:
 ```jsonc
 "material": {
