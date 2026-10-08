@@ -46,6 +46,6 @@ You can reload `.jsonc` data files and INI configuration dynamically while in-ga
 
 ## 📚 Documentation Index
 
-Check the sidebar for comprehensive documentation and all features!
+Check the sidebar for comprehensive documentation of all features!
 
 **Happy Modding! 🎮**
