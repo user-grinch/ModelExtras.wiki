@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="https://github.com/user-grinch/ModelExtras/blob/main/resource/ModelExtras.png" width="400">
 </p>
 
@@ -49,6 +49,7 @@ You can reload `.jsonc` data files and INI configuration dynamically while in-ga
 Check the sidebar for comprehensive documentation:
 * [Metadata Specification](https://github.com/user-grinch/ModelExtras/wiki/Metadata)
 * [Vehicle Lights](https://github.com/user-grinch/ModelExtras/wiki/Vehicle-Lights)
+* [Neon / Underglow](https://github.com/user-grinch/ModelExtras/wiki/Neon-%28for-Vehicles%29)
 * [Emergency Lights & Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-%28for-vehicles%29)
 * [ExhaustFx & Backfire](https://github.com/user-grinch/ModelExtras/wiki/ExhaustFx)
 * [HD License Plates](https://github.com/user-grinch/ModelExtras/wiki/License-Plates-%28for-Vehicles%29)

@@ -15,6 +15,7 @@
 - [Gauges & Meters](https://github.com/user-grinch/ModelExtras/wiki/Gauges-&-Meters)
 - [License Plates](https://github.com/user-grinch/ModelExtras/wiki/License-Plates-%28for-Vehicles%29)
 - [Lights](https://github.com/user-grinch/ModelExtras/wiki/Vehicle-Lights)
+- [Neon](https://github.com/user-grinch/ModelExtras/wiki/Neon-%28for-Vehicles%29)
 - [Random Remap](https://github.com/user-grinch/ModelExtras/wiki/Random-Remap-%28for-Vehicles%29)
 - [Rollback Bed](https://github.com/user-grinch/ModelExtras/wiki/Rollback-Bed-%28for-Vehicles%29)
 - [Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-%28for-vehicles%29)

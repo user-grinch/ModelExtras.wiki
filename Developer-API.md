@@ -1,4 +1,4 @@
-﻿# 💻 Developer API (C-ABI)
+# 💻 Developer API (C-ABI)
 
 **ModelExtras v3.0+** provides a rich, standard **C-ABI export interface** allowing other ASI plugins, CLEO / MoonLoader scripts, SA-MP client plugins, or external modding tools to dynamically read and control vehicle lights, sirens, plates, exhausts, gauges, animations, and materials at runtime.
 
@@ -134,6 +134,15 @@ if (ME_GetAPIVersion() >= 30001) {
 | `bool ME_IsSpotlightActive(CVehicle *pVeh)` | Returns whether police/utility spotlight beam is active. |
 | `void ME_SetSpotlightActive(CVehicle *pVeh, bool active)` | Toggles spotlight illumination. |
 | `int ME_GetPedVariationCount(int modelIndex)` | Returns number of PedCols color variations for a ped model. |
+
+---
+
+### 10. Neon / Underglow
+
+| Function | Description |
+| :--- | :--- |
+| `bool ME_HasNeonData(int modelIndex)` | Returns `true` if the vehicle model defines a `"neon"` configuration. |
+| `bool ME_IsVehicleNeonActive(CVehicle *pVeh)` | Returns whether neon underglow is currently active and illuminating for the vehicle. |
 
 ---
 
