@@ -26,9 +26,12 @@
 # Peds
 - [PedCols](https://github.com/user-grinch/ModelExtras/wiki/PedCols)
 
+# Weapons
+- [BodyState]
+(https://github.com/user-grinch/ModelExtras/wiki/BodyState-%28for-Weapons%29)
+
 # Deprecated
 - [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Brakes-%28for-Bikes%29)
 - [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Clutch-%28for-Bikes%29)
 - [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Gear-Switcher-%28for-Bikes%29)
-- [BodyState](https://github.com/user-grinch/ModelExtras/wiki/BodyState-%28for-Weapons%29)
 - [Handlebar & Steering Wheel](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-&-Steering-Wheel)
