@@ -1,4 +1,6 @@
-> ⚠️ **Removed in ModelExtras v2.1.** This page is retained for historical reference; the Randomizer feature is not available in current builds.
+> ⚠️ **Deprecated**
+>
+> The Randomizer was removed in ModelExtras v2.1. This page is retained for historical reference.
 
 ## 🎲 Overview  
 

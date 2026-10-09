@@ -1,4 +1,6 @@
-### ⚠️ Attention: This function has been discontinued. We recommend using the method of [VehIK](https://zzpumazone.blogspot.com/?m=1) mod created by zzpuma.
+> ⚠️ **Deprecated**
+>
+> This feature is discontinued. See [VehIK](https://zzpumazone.blogspot.com/2025/11/vehik.html) as an alternative.
 
 ## 🏍️ Overview  
 

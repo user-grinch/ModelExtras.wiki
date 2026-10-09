@@ -1,4 +1,6 @@
-> ⚠️ **Deprecated / unavailable in the current ModelExtras build.** This page is retained as a historical reference only; the documented weapon body-state feature is not registered by the current plugin.
+> ⚠️ **Deprecated**
+>
+> The weapon body-state feature is unavailable in current ModelExtras builds. This page is retained for historical reference.
 
 ## 🔫 Overview 
 
