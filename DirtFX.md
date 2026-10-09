@@ -18,10 +18,8 @@ For this method, simply **use any of the following predefined textures** in your
 - `vehiclegrunge256` (GTA SA default)
 - `vehiclegrunge512` (512x512 HD dirt)
 - `vehicle_genericmud_truck` (Heavy mud / offroad)
-- `dirt_vehicle1` through `dirt_vehicle8` (GTA V style dirt maps)
-- Any material with `[dirt]` in the texture name (e.g., `glass[dirt]`, `body[dirt]`)
 
-These special textures are automatically replaced or blended depending on the vehicle’s dirt level. No extra setup needed — just assign them like normal materials in your model.
+These supported texture names are automatically replaced or blended depending on the vehicle’s dirt level. No extra setup is needed — just assign them like normal materials in your model.
 
 > 💡 **Note:** These textures are baked into the DirtFX system. As the vehicle gets dirty, they progressively show their grungy variants. They are ideal for tyres and large dirty patches on bodywork.
 

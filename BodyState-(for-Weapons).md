@@ -1,3 +1,5 @@
+> ⚠️ **Deprecated / unavailable in the current ModelExtras build.** This page is retained as a historical reference only; the documented weapon body-state feature is not registered by the current plugin.
+
 ## 🔫 Overview 
 
 This feature **adjusts weapon models based on CJ’s body type** (fat, slim, or muscular), adding realism and variety.  

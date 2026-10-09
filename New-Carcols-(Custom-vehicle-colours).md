@@ -58,4 +58,4 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
 ---
 
 ## 🌐 Multiplayer / SA-MP Compatibility Notice
-When **SA-MP (San Andreas Multiplayer)** or **open.mp** is active, ModelExtras automatically disables custom carcols overrides to prevent conflicts with server-side vehicle color tables and remote player synchronization.
+When a supported **SA-MP (San Andreas Multiplayer)** client is detected, ModelExtras does not register the custom carcols feature, avoiding conflicts with multiplayer vehicle color tables.

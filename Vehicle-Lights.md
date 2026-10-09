@@ -145,8 +145,8 @@ They turn on according to the times indicated by their respective dummies, worki
 - **⚪ foglight_r / fogl_r** → Right Fog Light `Material Color: 0 255 199`
 
 ### 🔙 Reverse Lights
-- **⬅️ reversingl_l / revl_l** → Left Reverse Light `Material Color: 255 173 0`
-- **➡️ reversingl_r / revl_r** → Right Reverse Light `Material Color: 0 255 198`
+- **⬅️ `revl_l` / `reversingl_l`** → Left Reverse Light `Material Color: 255 173 0`
+- **➡️ `revl_r` / `reversingl_r`** → Right Reverse Light `Material Color: 0 255 198`
 
 ### 🛑 Brake Lights
 - **🔴 breaklight_l / breakl_l** → Left Brake Light `Material Color: 184 255 0`
@@ -208,7 +208,7 @@ You can place the texture `led_indicator_on` inside:
 
 ## 💥​ Damage Detection 
 Deactivates a light when a specific vehicle body part is damaged or detached. Simply place the light dummy as a child of the respective damageable node in the model hierarchy.
-🧪 **Example:** Placing the `reversingl_l` dummy as a child of the `boot_dummy` node deactivates the left reverse light when the vehicle's boot is damaged or opens.
+🧪 **Example:** Placing the `revl_l` dummy as a child of the `boot_dummy` node deactivates the left reverse light when the vehicle's boot is damaged or opens.
 
 ---
 

@@ -29,7 +29,7 @@ The plugin detects the vehicle's zone and automatically applies the authentic Sa
 | **Las Venturas** (City) | `plate_lv` | `plate_lv_l` |
 | **Red County / Countryside / Desert** | `plate_cs` | `plate_cs_l` |
 
-> 📁 **Custom Texture Packs:** You can customize these plate backgrounds by replacing the corresponding `.png` or `.txd` textures inside `ModelExtras/textures/` or your vehicle's `.txd`.
+> 📁 **Texture source:** The built-in plate textures are loaded from `ModelExtras/ME_TEXDB.TXD`. The plate background names above identify the textures used by the plugin.
 
 ---
 
@@ -52,18 +52,18 @@ You can customize license plate text color and plate background material color v
 ```jsonc
 {
   "plate": {
-    "color": { "red": 255, "green": 212, "blue": 95 },      // Emissive tint applied when headlights are ON
-    "color_off": { "red": 255, "green": 212, "blue": 95 }  // Base tint applied when headlights are OFF
+    "color": { "red": 255, "green": 212, "blue": 95 },      // Tint applied when headlights are ON
+    "color_off": { "red": 255, "green": 212, "blue": 95 }  // Tint applied when headlights are OFF
   }
 }
 ```
 
-*Supports RGBA objects (`{ "red": ..., "green": ..., "blue": ... }`), HEX strings (`"#FFD45F"`), or RGB arrays (`[255, 212, 95]`).*
+*Use an RGB object (`{ "red": ..., "green": ..., "blue": ... }`) or an RGB array (`[255, 212, 95]`). Alpha is not applied to the plate material by the current implementation.*
 
 ---
 
 ### 💡 Features Summary for Modders:
 * **Fully IVF Compatible:** Any vehicle model adapted for IVF license plates will automatically work in ModelExtras without modification.
 * **Dynamic Characters:** Renders sharp license plate characters using `plate_char` raster font texture.
-* **SA-MP & open.mp Support:** Fully renders server-defined custom vehicle license plate text in high-definition without text disappearing at distance.
+* **SA-MP Support:** Server-defined plate text is supported by SA-MP 0.3.7-R1, 0.3.7-R3/R3-1, 0.3.7-R5, and 0.3.DL-1. Other client versions are not confirmed by the current compatibility code.
 * **Realistic Ambience:** Ambient brightness levels can be fine-tuned via `[LIGHTS] MaterialAmbientMul` in `ModelExtras.ini`.

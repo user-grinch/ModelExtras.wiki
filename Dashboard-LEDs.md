@@ -40,7 +40,7 @@ Each LED material has two states:
 
 ## ⚙️ JSONC Configuration (Custom LED Colors)
 
-You can customize the active (`color` / `color_on`) and inactive (`color_off`) material tint for each LED indicator in your vehicle's `.jsonc` file:
+You can customize the active (`color`) and inactive (`color_off`) material tint for each LED indicator in your vehicle's `.jsonc` file:
 
 ```jsonc
 {

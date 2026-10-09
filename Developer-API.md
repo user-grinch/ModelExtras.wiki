@@ -1,6 +1,6 @@
 # 💻 Developer API (C-ABI)
 
-**ModelExtras v3.0+** provides a rich, standard **C-ABI export interface** allowing other ASI plugins, CLEO / MoonLoader scripts, SA-MP client plugins, or external modding tools to dynamically read and control vehicle lights, sirens, plates, exhausts, gauges, animations, and materials at runtime.
+**ModelExtras v3.1** provides a C-ABI export interface for other ASI plugins and compatible tools. The shipped `src/ModelExtrasAPI.h` contains the authoritative declarations for all 170 exported functions; this page is a selected overview, not the full export list.
 
 ---
 
@@ -26,10 +26,11 @@ if (ME_GetAPIVersion() >= 30001) {
 | Function | Description |
 | :--- | :--- |
 | `int ME_GetAPIVersion()` | Returns API interface version (e.g. `30001`). |
-| `int ME_GetVersion()` | Returns ModelExtras version number (e.g. `30000`). |
-| `bool ME_IsFeatureAvail(ME_FeatureID featureId)` | Checks whether a specific feature is enabled in INI and initialized. |
+| `int ME_GetVersion()` | Returns ModelExtras version number (e.g. `30100` for v3.1). |
+| `bool ME_IsFeatureAvail(ME_FeatureID featureId)` | Returns the feature's enabled bit. |
+| `bool ME_IsFeatureEnabled(ME_FeatureID featureId)` | Returns the feature's enabled bit. |
 | `void ME_Reload()` | Triggers hot-reload of all configurations and features across all vehicles. |
-| `void ME_ReloadVehicle(CVehicle *pVeh)` | Reloads JSONC configuration for a specific vehicle. |
+| `void ME_ReloadVehicle(CVehicle *pVeh)` | Requests a reload of model configuration data when `pVeh` is not null. |
 
 ---
 
@@ -155,6 +156,7 @@ enum ME_LightID {
     ME_TailLightLeft, ME_TailLightRight,
     ME_ReverseLightLeft, ME_ReverseLightRight,
     ME_BrakeLightLeft, ME_BrakeLightRight,
+    ME_HighBeamLeft, ME_HighBeamRight,
     ME_AllDayLight, ME_DayLight, ME_NightLight,
     ME_FogLightLeft, ME_FogLightRight,
     ME_SideLightLeft, ME_SideLightRight,

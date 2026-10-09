@@ -1,3 +1,5 @@
+> ⚠️ **Removed in ModelExtras v2.1.** This page is retained for historical reference; the Randomizer feature is not available in current builds.
+
 ## 🎲 Overview  
 
 This feature **adds random variations** to models by selecting different child nodes during gameplay.  

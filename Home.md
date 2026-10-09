@@ -40,7 +40,7 @@ Vehicle configurations are defined using standard `.jsonc` files (JSON with comm
 ```
 
 ### 5. In-Game Live Reloading
-You can reload `.jsonc` data files and INI configuration dynamically while in-game by typing the cheat code **`MERELOAD`** while inside a vehicle.
+You can reload `.jsonc` data files and INI configuration dynamically in-game by typing the cheat code **`MERELOAD`**.
 
 ---
 

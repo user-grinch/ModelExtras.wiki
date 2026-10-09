@@ -22,9 +22,11 @@ Instead of modifying node names manually, use a **JSONC configuration file** for
 
 ```json
 {
-    "TurboMeter": {
-        "MaxTurbo": 15.0,
-        "MaxRotation": 180.0
+    "gauges": {
+        "x_tm": {
+            "maxturbo": 220.0,
+            "maxrotation": 220.0
+        }
     }
 }
 ```

@@ -44,10 +44,10 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
 ### ⚠️​ **Attention:**
 **Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
 
-➡️​ **Both types of animated doors support custom speed, direction, and pop-out offset in your model’s `.jsonc` configuration:**
+➡️​ **Both types of animated doors support movement multipliers and a pop-out offset in your model’s `.jsonc` configuration:**
 
-* **`movmul`** (for Sliding Doors `x_sd_*`): Multiplier for how far and fast the door slides. Negative values invert the slide direction.
-* **`mul`** (for Rotating Doors `x_rd_*`): Multiplier for the hinge rotation speed/range. Negative values invert the rotation direction.
+* **`movmul`** (for Sliding Doors `x_sd_*`): Multiplier for the slide movement. Negative values invert the slide direction.
+* **`mul`** (for Rotating Doors `x_rd_*`): Multiplier for the hinge rotation. Negative values invert the rotation direction.
 * **`popout`** (for Both Doors): Amount that the door pops outward from the chassis before sliding/rotating (default: `0.15`).
 
 ### 🧪 Example:

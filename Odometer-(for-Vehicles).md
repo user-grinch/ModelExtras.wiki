@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Odometer feature measures the distance traveled by the vehicle and displays the digits on the dashboard, supporting up to 6 numbers with a maximum value of 999999. There are two types of odometers available: Analog (with a rotating effect, used by default) and Digital (with an instant number change). Follow the instructions below to adapt your odometer to this function.
+The Odometer feature accumulates distance driven during the current session and displays it using up to six rotating digit cylinders (maximum display: 999999). The current implementation does not provide a digital display option. The initial displayed reading is randomized when the vehicle is initialized.
 
 ## Dummy and Cylinder Setup
 
@@ -11,11 +11,6 @@ The Odometer feature measures the distance traveled by the vehicle and displays 
 
 2. **Cylinder Objects:**
    - Under the `x_odometer` dummy, add 6 cylinder-shaped objects with 10 faces each. These cylinders represent the individual digits of the odometer.
-
-## Odometer Type Selection
-
-- For **Analog Odometer** (default, with rotating effect)
-- For **Digital Odometer** (instant number change)
 
 ## Cylinder Placement
 
@@ -55,9 +50,12 @@ Instead of renaming nodes manually, you can **configure the data via JSONC**, al
 
 ```json
 {
-    "odometer": {
-        "kph": true,
-        "digital": false
+    "gauges": {
+      "x_odometer": {
+        "kph": true
+      }
     }
 }
 ```
+
+`kph` selects the odometer's distance multiplier.

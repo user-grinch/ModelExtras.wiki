@@ -47,6 +47,7 @@ Available versions:
 3. `20000` - v2.0
 4. `20100` - v2.1
 5. `30000` - v3.0
+6. `30100` - v3.1
 
 ### ✅ Best Practices
 - Keep this section updated when publishing models.

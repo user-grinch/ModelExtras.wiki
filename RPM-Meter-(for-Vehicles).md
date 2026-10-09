@@ -18,7 +18,7 @@ Suppose you want to configure the RPM meter with a maximum RPM of 6000 and a rot
 
 - Name the needle `x_rpm`.
 - Position the needle to point to 0 on the RPM scale.
-- Pass parameters: `x_rpm_m6000r200`.
+- Set the scale in the JSONC configuration shown below; name-encoded values such as `x_rpm_m6000r200` are not read by the current implementation.
 
 By following these steps, you integrate the RPM Meter feature into your model, providing a simulated representation of the vehicle's RPM on the dashboard.
 ![](https://i.ibb.co/4gygx0D/68747470733a2f2f692e6962622e636f2f774a7a33774a372f73706565646f6d657465722e706e67.png)
@@ -35,9 +35,11 @@ Instead of renaming nodes manually, you can **configure the data via JSONC**, al
 
 ```json
 {
-    "rpmmeter": {
-        "maxrpm": 100.0,
-        "maxrotation": 100.0
+    "gauges": {
+        "x_rpm": {
+            "maxrpm": 6000,
+            "maxrotation": 200.0
+        }
     }
 }
 ```

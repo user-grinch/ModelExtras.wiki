@@ -1,7 +1,6 @@
 # Core
 - [Metadata Specification](https://github.com/user-grinch/ModelExtras/wiki/Metadata)
 - [Developer API](https://github.com/user-grinch/ModelExtras/wiki/Developer-API)
-- [SA-MP & open.mp Integration](https://github.com/user-grinch/ModelExtras/wiki/SA-MP-&-open.mp-Integration)
 
 # Vehicles
 - [New Carcols](https://github.com/user-grinch/ModelExtras/wiki/New-Carcols-%28Custom-vehicle-colours%29)
@@ -26,10 +25,8 @@
 # Peds
 - [PedCols](https://github.com/user-grinch/ModelExtras/wiki/PedCols)
 
-# Weapons
-- [BodyState](https://github.com/user-grinch/ModelExtras/wiki/BodyState-%28for-Weapons%29)
-
 # Deprecated
+- [BodyState](https://github.com/user-grinch/ModelExtras/wiki/BodyState-%28for-Weapons%29)
 - [Bike Brakes](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Brakes-%28for-Bikes%29)
 - [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Clutch-%28for-Bikes%29)
 - [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Gear-Switcher-%28for-Bikes%29)

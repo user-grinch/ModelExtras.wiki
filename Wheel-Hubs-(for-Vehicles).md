@@ -2,7 +2,7 @@
 **Wheel hubs** are essential components that **connect wheels to the axle**, allowing smooth rotation and supporting the vehicle’s weight. They also house **bearings** for free wheel movement and integrate with the **braking system** for effective stopping power. 🚗💨  
 
 ## ⚙️ Setup  
-**ImVehFt** supports **up to six** types of wheel hubs. Each hub must be correctly attached to its respective wheel:  
+**ModelExtras** animates wheel hubs for up to six wheel positions. Each hub must be correctly attached to its respective wheel:
 
 🔹 **Right Side:**  
    - 🛞 **Front:** `wheel_rf_dummy` → `hub_rf`  

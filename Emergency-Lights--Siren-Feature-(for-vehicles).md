@@ -11,7 +11,7 @@ Every model with a siren **must** be configured with a JSONC manifest (JSON with
 
 ### 🔹 How the Siren Manifest Works
 - The siren manifest is an **object** where the keys represent **different siren states**, toggled using the `R` key. Groups can be switched using keys `1-9`
-- The **first key** in the object is always the **default state**.
+- State objects are traversed by key in lexicographic order; the first valid state in that order is used first. JSON object source order does not define the order.
 - There is **no limit** to the number of states you can define.
 
 - **H** or **CapsLock**: Turn on siren (and turn on from muted state).
@@ -125,7 +125,7 @@ Defines the **color** of the siren material when its in OFF state.
 
 ### ✨ Example
 ```json
-"color": "nearlyRed"
+"color_off": "nearlyRed"
 ```
 OR
 ```json
@@ -190,7 +190,7 @@ Defines **shadow properties** for the siren.
 
 ### 🔧 Properties:
 - `size`: Shadow **size**.
-- `type`: Shadow **type**, texture name in "me_texdb.txd" file (`"pointlight"`, `"narrow"`, `"round"`, `"tightfocued"` or any other similar texture). 
+- `type`: Shadow **type**, texture name in `me_texdb.txd` (for example, `"pointlight"`, `"narrow"`, `"round"`, or `"tightfocused"`).
 - `offset`: Shadow **offset**.
 - `angleoffset`: Adds rotation offset to the model value. Useful for ImVehFt vehicles.
 
@@ -223,10 +223,10 @@ You can bind specific siren states to specific vehicle paintjobs (liveries/remap
 ```
 When toggling states with `R` or `1-9`, ModelExtras checks the vehicle's current remap index (`GetRemapIndex()`). States assigned to other paintjob indices are automatically skipped, allowing a single vehicle model to support distinct siren lightbars for LSPD (Paintjob 0), LSSD (Paintjob 1), or State Patrol (Paintjob 2).
 
-### 1️⃣4️⃣ **`ImVehFt` (EML Integration & Override)**
+### 1️⃣4️⃣ **`imvehft` (IVF/EML Integration)**
 Makes IVF siren dummies and materials compatible with JSON ModelExtras configurations. Use this for ImVehFt-adapted vehicles or `.eml` configurations.
 ```json
-"ImVehFt": true
+"imvehft": true
 ```
 
 💡 **Overriding IVF EML Lights (`256 - IVF_ID`):**
@@ -238,11 +238,16 @@ When overriding individual lights from an ImVehFt `.eml` configuration or adding
 **Example:**
 ```json
 {
-  "ImVehFt": {
-    "255": {
-      "size": 0.35,
-      "color": { "red": 255, "green": 0, "blue": 0, "alpha": 255 },
-      "type": "non-directional"
+  "sirens": {
+    "imvehft": true,
+    "states": {
+      "1": {
+        "255": {
+          "size": 0.35,
+          "color": { "red": 255, "green": 0, "blue": 0, "alpha": 255 },
+          "type": "non-directional"
+        }
+      }
     }
   }
 }
@@ -291,7 +296,7 @@ Angle from where start the rotation
   "rotator": {
     "time": 1000,
     "radius": 360,
-    "direction": "clockwise"
+    "direction": "clockwise",
     "type": "linear" 
   }
 ```
@@ -351,7 +356,7 @@ Angle from where start the rotation
                     "size": 0.3,
                     "state": 1,
                     "pattern": [ 50,50,50,50,50,300,50,50,50,50,50,300 ] // Complex blink pattern
-                },
+                }
             },
             "Group 2": { // This is a totally separate group 
             "15": {
