@@ -30,7 +30,7 @@ These doors **pivot on a hinge**, emulating traditional car doors.
 - `x_rd_bonnet` – bonnet 
 - `x_rd_boot` – boot 
 
-> 🧠 The game calculates the hinge rotation and speed — you just define the correct node and orientation.
+> 🧠 ModelExtras calculates hinge motion from the door's open ratio and configured movement. Set the frame pivot and orientation correctly in the model so it rotates around the intended hinge.
 
 ## ⚙️ Use a **JSONC file** integration to config the Doors
 

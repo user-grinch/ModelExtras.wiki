@@ -29,15 +29,18 @@ Vehicle configurations are defined using standard `.jsonc` files (JSON with comm
 {
   "metadata": {
     "author": "Grinch_",
+    "version": "1.0",
     "desc": "Vehicle Model Configuration",
     "creationtime": "2026-09-01",
-    "minver": 30000
+    "minver": 30100
   },
   "lights": {
     "inertia": 0.45
   }
 }
 ```
+
+Include the `metadata` object in every complete, distributed vehicle configuration. Feature-page examples may show only the relevant settings; see [Metadata](https://github.com/user-grinch/ModelExtras/wiki/Metadata) for the fields and runtime behavior.
 
 ### 5. In-Game Live Reloading
 You can reload `.jsonc` data files and INI configuration dynamically in-game by typing the cheat code **`MERELOAD`**.

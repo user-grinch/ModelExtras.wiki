@@ -9,6 +9,7 @@ This section **does not** affect gameplay or visual features but is helpful for 
 {
   "metadata": {
     "author": "Grinch_",
+    "version": "1.0",
     "desc": "Lamborghini Aventador SVJ",
     "creationtime": "2023-10-01",
     "minver": 10700
@@ -35,6 +36,9 @@ The date when the model was completed or finalized.
 
 🗓️ Helps you track versions and updates, especially when managing backups or releases.
 
+### 🏷️ **Version**
+Optional vehicle/config version string, such as `"1.0"`. It is descriptive metadata and does not control ModelExtras compatibility.
+
 
 ### 🛠️ **MinVer**
 Minimum required version of the **Model Extras** plugin for the model to work correctly.  
@@ -53,3 +57,5 @@ Available versions:
 - Keep this section updated when publishing models.
 - Useful for modpack managers or game modding teams to track who made what.
 - Helps with troubleshooting if a model doesn't load as expected — especially after plugin updates.
+
+The metadata block is required by this documentation for a complete, distributed vehicle configuration. The runtime parser can still load JSONC without metadata; metadata fields are then unavailable and there is no explicit minimum-version value to check. A `minver` above the installed version produces a warning; it does not prevent parsing or loading.

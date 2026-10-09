@@ -19,7 +19,7 @@ Suppose you want to configure the Speedometer with a maximum speed of 160 mph an
 
 - Name the needle `x_sm`.
 - Position the needle to point to 0 on the speed scale.
-- Configure the speed scale and sweep in JSONC as shown below. Name-encoded values such as `x_sm_m160r220` and `x_sm_kph` are not interpreted by the current implementation.
+- Configure the speed scale and sweep in JSONC as shown below. Name-encoded values such as `x_sm_m160r220` and `x_sm_kph` are not interpreted; `maxspeed` and `maxrotation` are read from the JSONC entry.
 
 By following these steps, you integrate the Speedometer feature into your model, providing a simulated representation of the vehicle's speed on the dashboard.
 
@@ -37,9 +37,12 @@ Instead of renaming nodes manually, you can **configure the data via JSONC**, al
 {
     "gauges": {
         "x_sm": {
-            "maxspeed": 260,
-            "maxrotation": 220.0
+            "maxspeed": 160,
+            "maxrotation": 220.0,
+            "kph": false
         }
     }
 }
 ```
+
+`kph` defaults to `true`. When set to `false`, ModelExtras converts the speed value from km/h to mph before applying `maxspeed`; choose `maxspeed` to match the dial's units and scale.

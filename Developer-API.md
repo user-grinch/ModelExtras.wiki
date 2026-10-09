@@ -27,7 +27,7 @@ if (ME_GetAPIVersion() >= 30001) {
 | :--- | :--- |
 | `int ME_GetAPIVersion()` | Returns API interface version (e.g. `30001`). |
 | `int ME_GetVersion()` | Returns ModelExtras version number (e.g. `30100` for v3.1). |
-| `bool ME_IsFeatureAvail(ME_FeatureID featureId)` | Returns the feature's enabled bit. |
+| `bool ME_IsFeatureAvail(ME_FeatureID featureId)` | Returns whether the feature's configuration toggle is active; currently the same result as `ME_IsFeatureEnabled`. |
 | `bool ME_IsFeatureEnabled(ME_FeatureID featureId)` | Returns the feature's enabled bit. |
 | `void ME_Reload()` | Triggers hot-reload of all configurations and features across all vehicles. |
 | `void ME_ReloadVehicle(CVehicle *pVeh)` | Requests a reload of model configuration data when `pVeh` is not null. |

@@ -21,7 +21,7 @@ For this method, simply **use any of the following predefined textures** in your
 
 These supported texture names are automatically replaced or blended depending on the vehicle’s dirt level. No extra setup is needed — just assign them like normal materials in your model.
 
-> 💡 **Note:** These textures are baked into the DirtFX system. As the vehicle gets dirty, they progressively show their grungy variants. They are ideal for tyres and large dirty patches on bodywork.
+> 💡 **Note:** These names use DirtFX's built-in texture handling. As the vehicle gets dirty, they progressively show their grungy variants. They are ideal for tyres and large dirty patches on bodywork.
 
 ---
 
@@ -47,16 +47,16 @@ This powerful method allows **any texture** on your vehicle to support dynamic d
 
 ### 📝 Requirements:
 - Both the **clean** and **dirt** textures must be present in the vehicle `.txd` file.
-- The dirt texture should match the clean texture's resolution and UV layout for a seamless transition.
+- The clean and dirt textures should use matching UV layouts. Their resolutions may differ; DirtFX resamples them to a common size while generating blend stages.
 - Any texture can use this system — body panels, bumpers, glass, wheels, or custom accessories!
-- Standard compression formats are fully supported: **DXT1** for clean textures and **DXT5** (with alpha channel) for dirt textures.
+- Compressed **DXT1**, **DXT3**, and **DXT5** inputs are supported. For `_d` and `_dirt` overlays, alpha controls where grime is applied. `_dt` is treated as a complete dirty replacement; `_d` and `_dirt` are alpha overlays.
 
 ---
 
 ## 🎨 Tips & Best Practices
 
 - 🧽 **Keep your dirt subtle** — Avoid overly aggressive grime unless you're going for a junkyard aesthetic.
-- 💾 **Optimize your `.txd`** — Use DXT1 for diffuse textures and DXT5 for dirt maps to maintain high visual quality while keeping file sizes lightweight.
+- 💾 **Optimize your `.txd`** — Choose compression based on the texture and alpha needs; DXT1, DXT3, and DXT5 compressed inputs are supported.
 - 🧪 **Test in-game** — Watch how different parts of the vehicle blend as it gets dirty from driving. Fine-tune your textures for the best results.
 
 ## ⚙️ Behind the Scenes

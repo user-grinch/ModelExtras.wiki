@@ -246,7 +246,6 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
 {
   "lights": {
      "inertia": 0.45, // Global halogen bulb fade-in / fade-out time (seconds). Set 0.0 for instant LED response.
-     "strobedelay": 0,
      "YOUR_DUMMY_NAME": {
        "inertia": 0.45, // Per-light override for halogen bulb fade time
        "material": {
@@ -270,7 +269,7 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
 }
 ```
 
-📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`, `taillights`). 
+📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`, `taillights`). For a strobe, put `strobedelay` inside that strobe's entry, such as `"strobe_light1": { "strobedelay": 250 }`.
 - It must be the same name that exists in the model. If there is a `_prm` parameter in the dummy name, it should be ignored. JSONC will override it.
 - You do not need to assign all parameters to every dummy. Omitted parameters use default configurations.
 
@@ -285,7 +284,7 @@ Defines the transition / fade-out time (in seconds) simulating incandescent and 
 ---
 
 ## 🕒 Strobe Delay (`strobedelay`)
-Defines the delay time for strobe lights in milliseconds (e.g. `100`, `250`, `500`).
+Defines the delay time for a strobe dummy in milliseconds (e.g. `100`, `250`, `500`). Put it inside that dummy's `lights` entry. A root-level `lights.strobedelay` value is not read.
 
 ---
 

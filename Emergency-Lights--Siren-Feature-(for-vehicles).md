@@ -223,14 +223,14 @@ You can bind specific siren states to specific vehicle paintjobs (liveries/remap
 ```
 When toggling states with `R` or `1-9`, ModelExtras checks the vehicle's current remap index (`GetRemapIndex()`). States assigned to other paintjob indices are automatically skipped, allowing a single vehicle model to support distinct siren lightbars for LSPD (Paintjob 0), LSSD (Paintjob 1), or State Patrol (Paintjob 2).
 
-### 1️⃣4️⃣ **`imvehft` (IVF/EML Integration)**
-Makes IVF siren dummies and materials compatible with JSON ModelExtras configurations. Use this for ImVehFt-adapted vehicles or `.eml` configurations.
+### 1️⃣4️⃣ **`imvehft` (IVF Compatibility)**
+Enables compatibility with ImVehFt-adapted siren dummies and materials while keeping the vehicle configuration in JSONC.
 ```json
 "imvehft": true
 ```
 
-💡 **Overriding IVF EML Lights (`256 - IVF_ID`):**
-When overriding individual lights from an ImVehFt `.eml` configuration or adding custom states to an IVF vehicle, reference the material index calculated as `256 - IVF_ID`:
+💡 **IVF Material IDs (`256 - IVF_ID`):**
+When configuring individual lights on an IVF-adapted vehicle, reference the material index calculated as `256 - IVF_ID`:
 * IVF ID 1 $\rightarrow$ `"255"`
 * IVF ID 2 $\rightarrow$ `"254"`
 * IVF ID 3 $\rightarrow$ `"253"`

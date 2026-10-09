@@ -88,6 +88,8 @@ ModelExtras supports VehFuncs and custom gauge naming conventions out of the box
 }
 ```
 
+`kph` defaults to `true`. Set it to `false` to convert the measured km/h value to mph. Match `maxspeed` to the dial's units and full-scale value.
+
 ---
 ![RPM Gauge](https://i.ibb.co/4gygx0D/68747470733a2f2f692e6962622e636f2f774a7a33774a372f73706565646f6d657465722e706e67.png)
 
