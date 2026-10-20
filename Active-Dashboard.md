@@ -19,7 +19,6 @@ The following table lists all supported node names, their expected types, local 
 | **Cardan / Driveshaft** | `kardan1` .. `kardan4`<br/>`kardan_m1` .. `kardan_m4`<br/>`kardan_f1` .. `kardan_f4`<br/>`kardan_pered`, `cardan*`, `f_cardan*` | Frame / Mesh | Local **Y-axis** spin + **X/Z** pitch/yaw tilt | Spins synchronously with wheel RPM while dynamically tilting pitch and yaw to track suspension compression (simulating U-joints). |
 | **Brake Caliper** | `brake_fl`, `brake_fr`<br/>`brake_rl`, `brake_rr`<br/>`f_caliper*` | Frame / Mesh | Local **Z-axis** steer (Roll locked) | Steers in sync with the wheel but stays upright; wheel rolling rotation is isolated so the caliper never spins with the wheel. |
 | **Suspension Springs** | `prush1` .. `prush4`<br/>`spring1` .. `spring4` | Frame / Mesh | Local **Z-axis** scale (`RwV3d`) | Scales dynamically along the vertical Z-axis matching wheel suspension compression and rebound. |
-| **Windshield Wipers** | `dvornik1`, `dvornik2`<br/>`dvor1`, `dvor2`<br/>`rdvor1`, `rdvor2`<br/>`dvorn2` | Frame / Mesh | Local **Y-axis** oscillation | Oscillates across the windshield. Automatically activates in rain or toggled manually via `O` key. Supports single, dual, opposing, and articulated pantograph wipers. |
 | **Multi-Axle Steering** | `wheel_rf_dummy2`<br/>`wheel_lf_dummy2`<br/>`wheel_rm_dummy`<br/>`wheel_lm_dummy` | Dummy Frame | Local **Z-axis** steer + **X-axis** roll | Extra front steering axle (twin-steer) or rear tag steering axle. Steer ratios calibrated in `vehsets.dat`. |
 | **Lift / Lazy Axles** | `leniv1`, `leniv2` | Dummy Frame | Local **Z-axis** translation | Retractable lazy axle ("Ленивцы") for heavy trucks and trailers. Toggled via `[` key. |
 | **Tipper / Dump Bed** | `samosval`<br/>`gidro1`, `gidro2`, `gidro3` | Frame / Mesh | `samosval`: Local **X-axis** tilt<br/>`gidro*`: Local **Z-axis** slide + tilt | Dump truck bed tilts upward with `Num8` / `Num2`. Hydraulic cylinders (`gidro1..3`) automatically calculate tilt angle and telescopic extension to stay linked. |
@@ -48,8 +47,6 @@ The following table lists all supported node names, their expected types, local 
 chassis
  ├── chassis_dummy
  │    ├── kabina               <-- Cab Tilt (Pivots forward around front hinge on X-axis)
- │    │    ├── dvornik1        <-- Left Windshield Wiper (Pivots at wiper arm base on Y-axis)
- │    │    ├── dvornik2        <-- Right Windshield Wiper
  │    │    ├── okno_l          <-- Driver Power Window (Translates along local Z-axis)
  │    │    ├── okno_r          <-- Passenger Power Window
  │    │    ├── oil             <-- Oil Pressure Needle (Rotates around Y-axis)
@@ -109,7 +106,6 @@ chassis (Tractor)
 ## 📐 3D Modeling & Local Pivot Rules
 
 > 📌 **Pivot Placement & Axis Orientations:**
-> * **Windshield Wipers (`dvornik1..2`):** Place the pivot at the mechanical pivot base of the wiper arm. The local **Y-axis** must point outward perpendicular to the windshield surface.
 > * **Cardan Shafts (`kardan1..4`):** Place the pivot at the gearbox/transfer case U-joint flange. The local **Y-axis** points along the length of the shaft towards the differential.
 > * **Brake Calipers (`brake_fl..rr`):** Place the pivot in the exact center of the wheel hub (matching the wheel dummy position).
 > * **Suspension Springs (`prush1..4`):** Place the pivot at the base of the spring cup. The local **Z-axis** must point straight upward along the compression travel.
@@ -158,7 +154,6 @@ Assigns custom virtual-key codes (decimal or hex).
 
 | System | Action | Default Key | Virtual-Key Code |
 | :--- | :--- | :---: | :---: |
-| **Windshield Wipers** | Toggle continuous wiping / Off | **`O`** | `0x4F` (79) |
 | **Lift / Lazy Axles** | Lift / Lower retractable axle | **`[`** | `0xDB` (219) |
 | **Dump Truck Bed** | Raise Bed / Lower Bed | **`Num 8`** / **`Num 2`** | `VK_NUMPAD8` / `VK_NUMPAD2` |
 | **KamAZ Cab Tilt** | Tilt Cab Forward / Lower Cab | **`Num 8`** / **`Num 2`** | `VK_NUMPAD8` / `VK_NUMPAD2` |
