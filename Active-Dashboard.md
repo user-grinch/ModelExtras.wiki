@@ -1,43 +1,37 @@
 > ⚠️ **EXPERIMENTAL FEATURE (IN-DEVELOPMENT / TEST ONLY)**
 >
 > **Important Notice:** This feature set is currently experimental and exclusively available on the [`feat/active-dashboard-replacement`](https://github.com/CanerKaraca23/ModelExtras/tree/feat/active-dashboard-replacement) branch for testing and backward compatibility evaluation. It has **NOT** been merged into the official release builds of ModelExtras yet.
->
-> Vehicle modders can use this documentation to adapt, test, or seamlessly migrate legacy **Active Dashboard** models to ModelExtras without needing legacy CLEO scripts or `newOpcodes.cleo`.
 
 ---
 
-# 🕹️ Active Dashboard (Native Replacement Engine)
+# 🕹️ Active Dashboard Adaptation Guide
 
-The **Active Dashboard** integration turns ModelExtras into a 100% native C++, crash-free, high-performance drop-in replacement for the legendary GTA San Andreas mod **Active Dashboard (Активная приборная панель / АПП)** (v3.2.1 by izerli / Ives).
-
-Active Dashboard was an iconic mod from 2012–2014 that introduced dozens of beloved vehicle mechanics: tilting driveshafts, brake calipers, deforming coil springs, tipper beds with multi-stage hydraulic pistons, mobile cranes with outriggers, articulated bus turntables, KamAZ cab tilts, power windows, transfer case modes, auxiliary analog dials, and rolling odometer drums. However, the original mod relied on outdated CLEO scripts and `newOpcodes.cleo`, which frequently caused memory corruption and game crashes on modern GTA SA setups.
-
-ModelExtras natively executes all of these mechanics through direct RenderWare hierarchy traversal and game physics memory — completely eliminating the need for `newOpcodes.cleo` or external CLEO scripts, while preserving **100% backward compatibility** with existing 3D models and calibration files (`vehsets.dat` and `control_keys.cfg`).
+This guide provides the complete 3D hierarchy structure, dummy node naming conventions, local pivot placement rules, and calibration parameters required to adapt vehicle models for **Active Dashboard** features in ModelExtras.
 
 ---
 
-## 📋 Comprehensive Feature & Node Reference
+## 📋 Node Reference & Transformation Specifications
 
-The following table summarizes all supported node names, their expected types, local transformation axes, and in-game behaviors:
+The following table lists all supported node names, their expected types, local transformation axes, and in-game mechanical behaviors:
 
-| Vehicle System | Node Name(s) | Type | Transformation Axis / Mode | Description |
+| Vehicle System | Node Name(s) | Type | Transformation Axis / Mode | Modeling & In-Game Behavior |
 | :--- | :--- | :--- | :--- | :--- |
-| **Steering Wheel** | `steering`, `steeringok`, `steering_dummy` | Frame / Mesh | Local **Y-axis** rotation | Rotates smoothly with vehicle steering angle. Multiplier can be fine-tuned via `vehsets.dat`. |
-| **Cardan / Driveshaft** | `kardan1` .. `kardan4`<br/>`kardan_m1` .. `kardan_m4`<br/>`kardan_f1` .. `kardan_f4`<br/>`kardan_pered`, `cardan*`, `f_cardan*` | Frame / Mesh | Local **Y-axis** spin + **X/Z** pitch/yaw tilt | Driveshaft spins synchronously with wheel RPM while dynamically tilting pitch and yaw to track suspension compression (simulating U-joints). |
-| **Brake Caliper** | `brake_fl`, `brake_fr`<br/>`brake_rl`, `brake_rr`<br/>`f_caliper*` | Frame / Mesh | Local **Z-axis** steer (Roll locked) | Steers in sync with the wheel but stays firmly upright, isolating wheel rolling rotation so the brake caliper does not spin. |
-| **Suspension Springs** | `prush1` .. `prush4`<br/>`spring1` .. `spring4` | Frame / Mesh | Local **Z-axis** scale (`RwV3d`) | Deforms dynamically along the vertical Z-axis matching wheel suspension compression and rebound. |
-| **Windshield Wipers** | `dvornik1`, `dvornik2`<br/>`dvor1`, `dvor2`<br/>`rdvor1`, `rdvor2`<br/>`dvorn2` | Frame / Mesh | Local **Y-axis** oscillation | Windshield wipers sweep across the glass. Automatically activates during rain or toggled manually via `O` key. Supports single, dual, opposing, and articulated pantograph wipers. |
-| **Multi-Axle Steering** | `wheel_rf_dummy2`<br/>`wheel_lf_dummy2`<br/>`wheel_rm_dummy`<br/>`wheel_lm_dummy` | Dummy Frame | Local **Z-axis** steer + **X-axis** roll | Extra front steering axle (twin-steer) or rear tag steering axle. Steer ratios can be calibrated in `vehsets.dat`. |
-| **Lift / Lazy Axles** | `leniv1`, `leniv2` | Dummy Frame | Local **Z-axis** translation | Retractable lazy axle ("Ленивцы") for heavy trucks and trailers. Press `[` to lift or lower the axle smoothly. |
-| **Tipper / Dump Bed** | `samosval`<br/>`gidro1`, `gidro2`, `gidro3` | Frame / Mesh | `samosval`: Local **X-axis** tilt<br/>`gidro*`: Local **Z-axis** slide + tilt | Dump truck bed tilts upward with `Num8` / `Num2`. Hydraulic cylinders (`gidro1..3`) automatically calculate angle and telescopic extension to stay linked. |
-| **Mobile Crane** | `osnova`<br/>`strela1`<br/>`strela2`<br/>`opora_l`, `opora_r`<br/>`hook_kr_dummy` | Frame / Mesh | `osnova`: **Z-axis** yaw (`Num4`/`Num6`)<br/>`strela1`: **X-axis** pitch (`Num8`/`Num2`)<br/>`strela2`: **Z-axis** extension (`Num7`/`Num1`)<br/>`opora_*`: Outrigger deployment (`Num0`/`Num.`) | Full hydraulic truck crane system: rotating turntable, elevating boom, telescopic boom extension, stabilizer outriggers, and hoist hook. |
-| **Articulated Bus** | `povrama`, `garmoshka` | Frame / Mesh | Local **Z-axis** yaw rotation | Articulated bus turntable disc. Rotates exactly half (50%) of the relative yaw angle between the bus tractor and trailer, creating realistic accordion joint deformation. |
-| **Articulated Tractor** | `dozer_dummy` | Dummy Frame | Local **Z-axis** yaw rotation | Heavy industrial tractor / wheeled loader chassis pivot joint (e.g. Kirovets K-700). Breaks chassis angle according to steering input. |
-| **KamAZ Cab Tilt** | `kabina`, `podkabin` | Frame / Mesh | Local **X-axis** tilt | When vehicle is stationary, press `Num8` / `Num2` to tilt the entire cab forward over its front hinge to reveal the engine bay. |
-| **Cargo Barn Doors** | `doorbuda_lr`<br/>`doorbuda_rr` | Frame / Mesh | Local **Z-axis** swing | Cargo van / box truck rear barn doors. Toggled via `Num5` or opened when the player approaches the rear of the truck. |
+| **Steering Wheel** | `steering`, `steeringok`, `steering_dummy` | Frame / Mesh | Local **Y-axis** rotation | Rotates with vehicle steering angle. Sensitivity multiplier calibrated via `vehsets.dat`. |
+| **Cardan / Driveshaft** | `kardan1` .. `kardan4`<br/>`kardan_m1` .. `kardan_m4`<br/>`kardan_f1` .. `kardan_f4`<br/>`kardan_pered`, `cardan*`, `f_cardan*` | Frame / Mesh | Local **Y-axis** spin + **X/Z** pitch/yaw tilt | Spins synchronously with wheel RPM while dynamically tilting pitch and yaw to track suspension compression (simulating U-joints). |
+| **Brake Caliper** | `brake_fl`, `brake_fr`<br/>`brake_rl`, `brake_rr`<br/>`f_caliper*` | Frame / Mesh | Local **Z-axis** steer (Roll locked) | Steers in sync with the wheel but stays upright; wheel rolling rotation is isolated so the caliper never spins with the wheel. |
+| **Suspension Springs** | `prush1` .. `prush4`<br/>`spring1` .. `spring4` | Frame / Mesh | Local **Z-axis** scale (`RwV3d`) | Scales dynamically along the vertical Z-axis matching wheel suspension compression and rebound. |
+| **Windshield Wipers** | `dvornik1`, `dvornik2`<br/>`dvor1`, `dvor2`<br/>`rdvor1`, `rdvor2`<br/>`dvorn2` | Frame / Mesh | Local **Y-axis** oscillation | Oscillates across the windshield. Automatically activates in rain or toggled manually via `O` key. Supports single, dual, opposing, and articulated pantograph wipers. |
+| **Multi-Axle Steering** | `wheel_rf_dummy2`<br/>`wheel_lf_dummy2`<br/>`wheel_rm_dummy`<br/>`wheel_lm_dummy` | Dummy Frame | Local **Z-axis** steer + **X-axis** roll | Extra front steering axle (twin-steer) or rear tag steering axle. Steer ratios calibrated in `vehsets.dat`. |
+| **Lift / Lazy Axles** | `leniv1`, `leniv2` | Dummy Frame | Local **Z-axis** translation | Retractable lazy axle ("Ленивцы") for heavy trucks and trailers. Toggled via `[` key. |
+| **Tipper / Dump Bed** | `samosval`<br/>`gidro1`, `gidro2`, `gidro3` | Frame / Mesh | `samosval`: Local **X-axis** tilt<br/>`gidro*`: Local **Z-axis** slide + tilt | Dump truck bed tilts upward with `Num8` / `Num2`. Hydraulic cylinders (`gidro1..3`) automatically calculate tilt angle and telescopic extension to stay linked. |
+| **Mobile Crane** | `osnova`<br/>`strela1`<br/>`strela2`<br/>`opora_l`, `opora_r`<br/>`hook_kr_dummy` | Frame / Mesh | `osnova`: **Z-axis** yaw (`Num4`/`Num6`)<br/>`strela1`: **X-axis** pitch (`Num8`/`Num2`)<br/>`strela2`: **Z-axis** extension (`Num7`/`Num1`)<br/>`opora_*`: Outrigger deployment (`Num0`/`Num.`) | Full hydraulic truck crane: rotating turntable base, elevating primary boom, telescopic boom extension, stabilizer outriggers, and hoist hook. |
+| **Articulated Bus** | `povrama`, `garmoshka` | Frame / Mesh | Local **Z-axis** yaw rotation | Articulated bus turntable disc. Rotates exactly 50% of the relative yaw angle between the bus tractor and trailer for realistic bellows joint deformation. |
+| **Articulated Tractor** | `dozer_dummy` | Dummy Frame | Local **Z-axis** yaw rotation | Heavy industrial tractor / loader chassis pivot joint (e.g. Kirovets K-700). Breaks chassis angle according to steering input. |
+| **KamAZ Cab Tilt** | `kabina`, `podkabin` | Frame / Mesh | Local **X-axis** tilt | When vehicle is stationary, tilts entire cab forward over its front hinge via `Num8` / `Num2` to reveal the engine bay. |
+| **Cargo Barn Doors** | `doorbuda_lr`<br/>`doorbuda_rr` | Frame / Mesh | Local **Z-axis** swing | Cargo van / box truck rear barn doors. Toggled via `Num5` or opened on player proximity. |
 | **Power Windows** | `okno_l`, `okno_r` | Frame / Mesh | Local **Z-axis** vertical slide | Functional electric power windows. Left window controlled by `Insert` / `Delete`, right window controlled by `PageUp` / `PageDown`. |
-| **Drivetrain Modes** | *(Handling-based)* | N/A | Real-time transmission shift | Real-time transfer case switching: `0` (FWD), `-` (AWD), `=` (RWD), `9` (4WD Low crawler gear with 2.2x torque and 10 km/h crawl ceiling). |
-| **Trailer Hitch** | `trhook`, `f_hitch` | Dummy Frame | Distance check & hitch opcode | Universal trailer hitching: press `P` while near an unhitched trailer to attach it, or press `P` to release an attached trailer. |
+| **Drivetrain Modes** | *(Handling-based)* | N/A | Real-time transmission shift | Transfer case switching: `0` (FWD), `-` (AWD), `=` (RWD), `9` (4WD Low crawler gear with 2.2x torque and 10 km/h crawl ceiling). |
+| **Trailer Hitch** | `trhook`, `f_hitch` | Dummy Frame | Distance check & hitch opcode | Universal trailer hitching: press `P` to attach a nearby trailer or unhitch an existing one. |
 | **Diesel Smoke Puff** | `diesel_exh` | Dummy Frame | Particle system spawn | Spawns thick black diesel soot puffs whenever the engine accelerates under load. |
 | **Auxiliary Gauges** | `oil`, `roil`<br/>`temperature`, `rtemperature`<br/>`volts`<br/>`ampers` | Frame / Mesh | Local **Y-axis** rotation | Dynamic analog gauge needles: engine oil pressure, coolant temperature (warms up/cools down), voltmeter (12V–14V), and battery ammeter. |
 | **Analog Clock** | `hour`, `minute`<br/>`chas`, `min` | Frame / Mesh | Local **Y-axis** rotation | Analog clock hands rotating in exact sync with GTA San Andreas game world time. |
@@ -114,15 +108,15 @@ chassis (Tractor)
 
 ---
 
-## 📐 Important 3D Modeling & Pivot Rules
+## 📐 3D Modeling & Local Pivot Rules
 
-> 📌 **1. Local Pivot Placement:**
-> * **Steering Wheel (`steering` / `steeringok`):** Place the pivot precisely in the center of the steering column. The local **Y-axis** must point along the steering shaft direction towards the driver.
+> 📌 **Pivot Placement & Axis Orientations:**
+> * **Steering Wheel (`steering` / `steeringok`):** Place the pivot precisely in the center of the steering column. The local **Y-axis** must point along the steering column direction towards the driver.
 > * **Windshield Wipers (`dvornik1..2`):** Place the pivot at the mechanical pivot base of the wiper arm. The local **Y-axis** must point outward perpendicular to the windshield surface.
 > * **Cardan Shafts (`kardan1..4`):** Place the pivot at the gearbox/transfer case U-joint flange. The local **Y-axis** points along the length of the shaft towards the differential.
 > * **Brake Calipers (`brake_fl..rr`):** Place the pivot in the exact center of the wheel hub (matching the wheel dummy position).
 > * **Suspension Springs (`prush1..4`):** Place the pivot at the base of the spring cup. The local **Z-axis** must point straight upward along the compression travel.
-> * **Dump Bed (`samosval`):** Place the pivot at the rear hinge pins around which the bed pivots.
+> * **Dump Bed (`samosval`):** Place the pivot at the rear hinge pins around which the bed tilts.
 > * **Hydraulic Cylinders (`gidro1..3`):** Place the pivot of `gidro1` at its bottom chassis mount. Align its local **Z-axis** pointing up the cylinder bore towards the bed mount.
 > * **Crane Turntable (`osnova`):** Place the pivot in the exact rotational center of the turntable with local **Z-axis** pointing straight up.
 > * **Crane Boom (`strela1`):** Place the pivot at the boom base hinge with local **X-axis** serving as the elevation pitch axis.
@@ -132,7 +126,7 @@ chassis (Tractor)
 
 ## ⚙️ Configuration Files: `VEHSETS.DAT` & `CONTROL_KEYS.CFG`
 
-ModelExtras natively parses legacy Active Dashboard data files located in the `GTA San Andreas/DATA/` directory:
+ModelExtras parses legacy Active Dashboard data files located in `GTA San Andreas/DATA/`:
 
 ### 1. `DATA/VEHSETS.DAT`
 
@@ -159,7 +153,7 @@ Calibrates individual multipliers for every vehicle model ID. If a vehicle ID is
 
 ### 2. `DATA/CONTROL_KEYS.CFG`
 
-Assigns custom virtual-key codes (decimal or hex). ModelExtras checks this file on boot and allows full player customization.
+Assigns custom virtual-key codes (decimal or hex).
 
 ---
 
@@ -183,16 +177,3 @@ Assigns custom virtual-key codes (decimal or hex). ModelExtras checks this file 
 | **Transfer Case (RWD)** | Rear-Wheel Drive | **`=`** | `VK_OEM_PLUS` (187) |
 | **Transfer Case (FWD)** | Front-Wheel Drive | **`0`** | `0x30` (48) |
 | **Transfer Case (4WD Low)** | Crawler Gear (Speed <= 10 km/h) | **`9`** | `0x39` (57) |
-
----
-
-## ❓ Frequently Asked Questions (FAQ)
-
-### Q: Does this require `newOpcodes.cleo` or CLEO 4?
-**No.** All calculations are performed natively in compiled C++ within `ModelExtras.asi`. You can completely delete `newOpcodes.cleo` and any legacy Active Dashboard `.cs` files.
-
-### Q: Can this run together with VehFuncs?
-**Yes.** ModelExtras features are carefully namespaced and designed to coexist seamlessly with VehFuncs without component conflicts.
-
-### Q: How do I test these features right now?
-Download or compile the `ModelExtras.asi` binary from the [`feat/active-dashboard-replacement`](https://github.com/CanerKaraca23/ModelExtras/tree/feat/active-dashboard-replacement) branch and place it in your game directory or `scripts/` folder.
