@@ -31,3 +31,6 @@
 - [Bike Clutch](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Clutch-%28for-Bikes%29)
 - [Gear Switcher](https://github.com/user-grinch/ModelExtras/wiki/%5BDeprecated%5D-Gear-Switcher-%28for-Bikes%29)
 - [Handlebar & Steering Wheel](https://github.com/user-grinch/ModelExtras/wiki/Handlebar-&-Steering-Wheel)
+
+# Experimental
+- [Active Dashboard](https://github.com/user-grinch/ModelExtras/wiki/Active-Dashboard)
