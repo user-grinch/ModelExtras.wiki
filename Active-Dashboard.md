@@ -131,10 +131,10 @@ Calibrates individual multipliers for every vehicle model ID. If a vehicle ID is
 455   1.0    1.0     1.0  1.0     1.0     1.0  1.0   1.0    1.0    1.0        -0.5       1.0
 ```
 
-* **`Steer`**: Steering wheel rotation multiplier (default `1.0`).
+* **`Steer`**: Legacy column (Steering wheels are handled natively by VehFuncs `f_steer`).
 * **`Speedo`**: Speedometer sweep multiplier (default `1.0`).
 * **`RPM`**: Tachometer needle sweep multiplier (default `1.0`).
-* **`Wipers`**: Wiper sweep speed multiplier (default `1.0`).
+* **`Wipers`**: Legacy column (Windshield wipers are handled natively by VehFuncs `f_wiper`).
 * **`Tipper`**: Dump bed tilt speed (default `1.0`).
 * **`Oil`**: Oil pressure gauge responsiveness (default `1.0`).
 * **`Temp`**: Water temperature gauge multiplier (default `1.0`).
