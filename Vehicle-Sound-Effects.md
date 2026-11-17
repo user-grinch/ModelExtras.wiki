@@ -35,29 +35,29 @@ You can individually toggle, adjust volume, or configure which vehicle models re
 ```ini
 [SOUND]
 ; Master switch for all ModelExtras sound effects
-SoundEffects = True
+SoundEffects = 1
 SoundMult = 0.6
 
+; Play sound effects for AI traffic vehicles too
+NonPlayerVehicles = 1
+
 ; Air brake release sound for big vehicles
-GlobalAirbreakSound = True
+AirbreakSound = 1
 
 ; Engine start/stop audio
-GlobalEngineSound = True
+EngineSound = 1
 
 ; Turn signal tick on/off audio
-GlobalIndicatorSound = True
+IndicatorSound = 1
 
 ; Reverse backup beeper for big vehicles
-GlobalReverseSound = True
+ReverseSound = 1
 
-; Play sound effects for AI traffic vehicles too
-NonPlayerVehicles = True
-DoorChimeSound = True
-DoorChimeOnlySelected = True
-DoorChimeVolume = 0.7
-BrakePadSound = False
-BrakePadOnlySelected = True
-BrakePadVolume = 0.7
+; Door warning chime and brake pad squeak
+DoorChimeSound = 1
+DoorChimeOnlySelected = 1
+BrakePadSound = 0
+BrakePadOnlySelected = 1
 
 [TABLE]
 ; List of model IDs classified as big vehicles (Buses, Trucks, Heavy Machinery, Monster Trucks)

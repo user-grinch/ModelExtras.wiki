@@ -18,7 +18,7 @@ Every model with a siren **must** be configured with a JSONC manifest (JSON with
 - **L**: Toggles muted siren on/off.
 - **R**: Switch siren state forwards (accompanied by an authentic cabin switch click sound).
 - **Shift**+**R**: Switch siren state backwards.
-- **1 - 9**: Directly switch to the corresponding siren state number (if `SirenStateNumbers` is enabled).
+- **1 - 9**: Directly switch to the corresponding siren state number.
 - **Ctrl + 1 - 9**: Switch custom siren audio tone / sound effect on the fly.
 - **Shift**: Clear turn lights.
 

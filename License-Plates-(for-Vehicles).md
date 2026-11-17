@@ -68,4 +68,4 @@ You can tint the plate mesh material when vehicle lights are on or off via the v
 * **IVF-style materials:** Models using compatible plate material names can use ModelExtras plate rendering without changing their material setup.
 * **Dynamic Characters:** Renders sharp license plate characters using `plate_char` raster font texture.
 * **SA-MP Support:** Server-defined plate text is supported by SA-MP 0.3.7-R1, 0.3.7-R3/R3-1, 0.3.7-R5, and 0.3.DL-1. Other client versions are not confirmed by the current compatibility code.
-* **Realistic Ambience:** Ambient brightness levels can be fine-tuned via `[LIGHTS] MaterialAmbientMul` in `ModelExtras.ini`.
+* **Realistic Illumination:** Active and inactive night illumination colors can be fine-tuned per vehicle model via `"plate": { "material": { "color": ..., "color_off": ... } }` in its JSONC configuration.

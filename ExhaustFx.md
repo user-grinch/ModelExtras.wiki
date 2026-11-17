@@ -2,7 +2,7 @@
 
 # 💨 ExhaustFx & 🔥 Backfire (for Vehicles)
 
-The **ExhaustFx** and **Backfire** features bring high-performance vehicle exhausts to life in GTA San Andreas. They support multiple customizable exhaust pipes, realistic smoke particle emission, authentic Anti-Lag System (ALS), dynamic gear-shift flames, complete **Soundize API** integration, and high-performance NOS nitrous effects.
+The **ExhaustFx** and **Backfire** features bring high-performance vehicle exhausts to life in GTA San Andreas. They support multiple customizable exhaust pipes, realistic smoke particle emission, authentic Anti-Lag System (ALS), dynamic gear-shift flames, smart mod conflict resolution, and high-performance NOS nitrous effects.
 
 ---
 
@@ -66,18 +66,14 @@ ModelExtras v3.0 features a completely re-engineered, authentic automotive backf
 
 ### ⚙️ How It Works:
 
-#### 1. 🎵 Soundize API Integration
-ModelExtras directly hooks into the **Soundize** engine (`Soundize.asi` / `Soundize (Junior_Djjr).asi`) via its public C API:
-* **FMOD Engine Gear Shift Detection (`Ext_GetVehicleGear`):** Soundize shifts gears based on FMOD engine RPM and cuts the gas pedal. ModelExtras synchronizes precisely with these gear transitions, emitting immediate shift flame pops.
-* **Auto Vehicle Validation (`Ext_DoesVehicleSupportBackfire`):** If a Soundize vehicle soundbank explicitly defines backfire support, ModelExtras automatically enables backfire for that vehicle without requiring manual INI model ID entries.
-* **Smart Audio Overlap Protection:** If Soundize provides its own backfire audio for a vehicle, ModelExtras automatically mutes its internal `backfire.wav` to prevent duplicated audio.
-* **Soundize Throttle Lift ALS (`Ext_GetVehicleDoingBackfire`):** When Soundize triggers deceleration popping, ModelExtras spawns synchronized visual exhaust flame bursts on DFF exhaust points.
+#### 1. 🛡️ Smart Mod Conflict Resolution
+ModelExtras automatically detects if both **VehFuncs** (`VehFuncs.asi`) and **Soundize** (`Soundize (Junior_Djjr).asi`) are running alongside it. If both mods are detected, ModelExtras intelligently steps aside and disables its own backfire engine (`BackfireEffect`) to avoid audio/visual conflicts and prevent duplicate sound effects, letting VehFuncs and Soundize handle backfires seamlessly.
 
 #### 2. ⚡ Dual-Intensity Flame Dynamics (`FxSystem_c`)
-Unlike simple fixed particle spawns, ModelExtras runs independent dual low/high FX systems on each exhaust pipe:
-* **Normal Shifts (75% probability):** Soft crackling puffs with independent randomized sizes on each pipe (e.g. left pipe subtle `0.36`, right pipe medium `0.52`).
-* **Hard Shifts (25% probability):** A sudden high-intensity blast (`backfire_high`, rate mult `0.75 - 0.95`) on one pipe while the other pipe maintains subtle crackle.
-* **Custom Orientation:** Flames accurately respect the 3D pointing matrix of each `x_exhaust` dummy.
+Unlike simple fixed particle spawns, ModelExtras runs dynamic GTA particle systems (`gunflash`) scaled in real-time with variable emission rate multipliers:
+* **Normal Shifts / Decel (Low Intensity):** Subtle crackling pops with dynamic particle rate multiplier between `0.20` and `0.35`.
+* **Hard Shifts / Launch Limiter (High Intensity):** Sudden high-intensity blasts with rate multiplier between `0.70` and `0.90` and boosted 3D audio volume.
+* **Custom Orientation:** Flames accurately respect the 3D pointing matrix and position of each custom `x_exhaust` dummy or vanilla vehicle exhaust.
 
 #### 3. 🏁 Realistic ALS & Deceleration Pop & Bang Logic
 * **Full Throttle Lift-Off:** Decelerating after driving at high throttle (`throttle >= 0.99f` or `> 0.39f` under Nitrous Oxide) triggers multi-fire popping bursts (`BackFireMulti`) with authentic timing intervals.

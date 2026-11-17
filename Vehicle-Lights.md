@@ -41,7 +41,7 @@ Indicator lights dynamically activate when turning or changing lanes, ensuring t
 - 🏎️ **AutoIndicatorsOnSteer (INI Setting):** When enabled (`AutoIndicatorsOnSteer = 1` in `ModelExtras.ini`), turning the steering wheel or holding steering keys (`A` / `D` / Arrow keys) automatically engages the corresponding turn signal, and cancels it once the steering wheel straightens out.
 
 ### 🚗 Global Indicator Lights (Non-Adapted Vehicles)
-On stock vehicles that lack custom indicator dummies/materials, enabling `StandardLights_GlobalIndicatorLights = 1` under `[LIGHTS]` in `ModelExtras.ini` will automatically flash the vehicle's rear taillights as turn signals, complete with synchronized real-time dynamic point lights!
+On stock vehicles that lack custom indicator dummies/materials, enabling `GlobalIndicatorLights = 1` under `[LIGHTS]` in `ModelExtras.ini` will automatically flash the vehicle's rear taillights as turn signals, complete with synchronized real-time dynamic point lights!
 
 ### 💡 High Beams & Volumetric Light Beams (`HeadLightBeams`)
 - **Long Lights (High Beams):** Pressing **G** toggles high-beam headlights, amplifying headlight material intensity and extending dynamic point light range. High-beam toggle requires headlights to be active.
