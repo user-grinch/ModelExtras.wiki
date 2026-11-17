@@ -50,9 +50,8 @@ Include the `metadata` object in every complete, distributed vehicle configurati
   * Adjust and save `ModelExtras.ini` configuration options directly from within the game.
   *(Keys can be customized in `ModelExtras.ini` via `ImGuiKey = 0x5A` and `ImGuiKeyCombination = 0x11`).*
 
-### 6. Unlimited Model IDs & ModLoader Priority
-* **Limit Adjuster Support (FLA / OLA):** ModelExtras dynamically queries vehicle models and pools with zero hardcoded vehicle ID limits (no 400–611 restrictions). It seamlessly supports new added vehicles and custom vehicle IDs.
-* **ModLoader Integration (`ModLoaderData = 1`):** Per-vehicle data configurations (`.jsonc`, `.json`, `.eml`, `.ivfc`) can be placed directly alongside vehicle models inside any ModLoader folder. ModelExtras automatically scans and prioritizes them without needing to touch the main `ModelExtras/data/` folder.
+### 6. ModLoader Priority (`ModLoaderData = 1`)
+Per-vehicle data configurations (`.jsonc`, `.json`, `.eml`, `.ivfc`) can be placed directly alongside vehicle models inside any ModLoader folder. ModelExtras automatically scans and prioritizes them without needing to touch the main `ModelExtras/data/` folder.
 
 ---
 
