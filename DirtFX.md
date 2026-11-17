@@ -1,62 +1,63 @@
 # 🧼 DirtFX (Vehicle Dirt System)
 
-**DirtFX** brings dynamic vehicle weathering to GTA San Andreas by progressively blending clean materials with dirty variants as the vehicle's in-game dirt level increases. Dirt buildup occurs naturally through driving off-road, rainy weather, and everyday gameplay across 16 discrete stages (0 to 15).
+**DirtFX** brings dynamic vehicle weathering to GTA San Andreas by progressively applying mud, grime, and road dirt as vehicles are driven off-road, through rainy weather, or in regular gameplay across 16 dirt stages (from level 0 spotless clean to level 15 heavily caked in mud).
 
-There are two primary ways to utilize DirtFX on vehicle models:
-
----
-
-## 🔧 Method 1: Predefined Dirt Textures (`me_texdb.txd` & Engine)
-
-ModelExtras provides ready-to-use predefined dirt textures that require **no extra texture files in your vehicle's `.txd`**. Simply assign the texture name to the appropriate material in your 3D model (e.g. 3ds Max or ZModeler):
-
-### 🚗 Vehicle Body Grime:
-- **`vehiclegrunge256`** *(GTA SA Default)*: Vanilla 256x256 dirt texture, hooked directly from the game engine's internal array (`0xC02BD0`).
-- **`vehiclegrunge512`** *(HD Dirt)*: High-definition 512x512 grime texture pre-baked from ModelExtras' `me_texdb.txd`.
-- **`vehiclegrunge_iv`** *(IVF HD Dirt)*: Ultra high-definition 1024x1024 IVF-style grime texture pre-baked from ModelExtras' `me_texdb.txd`. *(Also supports the alias `vehicle_genericmud_truck`).*
-
-### 🛞 Tyres & Wheels:
-- **`tyrewall_dirt`**: Built-in tyre texture that automatically blends with `tyrewall_dirt_dt` from `me_texdb.txd` across 16 stages as the tyres get dirty.  
-  > 💡 *If your vehicle `.txd` provides its own custom companion texture (e.g. `tyrewall_dirt_dt`), ModelExtras will automatically prioritize your custom texture instead.*
+ModelExtras offers two ways to adapt vehicles for DirtFX:
 
 ---
 
-## 🎨 Method 2: Custom Texture Pairs (Clean + Dirt in Vehicle `.txd`)
+## 🔧 Method 1: Predefined Dirt Textures (No Extra Files Needed)
 
-ModelExtras allows any material on your vehicle (bodywork, windows, custom tyres, bumpers, or interior) to have custom dynamic dirt blending by providing companion textures directly inside your vehicle's `.txd`.
+If you just want your vehicle model to get dirty without adding any extra textures into your vehicle's `.txd`, simply assign one of the following predefined texture names to your material in your 3D modeling software (3ds Max, ZModeler, Blender):
+
+### 🚗 Vehicle Body & Windows:
+- **`vehiclegrunge256`**: Standard GTA San Andreas dirt texture.
+- **`vehiclegrunge512`**: High-definition 512x512 dirt texture with sharper grime details.
+- **`vehiclegrunge_iv`**: Ultra-high-definition 1024x1024 IVF-style mud and road grime overlay. *(The alias `vehicle_genericmud_truck` is also supported).*
+
+### 🛞 Tyres:
+- **`tyrewall_dirt`**: Built-in muddy tyre texture that automatically accumulates dirt as the vehicle drives.  
+  > 💡 *If you want custom tyre dirt, you can include your own `tyrewall_dirt_dt` in your vehicle's `.txd` and ModelExtras will automatically prioritize your custom texture.*
+
+---
+
+## 🎨 Method 2: Custom Dirt Textures (Clean + Dirt Pairs)
+
+For custom materials (bodywork, custom wheels, glass, interior, or bumpers), you can provide dedicated dirt companion textures directly inside your vehicle's `.txd`.
 
 ### 🏷️ Naming Convention & Suffixes
 
-1. Assign your standard clean texture to the material (e.g. `body`, `custom_wheel`, `windscreen`).
-2. Add a matching dirt companion texture into your vehicle `.txd` using one of the supported suffixes:
+1. Assign your standard clean texture to the material in your 3D model (e.g. `body`, `custom_wheel`, `windscreen`).
+2. Add a matching dirt companion texture into your vehicle's `.txd` using one of the supported suffixes:
 
-| Suffix | Type | Description | Example Clean | Example Dirt |
+| Suffix | Type | Best For | Example Clean | Example Dirt |
 |---|---|---|---|---|
-| `_d` | Alpha Overlay | IVF standard dirt mask. RGB defines dirt color; Alpha defines grime density. | `body` | `body_d` |
-| `_dirt` | Alpha Overlay | IVF standard dirt mask. Identical behavior to `_d`. | `wheel` | `wheel_dirt` |
-| `_dt` | Diffuse Replacement | BTLC style. A complete opaque dirty texture blended over the clean texture. | `tyrewall` | `tyrewall_dt` |
+| `_d` | Alpha Overlay | Body panels, glass, decals | `body` | `body_d` |
+| `_dirt` | Alpha Overlay | Body panels, glass, decals | `wheel` | `wheel_dirt` |
+| `_dt` | Diffuse Replacement | Tyres, mudflaps, rubber trims | `tyrewall` | `tyrewall_dt` |
 
-### 🔍 How Suffixes Differ
-- **Alpha Overlays (`_d`, `_dirt`):** Recommended for vehicle body panels, glass, and decals. The alpha channel determines where the dirt settles (e.g. concentrated around wheel wells and lower skirts). The vehicle's underlying paint color and specular reflections remain visible under the grime.
-- **Diffuse Replacements (`_dt`):** Ideal for tires, mudflaps, or materials where the entire surface is replaced by a dirty version at maximum dirt level.
-
----
-
-## 🏁 Paintjob & Remap Support (`_remap`)
-
-Vehicles with multiple liveries or paintjob textures are fully supported:
-
-- **Dedicated Dirt Textures:** If a paintjob has its own specific dirt texture (e.g. `body_remap1` and `body_remap1_d`), it will be used directly.
-- **Shared Base Dirt:** If a livery does not have a dedicated dirt texture, ModelExtras automatically detects the `_remap` tag and applies the base texture's dirt overlay (e.g. `body_remap1` automatically blends with `body_dirt` or `body_d`). This eliminates the need to duplicate dirt textures for every paintjob.
-- **GTA SA `#` Paintjobs:** Automatically resolves internal engine `#` paintjob texture identifiers (e.g. `#emap...` maps to `remap...`).
+### 🔍 Choosing the Right Suffix:
+- **Alpha Overlays (`_d` or `_dirt`):**  
+  The dirt texture acts as a mask over your clean texture. Dirt gathers according to the texture's alpha channel (transparency), while the vehicle's original paint color, reflections, and decals stay visible underneath. This is ideal for painted metal and windows.
+- **Diffuse Replacements (`_dt`):**  
+  The dirt texture is a full, opaque replacement that gradually fades in over the clean texture as the car gets dirtier. This is ideal for tyres and mudflaps where mud completely coats the surface.
 
 ---
 
-## ⚙️ Technical Details & Specifications
+## 🏁 Paintjobs & Liveries (`_remap`)
 
-- **16 Discrete Stages:** Blends textures across 16 levels matching GTA SA's `m_fDirtLevel` (0 = spotless, 15 = fully covered).
-- **Zero Overhead at Level 0:** Clean vehicles use their original textures directly with zero additional memory allocation or shader passes.
-- **DirectX 9 Hardware Shader Blending:** Custom texture pairs are blended using an optimized hardware pixel shader (`ps_2_0`) into an off-screen camera texture only when the vehicle's integer dirt level changes.
-- **Resolution & Aspect Ratios:** Clean and dirt textures can have different resolutions. The target texture automatically scales to the highest resolution (power-of-two clamped between 256x256 and 2048x2048) using linear filtering.
-- **Format Compatibility:** Supports DXT1, DXT3, DXT5, and uncompressed 32-bit texture formats.
-- **Deferred Pipeline Safety:** Stateblocks and render targets are captured and restored explicitly, ensuring zero visual artifacts or depth conflicts when running with Proper Shaders, SkyGFX, or ENBSeries.
+Vehicles with paintjobs or liveries are fully supported without duplicating texture files:
+
+- **Automatic Shared Dirt:** If your vehicle has liveries using the `_remap` tag (e.g. `body_remap1`, `body_remap2`), ModelExtras automatically applies the base dirt texture (`body_d` or `body_dirt`) to all liveries. You don't need to create separate dirt textures for every single livery.
+- **Custom Livery Dirt:** If a specific paintjob requires its own unique dirt pattern (e.g. mud splatters matching a specific rally sponsor layout), simply add `body_remap1_d` to the `.txd` and ModelExtras will use it instead.
+
+---
+
+## 📦 Texture Formats & Modder Guidelines
+
+- **Compression (D3D / TXD):**
+  - **DXT1:** Recommended for opaque textures like `_dt` diffuse tyre replacements.
+  - **DXT5:** Recommended for `_d` and `_dirt` alpha overlays to ensure smooth, high-quality gradient transitions on dirt edges.
+- **Resolutions:** Clean textures and dirt textures do not need to be the same size. For instance, a 1024x1024 body texture can easily use a 512x512 dirt mask, or vice versa.
+- **Performance:** When a vehicle is completely clean (level 0), DirtFX uses the original clean textures directly with zero blending overhead.
+- **Compatibility:** DirtFX is fully compatible with graphics enhancements including SkyGFX, Proper Shaders, and ENBSeries.
