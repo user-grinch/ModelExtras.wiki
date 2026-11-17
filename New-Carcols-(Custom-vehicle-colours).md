@@ -1,61 +1,67 @@
-﻿## 🎨 Material Colors (3D Model Setup)
+﻿# 🎨 Custom Vehicle Colors (Carcols)
 
-To assign which parts of your vehicle receive custom colors, assign the following RGB material colors in your 3D modeling program (3ds Max, ZModeler, Blender):
-
-| Color Slot | Material RGB Color | Description |
-| :--- | :--- | :--- |
-| **Primary (Color 1)** | `RGB(60, 255, 0)` | Main bodywork / chassis paint |
-| **Secondary (Color 2)** | `RGB(255, 0, 175)` | Secondary accents, roof, bumpers, stripes |
-| **Tertiary (Color 3)** | `RGB(0, 255, 255)` | Interior trim, stitching, or third paint layer |
-| **Quaternary (Color 4)** | `RGB(255, 0, 255)` | Wheel rims, brake calipers, or detail highlights |
+ModelExtras enhances vehicle painting in GTA San Andreas by supporting up to **4 distinct color slots** (Primary, Secondary, Tertiary, Quaternary) using 24-bit TrueColor RGB palettes.
 
 ---
 
-# 🧾 Configuration 
+## 🎨 3D Model Material Setup
 
-Use a **JSONC file** (JSON with Comments) to configure the new custom vehicle colors.
+Assign the following RGB material colors in your 3D modeling program (3ds Max, ZModeler, Blender) to define which parts of the vehicle receive each color slot:
 
-### 📂 **File Location & Structure**
-📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
+| Color Slot | Material RGB Color | Macro Name | Description |
+| :--- | :--- | :--- | :--- |
+| **Primary (Color 1)** | `RGB(60, 255, 0)` | `VEHCOL_PRIMARY` | Main bodywork and chassis paint |
+| **Secondary (Color 2)** | `RGB(255, 0, 175)` | `VEHCOL_SECONDARY` | Roof, bumpers, body stripes, or two-tone accents |
+| **Tertiary (Color 3)** | `RGB(0, 255, 255)` | `VEHCOL_TERTIARY` | Interior upholstery, dashboard trim, stitching |
+| **Quaternary (Color 4)** | `RGB(255, 0, 255)` | `VEHCOL_QUATARNARY` | Wheel rims, brake calipers, roll cages, or highlights |
 
-Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
-<br/>
-**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+> [!TIP]
+> **Vanilla `carcols.dat` Fallback:** You do not need to create a custom `.jsonc` palette. If a vehicle has these material colors assigned but lacks a custom `"carcols"` JSONC block, ModelExtras automatically maps the slots to standard GTA SA `carcols.dat` color entries!
 
-### ⚠️​ **Attention:**
-**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
+---
 
-➡️​ A JSONC file contains the following fields:
+## ⚙️ Custom Palette Configuration (JSONC)
 
-- `"carcols"` – The main object.
-  - `"colors"` – A list of RGB color values.
-  - `"variations"` – A list of color combinations using indices from the color list.
-
-## Example
+To define a custom 24-bit TrueColor palette and color combinations, add a `"carcols"` block in your vehicle's `.jsonc` file (in `ModelExtras/data/` or any ModLoader folder):
 
 ```jsonc
 {
   "carcols": {
     "colors": [
-      { "red": 255, "green": 0, "blue": 0 },     // Index 0
-      { "red": 0, "green": 255, "blue": 0 },     // Index 1
-      { "red": 0, "green": 0, "blue": 255 }      // Index 2
+      { "red": 215, "green": 25, "blue": 25 },    // Index 0: Racing Red
+      { "red": 20, "green": 20, "blue": 20 },      // Index 1: Gloss Black
+      { "red": 240, "green": 240, "blue": 240 },  // Index 2: Alpine White
+      { "red": 25, "green": 85, "blue": 185 }     // Index 3: Deep Blue
     ],
     "variations": [
-      { "primary": 0, "secondary": 0, "tertiary": 0, "quaternary": 0 },
-      { "primary": 1, "secondary": 0, "tertiary": 0, "quaternary": 0 },
-      { "primary": 2, "secondary": 0, "tertiary": 0, "quaternary": 0 },
-      { "primary": 2, "secondary": 0, "tertiary": 0, "quaternary": 0 },
-      { "primary": 1, "secondary": 0, "tertiary": 0, "quaternary": 0 },
-      { "primary": 2, "secondary": 0, "tertiary": 0, "quaternary": 0 },
-      { "primary": 0, "secondary": 0, "tertiary": 0, "quaternary": 0 },
-      { "primary": 1, "secondary": 0, "tertiary": 0, "quaternary": 0 }
+      // Variation 1: Red body, black roof & interior, white wheels
+      { "primary": 0, "secondary": 1, "tertiary": 1, "quaternary": 2 },
+
+      // Variation 2: Deep blue body, white roof, black interior & wheels
+      { "primary": 3, "secondary": 2, "tertiary": 1, "quaternary": 1 },
+
+      // Variation 3: Full monochrome stealth black
+      { "primary": 1, "secondary": 1, "tertiary": 1, "quaternary": 1 }
     ]
   }
 }
 ```
 
+- **`colors`**: A list of 24-bit RGB colors available for this vehicle model.
+- **`variations`**: Color presets applied when the vehicle spawns or gets resprayed at Pay 'n' Spray. Each field references a `0`-based index from the `colors` list above.
+
 ---
 
-## 🌐 Multiplayer / SA-MP Compatibility Notice
-When a supported **SA-MP (San Andreas Multiplayer)** client is detected, ModelExtras does not register the custom carcols feature, avoiding conflicts with multiplayer vehicle color tables.
+## 🌐 Multiplayer / SA-MP Compatibility
+When a supported **SA-MP (San Andreas Multiplayer)** client is detected, ModelExtras automatically disables custom carcols overriding to prevent synchronization issues with multiplayer net-engine vehicle color tables.
+
+---
+
+## 🛠️ INI Configuration (`ModelExtras.ini`)
+
+You can toggle the custom carcols feature under `[FEATURES]` in `ModelExtras.ini`:
+
+```ini
+[FEATURES]
+Carcols = 1       # Custom carcols loader (automatically disabled in SA-MP)
+```
