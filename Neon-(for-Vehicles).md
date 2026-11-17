@@ -1,10 +1,10 @@
-# Neon (for Vehicles)
+# 💡 Neon (Underglow for Vehicles)
 
 Adds an underglow neon light beneath vehicles. It automatically scales to the vehicle's width and length, requiring no 3D model (DFF) or texture (TXD) editing.
 
 ---
 
-## Features
+## 🚀 Key Features
 
 * **No Model Editing:** Automatically sizes the neon pool to fit the vehicle's collision bounds.
 * **Color Modes:** Supports vehicle paint colors (`"vehicle"`, `"primary"`, `"secondary"`, etc.), full rainbow cycling (`"rainbow"`), or custom hex/RGB colors.
@@ -14,9 +14,9 @@ Adds an underglow neon light beneath vehicles. It automatically scales to the ve
 
 ---
 
-## Configuration
+## ⚙️ JSONC Configuration
 
-### Shorthand (Quick Setup)
+### 1. Shorthand (Quick Setup)
 
 ```jsonc
 {
@@ -55,7 +55,7 @@ Adds an underglow neon light beneath vehicles. It automatically scales to the ve
 
 ---
 
-### Full Configuration
+### 2. Full Object Configuration
 
 ```jsonc
 {
@@ -75,7 +75,7 @@ Adds an underglow neon light beneath vehicles. It automatically scales to the ve
 
 ---
 
-### Custom Dimensions & Offset
+### 3. Custom Dimensions & Offset
 
 You can scale the width ($X$) and length ($Y$) independently, or adjust the center position:
 
@@ -97,7 +97,7 @@ You can scale the width ($X$) and length ($Y$) independently, or adjust the cent
 
 ---
 
-## Color Modes
+## 🎨 Color Modes
 
 | Mode / Value | Description |
 | :--- | :--- |
@@ -113,7 +113,7 @@ You can scale the width ($X$) and length ($Y$) independently, or adjust the cent
 
 ---
 
-## Behavior
+## ⚡ Behavior & Activation
 
 * **Activation:**
   * By default (`"requires_lights": true`), neon illuminates when vehicle headlights are on.
