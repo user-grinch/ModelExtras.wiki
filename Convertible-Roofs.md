@@ -1,44 +1,47 @@
-**Available from ModelExtras v2.1+**
+# 🏎️ Convertible Roof Animation
 
-## 🏎️ Convertible Roof Animation
+**ConvertibleRoof** introduces support for animated convertible rooftops, allowing multiple roof panels and rear deck lids to rotate smoothly during open/close transitions.
 
-RoofFx introduces support for animated convertible roofs, allowing multiple roof panels to rotate smoothly during open/close transitions. Perfect for showcasing realistic convertible mechanics in your vehicle models.
+---
 
 ## 🎮 Key Controls & Gameplay
-- 🚗 **T** (`RoofToggleKey`): Manually toggle open/close roof animation.
-- 🌧️ **Automatic Rain Detection:** Vehicle roofs will automatically close when it starts raining (`RAINY` weather) to protect the interior.
+- 🚗 **T** (`RoofToggleKey`): Manually toggle open/close roof animation for the player vehicle.
+- 🌧️ **Automatic Weather Reaction:** In dry weather, convertibles spawn with the roof open by default. When it begins to rain (`RAINY` weather or wet roads), roofs automatically close to protect the interior.
 
 ---
 
 ## 🔧 Dummy Naming Convention  
-To define convertible roof components, name your dummies using the following format:
 
-```
+To define convertible roof components in your vehicle model:
+
+### Roof Panels
+```plaintext
 x_convertible_roof, x_convertible_roof2, x_convertible_roof3, ...
 ```
 
-Also optional boot dummies (trucks that hide the roofs) can be added
+### Trunk / Boot Covers (Deck Lids)
+Optional boot dummies that open to conceal or deploy the folding roof panels:
+```plaintext
+x_convertible_boot, x_convertible_boot2, ...
 ```
-x_convertible_boot, x_convertible_boot2, x_convertible_boot3, ...
-```
 
+---
 
-## 🛠️ Use a **JSONC file** (JSON with Comments) to configure the Convertible Roofs.
+## 🔄 3-Phase Animation Sequence
 
-### 📂 **File Location & Structure**
-📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
+When both boot and roof dummies are present, ModelExtras executes an intelligent sequential transition:
 
-Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
-<br/>
-**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+1. **Phase 1 (Opening Boots):** The rear boot / deck lid (`x_convertible_boot`) rotates open to clear clearance space.
+2. **Phase 2 (Moving Roof):** Once the boot is fully opened, the roof panels (`x_convertible_roof`) smoothly fold back into the compartment (or deploy forward over the cabin).
+3. **Phase 3 (Closing Boots):** Once the roof finishes moving, the boot lid rotates closed again.
 
-### ⚠️​ **Attention:**
-**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
+---
 
-➡️​ **Configuration Example**  
-Customize each roof element with rotation and speed parameters using the following JSON structure:
+## 🛠️ JSONC Configuration (`roofs`)
 
-```json
+Customize each element's rotation angle and speed inside your vehicle's JSONC configuration file under the `"roofs"` block:
+
+```jsonc
 "roofs": {
   "x_convertible_boot": {
     "rotation": 60,
@@ -60,22 +63,5 @@ Customize each roof element with rotation and speed parameters using the followi
 ```
 
 ### 🎨 Parameters Explained  
-- **rotation**: Angle (in degrees) the dummy will rotate (in X axis) during the roof animation  
-- **speed**: Rate of rotation (higher values = faster animation)
-
----
-
-## ⚙️ INI Configuration (`ModelExtras.ini`)
-
-```ini
-[FEATURES]
-; Enable animated vehicle rooftops
-ConvertibleRoof = True
-
-[KEYS]
-; Default key is T (0x54)
-RoofToggleKey = 0x54
-```
-
-### 🚘 Example Vehicle  
-See a working example: 🔗 [Convertible Roof Demo Vehicle](https://github.com/user-grinch/ModelExtras/tree/examples/vehicles/convertible_roofs)
+- **`rotation`**: Angle in degrees the dummy rotates along the **X-axis** (pitch) during the animation.
+- **`speed`**: Rate of rotation speed multiplier (default: `1.5`, higher values = faster animation).
