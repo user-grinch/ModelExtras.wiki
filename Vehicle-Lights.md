@@ -309,7 +309,7 @@ Color preset with easily accessible settings. Works only for Headlights.
 - `led`: Bluish light, simulating modern 6000K LED or xenon lights.
 
 *📍 Note: The bulb preset changes the color of the corona, shadow and point light*<br/>
-*📍 Note²: If a color setting is applied to the **🌟​ Corona** or **⚫ Shadow**, the bulb preset will stop working and will be overwritten.*
+*📍 Note²: If a color setting is applied to the **"🌟​ Corona"** or **"⚫ Shadow"**, the bulb preset will stop working and will be overwritten.*
 
 ---
 
@@ -395,7 +395,7 @@ Supported formats:
 ## 🧿​ Pointlight 
 Configures the settings for deferred point light projection onto the ground via the Proper Shaders mod. 
 
-*📍 Note: Colors modified by the "color" parameter in "corona" also affect the color of the point light.*
+*📍 Note: Colors modified by the "color" parameter in **"🌟​ Corona"** also affect the color of the point light.*
 
 ### 🔌 Enabled
 Determines whether the point light will be active or not. `True` for ON and `False` for OFF.
