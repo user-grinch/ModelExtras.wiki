@@ -16,8 +16,7 @@ For this method, simply **use any of the following predefined textures** in your
 ### 🚗 For Vehicle Body Grime:
 - `vehiclegrunge_iv` (IVF HD dirt)
 - `vehiclegrunge256` (GTA SA default)
-- `vehiclegrunge512` (512x512 HD dirt)
-- `vehicle_genericmud_truck` (Heavy mud / offroad)
+- `vehiclegrunge512` (HD dirt)
 
 These supported texture names are automatically replaced or blended depending on the vehicle’s dirt level. No extra setup is needed — just assign them like normal materials in your model.
 
@@ -42,7 +41,7 @@ This powerful method allows **any texture** on your vehicle to support dynamic d
 
 > 🧪 **Example**:  
 > - `door_diffuse` (clean)  
-> - `door_diffuse_d` / `door_diffuse_dt` (dirty variant)  
+> - `door_diffuse_d` / `door_diffuse_dt` / `door_diffuse__dirt` (dirty variant)  
 > As the dirt level increases, the clean texture gradually mixes with its dirt counterpart for a realistic effect.
 
 ### 📝 Requirements:
