@@ -62,7 +62,7 @@ Fog lights improve visibility in foggy or low-light conditions by illuminating t
 - **Weather-Reactive:** When foggy weather occurs in San Andreas, fog lights automatically illuminate.
 - **FoglightTiedToHeadlight (INI Setting):** When enabled (`FoglightTiedToHeadlight = 1` in `ModelExtras.ini`), fog lights will only turn on if main headlights are active. Set to `0` for completely independent toggle.
 
-*Note: FogLights don't cast shadows by default. Specify `size` in JSONC or `_prm` to enable ground shadows.*
+*📌 Note: FogLights don't cast shadows by default. Specify `size` in JSONC or `_prm` to enable ground shadows.*
 
 ### 🔙 Reverse Lights
 Reverse lights activate dynamically when the vehicle shifts into reverse gear, illuminating the ground and area behind the vehicle with white light and signaling reversing maneuvers.
@@ -116,7 +116,7 @@ They turn on according to the times indicated by their respective dummies, worki
 - **🔹 light_night**: will remain on during the night and will be off during the day.
 - **🔸 light_allday**: will always be on, regardless of the time.
 
-*Note: Night materials are off during daytime & day materials are off during night time.*
+*📌 Note: Night materials are off during daytime & day materials are off during night time.*
 
 ---
 
@@ -126,14 +126,14 @@ They turn on according to the times indicated by their respective dummies, worki
 - **⚪ headlights / headlights2** → Left Headlight `Material Color: 255 175 0`
 - **⚪ headlights / headlights2** → Right Headlight `Material Color: 0 255 200`
 
-*Note: You only need to add one **headlights** or **headlights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
-*Note²: Pressing **G** (LongLightKey) toggles high beam mode, boosting headlight material brightness and casting extended pointlights.*
+*📌 Note: You only need to add one **headlights** or **headlights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
+*📌 Note²: Pressing **G** (LongLightKey) toggles high beam mode, boosting headlight material brightness and casting extended pointlights.*
 
 ### 🛑 Taillights
 - **🔴 taillights / taillights2** → Left Taillight `Material Color: 185 255 0`
 - **🔴 taillights / taillights2** → Right Taillight `Material Color: 255 60 0`
 
-*Note: You only need to add one **taillights** or **taillights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
+*📌 Note: You only need to add one **taillights** or **taillights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
 
 ### 🚥 Turn Signals
 - **🔸 indicator_lf / turnl_lf** → Left Front Indicator `Material Color: 183 255 0`
@@ -167,8 +167,8 @@ They turn on according to the times indicated by their respective dummies, worki
 - **🔴 nabrakelight_l** → Left Brake Light `Material Color: 255 200 5`
 - **🔴 nabrakelight_r** → Right Brake Light `Material Color: 255 200 6`
 
-### 🧿​ Spotlights
-- **🔦 spotlight_light`X`** → `X` can be any number, allowing for multiple spotlights. `Material Color: 255 200 7` 
+### 🔦​ Spotlights
+- **⚪​ spotlight_light`X`** → `X` can be any number, allowing for multiple spotlights. `Material Color: 255 200 7` 
 - **⭯ spotlight_dummy** → Object rotated from its pivot along with the spotlight beam.
 
 ### 🚨 Strobe Lights
@@ -270,8 +270,14 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
            "size": 1.1,
            "texture": "headlight_short",
            "offset": { "x": 0.0, "y": 0.5 } // 2D ground shadow offset (supports number, object {x, y}, or array [x, y])
+       },
+       "pointlight": {
+           "distance": -0.422,
+           "enabled": true,
+           "intensity": 0.811,
+           "size": 0.28
        }
-     }
+    }
   }
 }
 ```
@@ -319,13 +325,13 @@ Defines the tint applied to the 3D mesh material when the light is turned OFF:
 
 ---
 
-## 💡 Corona 
+## 🌟​ Corona 
 Define the corona brightness settings:
 
 ### 🎨 Color 
 Defines corona color. `red`, `green`, `blue`, `alpha` (`0–255`).
 
-### 🔆 Size
+### 📏​ Size
 Defines the size scale of the light corona (e.g. `0.2`, `0.35`, `0.5`).
 
 ### 🔃 Type
@@ -339,7 +345,7 @@ Sets the corona viewing direction:
 ## ⚫ Shadow 
 Defines the settings for the ground light shadow projection.
 <br/>
-📌 **Detail:** Shadows for secondary dummies `taillights2` and `headlights2` are disabled by default. Putting a `"shadow"` section inside their JSONC entry will force enable it.
+*📌 Note: Shadows for secondary dummies `taillights2` and `headlights2` are disabled by default. Putting a `"shadow"` section inside their JSONC entry will force enable it.*
 
 ### 🎨 Color 
 Defines shadow color. If omitted, inherits the corona color.
@@ -374,7 +380,21 @@ Supported formats:
 
 ---
 
-## 💡 Corona 
-Configures the settings for deferred light projection onto the ground via the Proper Shaders mod. 
+## 🧿​ Pointlight 
+Configures the settings for deferred point light projection onto the ground via the Proper Shaders mod. 
 
-*Note: Colors modified by the "color" parameter in "corona" also affect the color of the point light.*
+*📌 Note: Colors modified by the "color" parameter in "corona" also affect the color of the point light.*
+
+### 🔌 Enabled
+Determines whether the point light will be active or not. `True` for ON and `False` for OFF.
+
+### 📐 Distance
+Defines the distance of the point light in relation to the vehicle (e.g. `0.8`, `-1.0`, `1.422`).
+
+### ♨️​ Intensity
+Determines the intensity of the deferred point light. Decimal values ​​from 0 to 1 are acceptable (e.g. `0.8`, `5`, `0.42`).
+
+### 📏 Size
+Defines the size scale of the deferred point light (e.g. `0.28`, `1.0`, `1.5`).
+
+---
