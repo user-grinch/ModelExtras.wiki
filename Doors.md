@@ -17,8 +17,8 @@ Sliding doors move linearly parallel to the vehicle body. Ideal for minivans, de
 - **`x_sd_lr`** – Left rear sliding door (`DOOR_REAR_LEFT`)
 - **`x_sd_rr`** – Right rear sliding door (`DOOR_REAR_RIGHT`)
 
-#### 🔄 Legacy / External Mod Compatibility:
-ModelExtras also natively recognizes standard van and minibus prefixes from IVF, Active Dashboard, and VehFuncs:
+#### 🔄 Active Dashboard (AD) Compatibility:
+ModelExtras also natively recognizes standard van and minibus prefixes from Active Dashboard:
 - **`dvan_l`** / **`dvan_r`** – Van sliding door left / right
 - **`dmbus_l`** / **`dmbus_r`** – Minibus sliding door left / right
 
@@ -58,8 +58,6 @@ You can customize movement multipliers and pop-out offsets inside your vehicle's
 📌 **Path:** `ModelExtras/data/<model_name>.jsonc` or inside any ModLoader folder: `modloader/<AnyFolder>/<model_name>.jsonc`  
 *(Always use model names instead of model IDs, e.g. `burrito.jsonc` or `infernus.jsonc`, to prevent ID conflicts with added vehicles).*
 
-> ⚠️ **Note:** Every configuration file requires a metadata block before feature settings. See [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata).
-
 ### ⚙️ Parameters Explained
 
 - **`movmul`** *(Sliding Doors: `x_sd_*`, `dvan_*`, `dmbus_*`)*: Multiplier for sliding distance along the Y-axis (default: `1.0`). Use negative values (e.g. `-1.0`) to invert the slide direction.
@@ -72,19 +70,13 @@ You can customize movement multipliers and pop-out offsets inside your vehicle's
 
 ```jsonc
 {
-  "$schema": "https://raw.githubusercontent.com/user-grinch/ModelExtras/main/schema.json",
-  "metadata": {
-    "author": "ModelerName",
-    "version": "1.0",
-    "description": "Custom Sliding & Scissor Doors Setup"
-  },
   "doors": {
-    // Sliding rear van door (backward slide with 0.15 outward pop-out)
+    // Sliding rear van door (backward slide with outward pop-out)
     "x_sd_lr": {
       "movmul": 1.0,
       "popout": 0.15
     },
-    // Front scissor door: wider 110-degree vertical swing
+    // Front scissor door (wider swing angle)
     "x_rd_lf": {
       "mul": 1.22,
       "popout": 0.0
@@ -93,7 +85,7 @@ You can customize movement multipliers and pop-out offsets inside your vehicle's
       "mul": 1.22,
       "popout": 0.0
     },
-    // Reverse-opening clamshell hood: inverted rotation angle
+    // Reverse-opening clamshell hood (inverted rotation angle)
     "x_rd_bonnet": {
       "mul": -1.0,
       "popout": 0.05
