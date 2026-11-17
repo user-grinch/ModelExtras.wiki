@@ -39,10 +39,14 @@ Sweeps according to instantaneous vehicle speed.
 - **`maxrotation`**: Maximum sweep angle in degrees at full scale (default: `260.0`).
 - **`kph`**: Set to `true` for metric km/h dials (default: `true`), or `false` for imperial mph dials.
 
+![Speed Gauge](https://i.ibb.co/wJz3wJ7/speedometer.png)
+
 ### 2️⃣ Tachometer (`x_rpm`, `fc_rpm`, `tahook`)
 Sweeps according to simulated engine RPM. Automatically idles smoothly at engine start and sweeps up to the configured redline.
 - **`maxrpm`**: Maximum engine RPM on the tachometer dial (default: `8000.0`).
 - **`maxrotation`**: Maximum sweep angle in degrees at redline (default: `260.0`).
+
+![RPM Gauge](https://i.ibb.co/4gygx0D/68747470733a2f2f692e6962622e636f2f774a7a33774a372f73706565646f6d657465722e706e67.png)
 
 ### 3️⃣ Turbo Boost Gauge (`x_tm`)
 Simulates turbo boost pressure based on engine acceleration deltas.
@@ -96,6 +100,9 @@ x_odometer
  └── cylinder_1    <-- 1s digit
 ```
 
+**Visual References:**  
+<img src="https://i.imgur.com/GuJvtbe.png" width="240" /> <img src="https://i.imgur.com/yB11iSq.png" width="240" /> <img src="https://i.imgur.com/QD7Sidz.png" width="240" />
+
 ---
 
 ### 7️⃣ Digital Clock (`x_dclock`)
@@ -110,6 +117,8 @@ Displays in-game hours and minutes synchronized with GTA San Andreas' clock (`CC
    - **`digit3`**: Minute tens position
    - **`digit4`**: Minute units position
 4. At game load, ModelExtras clones the digit meshes into their respective positions and hides/shows them dynamically.
+
+<img width="317" height="406" alt="Digital Clock Hierarchy" src="https://github.com/user-attachments/assets/50a07d6f-7114-441b-81f2-2455b2a46844" />
 
 ---
 
