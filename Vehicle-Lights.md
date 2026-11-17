@@ -126,7 +126,7 @@ They turn on according to the times indicated by their respective dummies, worki
 - **⚪ headlights / headlights2** → Left Headlight `Material Color: 255 175 0`
 - **⚪ headlights / headlights2** → Right Headlight `Material Color: 0 255 200`
 
-*📌 Note: You only need to add one **headlights** or **headlights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
+*📌 Note: You only need to add one **headlights** or **headlights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*<br/>
 *📌 Note²: Pressing **G** (LongLightKey) toggles high beam mode, boosting headlight material brightness and casting extended pointlights.*
 
 ### 🛑 Taillights
