@@ -6,7 +6,7 @@
 
 ## 🎮 Key Controls & Gameplay
 - 🚗 **T** (`RoofToggleKey`): Manually toggle open/close roof animation for the player vehicle.
-- 🌧️ **Automatic Weather Reaction:** In dry weather, convertibles spawn with the roof open by default. When it begins to rain (`RAINY` weather or wet roads), roofs automatically close to protect the interior.
+- 🌧️ **Automatic Weather Reaction:** In dry weather, convertibles randomly spawn with the roof either open or closed (50% chance). When it begins to rain (`RAINY` weather or wet roads), roofs automatically close to protect the interior.
 
 ---
 
