@@ -39,10 +39,10 @@ This powerful method allows **any texture** on your vehicle to support dynamic d
 3. DirtFX will automatically detect the dirt variant and smoothly blend between the clean and dirty textures across 16 dirt stages as the vehicle drives.
 4. Vehicles with custom paintjobs / remap textures (e.g., `remap_body` + `remap_body_d`) are fully supported!
 
-> 🧪 **Example**:  
-> - `door_diffuse` (clean)  
-> - `door_diffuse_d` / `door_diffuse_dt` / `door_diffuse__dirt` (dirty variant)  
-> As the dirt level increases, the clean texture gradually mixes with its dirt counterpart for a realistic effect.
+**🧪 Example**:  
+   - `door_diffuse` (clean)  
+   - `door_diffuse_d` / `door_diffuse_dt` / `door_diffuse__dirt` (dirty variant)  
+As the dirt level increases, the clean texture gradually mixes with its dirt counterpart for a realistic effect.
 
 ### 📝 Requirements:
 - Both the **clean** and **dirt** textures must be present in the vehicle `.txd` file.
