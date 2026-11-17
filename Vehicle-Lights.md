@@ -302,7 +302,7 @@ Defines the delay time for a strobe dummy in milliseconds (e.g. `100`, `250`, `5
 ---
 
 ## 🏮​ Bulb Preset (`bulb`)
-Color preset with easily accessible settings. Works only for `Headlights` and `Fog Lights`.
+Color preset with easily accessible settings. Works only for `Headlights`, `Fog Lights` and `High Beams`.
 
 - `default`: Default configuration.
 - `halogen`: Yellowish light, simulating old halogen bulbs.
