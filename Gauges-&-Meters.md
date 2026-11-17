@@ -85,7 +85,8 @@ A classic rolling drum odometer that accurately tracks distance driven up to 999
 
 **Setup:**
 1. Create a parent dummy named `x_odometer`.
-2. Add **exactly 6 cylinder objects** as children (from left to right: 100,000s down to single units).  
+2. Add **exactly 6 cylinder objects** as children (from left to right: 100,000s down to single units).
+
    > ⚠️ **Note:** The odometer requires at least 6 child cylinders to initialize; if fewer than 6 cylinders are present, the odometer will be ignored by the engine.
 3. Each cylinder must have **10 faces** mapped with digits `0` through `9`.
 4. ModelExtras automatically rotates each cylinder around its **local X-axis by 36° per digit increment**.
