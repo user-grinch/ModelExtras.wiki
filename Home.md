@@ -20,8 +20,11 @@ To use ModelExtras features, models must have the appropriate dummy nodes and ma
 The RenderWare engine limits node/frame names to **23 characters**. Ensure custom dummy names stay within this limit to avoid crashes.
 
 ### 3. JSONC Configuration
-Vehicle settings can be configured using `.jsonc` files located in `ModelExtras/data/` or directly inside any ModLoader folder. See [Metadata](https://github.com/user-grinch/ModelExtras/wiki/Metadata) for the file structure and schema guide.
+Vehicle settings can be configured using `.jsonc` files. See [Metadata](https://github.com/user-grinch/ModelExtras/wiki/Metadata) for the file structure and schema guide.
 
-### 4. In-Game Controls
+### 4. ModLoader Support
+Vehicle `.jsonc` configuration files can be placed directly alongside your vehicle models inside any ModLoader folder. ModelExtras automatically scans and prioritizes them without needing to touch the main `ModelExtras/data/` folder.
+
+### 5. In-Game Controls
 * **`MERELOAD` Cheat:** Type `MERELOAD` in-game to reload configs and vehicle data without restarting.
 * **`Ctrl + Z` (ImGui Studio):** Press `Ctrl + Z` in-game to open the Studio overlay to inspect vehicle hierarchies and tweak settings live.
