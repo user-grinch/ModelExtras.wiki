@@ -1,220 +1,156 @@
-# 🚗 General Instructions for All Gauges & Meters
+# 🎛️ Gauges & Meters (Dashboard Instruments)
 
-✨ You can add **as many gauges/meters as you want**.
+ModelExtras brings vehicle dashboards to life with support for animated analog needle gauges, mechanical rolling odometers, discrete gear indicators, and digital clocks.
 
-### ⚙️ Analog Gauges
-
-* Place the node at the **pivot point** where the needle should rotate.
-* Make sure the **pivot is at the needle base**, so rotation sweeps correctly from Empty → Full.
-* Align the needle in 3D space so it **points at 0 value initially**.
-* Scale the needle to match your dashboard: adjust **length & thickness**.
-* Multiple needles? Add numbers: `x_gauge_fixed1`, `x_gauge_fixed2`, …
-* Each needle needs its **own pivot node**.
-
-### 💻 Digital Meters
-
-* Create a **parent node** with **child nodes representing digits or states**.
-* Position & scale digits so they fit perfectly on your display.
-* Name children sequentially: `0, 1, 2…` and assign textures/materials.
-
-## 📄 Use a​ **JSONC file** (JSON with Comments) to configure the Gauges & Meters
-
-### 📂 **File Location & Structure**
-📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
-
-Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
-<br/>
-**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
-
-### ⚠️​ **Attention:**
-**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
-
-## 🔧 Adapting Gauges to Your Model:
-
-* Match **dashboard layout**: pivot points, rotation angles, needle/digit positions.
-* Check **rotation direction**: clockwise or counter-clockwise.
-* Keep **naming consistent** if you have multiple gauges.
-* **Test in-game** to ensure proper sweep & alignment.
-
-### 🔄 VehFuncs & Custom Modder Compatibility Aliases
-ModelExtras supports VehFuncs and custom gauge naming conventions out of the box:
-| ModelExtras Node | VehFuncs / Alternate Node | Description |
-| :--- | :--- | :--- |
-| `x_sm` | `fc_sm`, `speedook` | Speedometer needle |
-| `x_rpm` | `fc_rpm`, `tahook` | RPM Tachometer needle |
-| `x_odometer` | `fc_om` | Odometer cylinder digits |
-| `x_gearmeter` | `fc_gm` | Gear indicator frames |
-| `x_gauge_fixed` | `x_gasmeter`, `x_gm`, `petrolok` | Fixed / Fuel level gauge |
-| `x_chain` | `fc_chain` | Animated bike/bicycle chain |
+All analog needles smoothly sweep around their **local Y-axis** based on real-time vehicle speed, engine RPM, acceleration/boost, and fuel level.
 
 ---
 
-# 📊 Analog Gauges
+## 📐 3D Modeling Guidelines for Analog Needles
 
-### 1️⃣ Fixed Gauge – `x_gauge_fixed`
-
-* Displays a **fixed/random value**.
-* Set the value in JSONC: (ME will choose a random value without that range)
-
-```json
-{
-    "gauges": {
-        "x_gauge_fixed1": {
-            "minangle": 20,
-            "maxangle": 70
-        }
-    }
-}
-```
+- **Pivot Point Alignment (Crucial):** Place the dummy or needle frame pivot point at the **exact base of the needle** around which it should rotate.
+- **Rotation Axis (Local Y-Axis):** Ensure the needle's local **Y-axis** points directly outward from the dial face (normal to the dashboard). In GTA San Andreas, dashboard needles rotate around their local Y-axis.
+- **Zero Position:** In your 3D modeling software (3ds Max, ZModeler, Blender), align the needle so that it rests at the **initial 0 position** on the gauge dial.
+- **Multiple Needles:** You can add multiple gauges of the same type by appending numeric suffixes: `x_sm1`, `x_sm2`, `x_rpm1`, `x_rpm2`.
 
 ---
-![Speed Gauge](https://i.ibb.co/wJz3wJ7/speedometer.png)
 
+## 🧩 Supported Node Names & Aliases
 
-### 2️⃣ Speed Gauge – `x_sm`
+ModelExtras natively supports standard prefixes as well as VehFuncs / Active Dashboard naming conventions:
 
-* Displays **vehicle speed**.
-* Make sure needle rotates correctly according to your model’s scale.
-
-```json
-{
-    "gauges": {
-        "x_sm2": {
-            "maxspeed": 100.0,
-            "maxrotation": 100.0,
-            "kph": true
-        }
-    }
-}
-```
-
-`kph` defaults to `true`. Set it to `false` to convert the measured km/h value to mph. Match `maxspeed` to the dial's units and full-scale value.
+| Instrument | ModelExtras Node | VehFuncs / Alternate Aliases | Description |
+| :--- | :--- | :--- | :--- |
+| **Speedometer** | `x_sm` | `fc_sm`, `speedook` | Vehicle road speed needle |
+| **Tachometer (RPM)** | `x_rpm` | `fc_rpm`, `tahook` | Engine RPM needle |
+| **Turbo Boost** | `x_tm` | — | Turbo pressure / acceleration needle |
+| **Fuel / Fixed Level** | `x_gauge_fixed` | `x_gasmeter`, `x_gm`, `petrolok` | Persistent random fuel level needle |
+| **Gear Indicator** | `x_gearmeter` | `fc_gm` | Multi-part mesh gear display |
+| **Mechanical Odometer** | `x_odometer` | `fc_om` | 6-cylinder mechanical rolling drum |
+| **Digital Clock** | `x_dclock` | — | In-game digital clock display |
 
 ---
-![RPM Gauge](https://i.ibb.co/4gygx0D/68747470733a2f2f692e6962622e636f2f774a7a33774a372f73706565646f6d657465722e706e67.png)
 
-### 3️⃣ RPM Gauge – `x_rpm`
+## 📊 Analog Gauges
 
-* Displays **engine RPM** (estimated).
-* Align needle pivot with your RPM dial.
+### 1️⃣ Speedometer (`x_sm`, `fc_sm`, `speedook`)
+Sweeps according to instantaneous vehicle speed.  
+- **`maxspeed`**: Maximum speed on the dial face (default: `240.0`).
+- **`maxrotation`**: Maximum sweep angle in degrees at full scale (default: `260.0`).
+- **`kph`**: Set to `true` for metric km/h dials (default: `true`), or `false` for imperial mph dials.
 
-```json
-{
-    "gauges": {
-        "x_rpm3": {
-            "maxrpm": 100.0,
-            "maxrotation": 100.0
-        }
-     }
-}
+### 2️⃣ Tachometer (`x_rpm`, `fc_rpm`, `tahook`)
+Sweeps according to simulated engine RPM. Automatically idles smoothly at engine start and sweeps up to the configured redline.
+- **`maxrpm`**: Maximum engine RPM on the tachometer dial (default: `8000.0`).
+- **`maxrotation`**: Maximum sweep angle in degrees at redline (default: `260.0`).
+
+### 3️⃣ Turbo Boost Gauge (`x_tm`)
+Simulates turbo boost pressure based on engine acceleration deltas.
+- **`maxturbo`**: Maximum boost reference value (default: `220.0`).
+- **`maxrotation`**: Maximum sweep angle in degrees (default: `220.0`).
+
+### 4️⃣ Fuel / Fixed Gauge (`x_gauge_fixed`, `x_gasmeter`, `x_gm`, `petrolok`)
+When a vehicle spawns, ModelExtras picks a persistent random angle between `minangle` and `maxangle` (representing a random fuel level for that specific vehicle), keeping it steady while driving.
+- **`minangle`**: Needle angle for empty tank (default: `30.0`).
+- **`maxangle`**: Needle angle for full tank (default: `120.0`).
+
+---
+
+## 💻 Digital & Mechanical Meters
+
+### 5️⃣ Gear Indicator (`x_gearmeter`, `fc_gm`)
+Displays the vehicle's current gear by selectively showing and hiding child meshes.
+
+> 💡 **Zero JSON Configuration Required!** The gear indicator operates 100% via node naming and hierarchy.
+
+**3D Hierarchy Setup:**
+```plaintext
+x_gearmeter
+ ├── 0        <-- Reverse / Neutral ("0", "r", "R")
+ ├── 1        <-- 1st Gear
+ ├── 2        <-- 2nd Gear
+ ├── 3        <-- 3rd Gear
+ ├── 4        <-- 4th Gear
+ └── 5        <-- 5th Gear
 ```
 
 ---
 
-### 4️⃣ Turbo Gauge – `x_tm`
-
-* Displays **turbo pressure** (estimated).
-* Align the needle to match turbo gauge scale.
-
-```json
-{
-    "gauges": {
-        "x_tm4": {
-            "maxturbo": 100.0,
-            "maxrotation": 100.0  
-        }
-     }
-}
-```
-
----
-
-# 💻 Digital Meters
-
-### 5️⃣ Gear Indicator – `x_gearmeter`
-
-* Shows **current vehicle gear** using textures.
+### 6️⃣ Mechanical Odometer (`x_odometer`, `fc_om`)
+A classic rolling drum odometer that accurately tracks distance driven up to 999,999 units based on rear wheel rotation.
 
 **Setup:**
+1. Create a parent dummy named `x_odometer`.
+2. Add **6 cylinder objects** as children (from left to right: 100,000s down to single units).
+3. Each cylinder must have **10 faces** mapped with digits `0` through `9`.
+4. ModelExtras automatically rotates each cylinder around its **local X-axis by 36° per digit increment**.
 
-1. Create a **parent object** `x_gearmeter`.
-2. Add **child nodes** for each gear.
-3. Name children sequentially: `0, 1, 2…`
-4. Assign **number textures**.
-5. Position & scale to fit the dashboard.
-
-**Hierarchy Example:**
-
-```
-x_gearmeter
-├── 0 (Texture: "0") // Reverse Gear
-├── 1 (Texture: "1")
-├── 2 (Texture: "2")
-├── 3 (Texture: "3")
-├── 4 (Texture: "4")
-├── 5 (Texture: "5")
+**3D Hierarchy Setup:**
+```plaintext
+x_odometer
+ ├── cylinder_6    <-- 100,000s digit
+ ├── cylinder_5    <-- 10,000s digit
+ ├── cylinder_4    <-- 1,000s digit
+ ├── cylinder_3    <-- 100s digit
+ ├── cylinder_2    <-- 10s digit
+ └── cylinder_1    <-- 1s digit
 ```
 
 ---
 
-### 6️⃣ Mileage Indicator / Odometer – `x_odometer`
+### 7️⃣ Digital Clock (`x_dclock`)
+Displays in-game hours and minutes synchronized with GTA San Andreas' clock (`CClock`).
 
-* Measures **distance traveled**, up to 6 digits (999999 max).
+**Setup:**
+1. Create a parent dummy named `x_dclock`.
+2. Under `x_dclock`, add a child dummy named **`digits`** containing 10 child meshes (one for each numeral from `0` to `9`).
+3. Under `x_dclock`, add 4 positioning dummies:
+   - **`digit1`**: Hour tens position
+   - **`digit2`**: Hour units position
+   - **`digit3`**: Minute tens position
+   - **`digit4`**: Minute units position
+4. At game load, ModelExtras clones the digit meshes into their respective positions and hides/shows them dynamically.
 
-**Setup for Analog Odometer:**
+---
 
-1. Add dummy node `x_odometer`.
-2. Add **6 cylinder-shaped objects** (10 faces each) for digits.
-3. Position, scale, and rotate cylinders to match dashboard.
-4. Ensure digits are visible to the driver.
+## ⚙️ JSON Configuration (`gauges` & `clocks`)
 
-**Hierarchy Example:**
+Configure dial limits, sweep angles, and clock formats in your vehicle's `.jsonc` configuration file:
 
-```
-x_odometer
-├── Cylinder_6 (10 faces)
-├── Cylinder_5 (10 faces)
-├── Cylinder_4 (10 faces)
-├── Cylinder_3 (10 faces)
-├── Cylinder_2 (10 faces)
-├── Cylinder_1 (10 faces)
-```
-
-**JSONC Example:**
-
-```json
+```jsonc
 {
-    "gauges": {
-        "x_odometer5": {
-            "kph": true
-        }
-     }
-}
-```
-
-**Visual References:** <img src="https://i.imgur.com/GuJvtbe.png" width="300" /> <img src="https://i.imgur.com/yB11iSq.png" width="300" /><img src="https://i.imgur.com/QD7Sidz.png" width="300" />
-
-### 7️⃣ Digital Clock  – `x_dclock`
-In-game hour & minute for the vehicle dashboard.
-
-You need **10 models**, one for each number from `0` to `9`.  
-- These models will represent the digits of your speedometer.  
-- The **order of the models matters** — make sure they are arranged from `0` to `9`.  
-- The position of digits doesn't matter; it will be deleted during the game.
-
-Digit1, Digit2 are the positions for the hour & Digit3, Digit4 are for the minute.
-
-<img width="317" height="406" alt="image" src="https://github.com/user-attachments/assets/50a07d6f-7114-441b-81f2-2455b2a46844" />
-
-
-**JSONC Example:**
-
-```json
-{
-    "clocks": {
-        "x_dclock1": {
-            "12hformat": true
-        }
-     }
+  "gauges": {
+    // Speedometer: 240 km/h dial sweeping 260 degrees
+    "x_sm": {
+      "maxspeed": 240.0,
+      "maxrotation": 260.0,
+      "kph": true
+    },
+    // Tachometer: 8000 RPM dial sweeping 260 degrees
+    "x_rpm": {
+      "maxrpm": 8000.0,
+      "maxrotation": 260.0
+    },
+    // Turbo Boost gauge
+    "x_tm": {
+      "maxturbo": 220.0,
+      "maxrotation": 220.0
+    },
+    // Fuel gauge: persistent random level between 30 and 120 degrees
+    "x_gauge_fixed": {
+      "minangle": 30.0,
+      "maxangle": 120.0
+    },
+    // Odometer: distance unit (true = km, false = miles)
+    "x_odometer": {
+      "kph": true
+    }
+  },
+  "clocks": {
+    // Digital clock: 24-hour format (set true for 12-hour AM/PM format)
+    "x_dclock": {
+      "12hformat": false
+    }
+  }
 }
 ```
