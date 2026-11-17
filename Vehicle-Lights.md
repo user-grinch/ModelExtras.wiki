@@ -308,7 +308,7 @@ Color preset with easily accessible settings. Works only for Headlights.
 - `halogen`: Yellowish light, simulating old halogen bulbs.
 - `led`: Bluish light, simulating modern 6000K LED or xenon lights.
 
-*📍 Note: The bulb preset changes the color of the corona, shadow and point light*
+*📍 Note: The bulb preset changes the color of the corona, shadow and point light*<br/>
 *📍 Note²: If a color setting is applied to the **🌟​ Corona** or **⚫ Shadow**, the bulb preset will stop working and will be overwritten.*
 
 ---
