@@ -1,7 +1,5 @@
 # 🛻 Rollback Bed (Flatbed Tow Truck System)
 
-> Available from v2.1+
-
 The **Rollback Bed** feature transforms flatbed recovery trucks into fully functional car haulers (e.g. SLAMVAN, FLATBED, PACKER, DFT-30). It realistically animates both the **tilting flatbed platform** and the **telescoping hydraulic piston assembly**.
 
 ---
@@ -46,7 +44,7 @@ Configure your rollback bed in your vehicle's `.jsonc` file in `ModelExtras/data
 {
   "rollback_bed": {
     "bed": {
-      "target_rot": 12.0,       // Target tilt angle in degrees (x_rb_bed)
+      "target_rot": 12.0,       // Target downward tilt angle in degrees (x_rb_bed)
       "rot_speed": 1.0          // Tilt rotation speed multiplier
     },
     "hydraulics": {
@@ -59,8 +57,20 @@ Configure your rollback bed in your vehicle's `.jsonc` file in `ModelExtras/data
 }
 ```
 
+### Parameters Explained
+
+#### `"bed"` Section
+* **`target_rot`** (*float*): The target downward tilt angle (in degrees) when the bed is fully deployed.
+* **`rot_speed`** (*float*, default: `1.0`): Speed multiplier for the bed tilting animation.
+
+#### `"hydraulics"` Section
+* **`target_rot`** (*float*): The target rotation angle (in degrees) for the lower hydraulic housing cylinder.
+* **`rot_speed`** (*float*, default: `1.0`): Speed multiplier for the hydraulic housing rotation.
+* **`target_move`** (*float*, default: `2.0`): Maximum travel distance (in game meters) each piston rod slides outward along the local Z-axis.
+* **`move_speed`** (*float*, default: `1.0`): Linear expansion and retraction speed multiplier for the pistons.
+
 > [!NOTE]
-> **Default Values (Without JSONC):** If no `.jsonc` configuration is present, default values are used (`target_move: 2.0`, `move_speed: 1.0`). All frames matching `x_rb_hydraulic_*` extend by 2.0 meters along their local Z-axis.
+> **Default Behavior (Without JSONC):** If no `.jsonc` configuration file is present for the vehicle, the feature still functions automatically with default values (`target_move: 2.0`, `move_speed: 1.0`). All frames matching `x_rb_hydraulic_*` extend by 2.0 meters along their local Z-axis.
 
 ---
 
