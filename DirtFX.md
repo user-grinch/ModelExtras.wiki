@@ -42,6 +42,7 @@ This powerful method allows **any texture** on your vehicle to support dynamic d
 **🧪 Example**:  
    - `door_diffuse` (clean)  
    - `door_diffuse_d` / `door_diffuse_dt` / `door_diffuse__dirt` (dirty variant)  
+
 As the dirt level increases, the clean texture gradually mixes with its dirt counterpart for a realistic effect.
 
 ### 📝 Requirements:
