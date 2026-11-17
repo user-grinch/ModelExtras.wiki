@@ -1,14 +1,12 @@
-Available from v2.1+
+# 💡 Dashboard LEDs
 
 ## 🧭 Overview
 
 Dashboard LEDs are miniature indicators embedded in the vehicle’s dashboard mesh. Each LED reflects a specific vehicle state — from engine health to lighting — and toggles automatically based on gameplay conditions. No dummy is required; the plugin reads the material color and adjusts brightness accordingly.
 
 Each LED material has two states:
-
-**Off** – the LED remains unlit, blending with the dashboard.
-
-**On** – the LED glows brightly, signaling an active or alert state.
+- **Off** – the LED remains unlit, blending with the dashboard background.
+- **On** – the LED glows brightly, signaling an active or alert state.
 
 💡Tip: These LEDs are purely visual and ideal for immersive dashboards, HUD-style cockpits, or custom interiors. Use small quads or dots with emissive textures for extra glow.
 
@@ -18,7 +16,7 @@ Each LED material has two states:
 
 ### 🔧 Engine Status
 - 🟢 **Engine On**: Lights up when the engine is running normally. `Material Color: 255 200 100` (`engine_on`)
-- 🔴 **Engine Broken**: Activates when the engine is critically damaged. `Material Color: 255 200 101` (`engine_broken`)
+- 🔴 **Engine Broken (Check Engine)**: Activates when the engine is critically damaged or smoking. `Material Color: 255 200 101` (`engine_broken`)
 
 ### 🌫️ Lighting Indicators
 - 🌁 **Fog Light**: Illuminates when fog lights are active. `Material Color: 255 200 102` (`fog_light`)
@@ -30,11 +28,11 @@ Each LED material has two states:
 - ➡️ **Indicator Right**: Flashes when the right turn signal is active. `Material Color: 255 200 106` (`indicator_right`)
 
 ### 🚨 Emergency & Utility
-- 🚓 **Siren Lights**: Flashes when sirens are active (e.g. police, ambulance). `Material Color: 255 200 107` (`siren`)
+- 🚓 **Siren & Alarm**: Illuminates when emergency sirens or vehicle alarm are active. `Material Color: 255 200 107` (`siren`)
 - 📦 **Boot Open**: Lights up when the trunk is open. `Material Color: 255 200 108` (`boot_open`)
 - 🔧 **Bonnet Open**: Lights up when the hood is open. `Material Color: 255 200 109` (`bonnet_open`)
-- 🚪 **Door Open**: Activates when any door is open. `Material Color: 255 200 110` (`door_open`)
-- 🌤️ **Roof Open**: Activates when the roof is expanded. `Material Color: 255 200 111` (`roof_open`)
+- 🚪 **Door Open**: Activates when any passenger door is open. `Material Color: 255 200 110` (`door_open`)
+- 🌤️ **Roof Open**: Illuminates when the convertible roof is open / retracted. `Material Color: 255 200 111` (`roof_open`)
 
 ---
 
