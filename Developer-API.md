@@ -19,26 +19,32 @@ if (ME_GetAPIVersion() >= 30001) {
 ```
 
 ### MoonLoader (Lua / FFI)
-You can directly call exported C-ABI functions in MoonLoader Lua scripts using `ffi`:
+You can directly call exported C-ABI functions in MoonLoader Lua scripts using MoonLoader's built-in module functions and `ffi.cast`:
 
 ```lua
 local ffi = require("ffi")
 
-ffi.cdef[[
-    int ME_GetAPIVersion();
-    int ME_GetVersion();
-    bool ME_GetVehicleLightState(void* pVeh, int lightId);
-    void ME_SetVehicleLightState(void* pVeh, int lightId, bool state);
-    int ME_GetIndicatorState(void* pVeh);
-    void ME_SetIndicatorState(void* pVeh, int state);
-    void ME_TriggerBackfire(void* pVeh, bool playSound);
-]]
+-- Check if ModelExtras is loaded in the game process
+if getModuleHandle("ModelExtras.asi") ~= 0 then
+    -- Resolve exported functions directly from the running module
+    local ME_GetAPIVersion = ffi.cast("int (__cdecl *)()", getModuleProcAddress("ModelExtras.asi", "ME_GetAPIVersion"))
+    local ME_SetIndicatorState = ffi.cast("void (__cdecl *)(void*, int)", getModuleProcAddress("ModelExtras.asi", "ME_SetIndicatorState"))
+    local ME_TriggerBackfire = ffi.cast("void (__cdecl *)(void*, bool)", getModuleProcAddress("ModelExtras.asi", "ME_TriggerBackfire"))
 
-local me = ffi.load("ModelExtras.asi")
+    -- Verify API version compatibility (30001 = v3.1)
+    if ME_GetAPIVersion and ME_GetAPIVersion() >= 30001 then
+        -- Example: Control lights on the player's current vehicle
+        if isCharInAnyCar(PLAYER_PED) then
+            local carHandle = storeCarCharIsInPed(PLAYER_PED)
+            local pVeh = ffi.cast("void*", getCarPointer(carHandle))
 
-if me.ME_GetAPIVersion() >= 30001 then
-    -- Toggle hazard lights
-    me.ME_SetIndicatorState(pVehPtr, 3)
+            -- Turn on hazard lights (3 = ME_IndicatorBoth)
+            ME_SetIndicatorState(pVeh, 3)
+
+            -- Trigger exhaust backfire flame
+            ME_TriggerBackfire(pVeh, true)
+        end
+    end
 end
 ```
 
