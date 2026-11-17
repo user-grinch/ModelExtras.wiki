@@ -401,3 +401,26 @@ Angle from where start the rotation
     }
 }
 ```
+
+---
+
+## 🛠️ INI Configuration (`ModelExtras.ini`)
+
+You can customize global siren rendering and behavior options under `[LIGHTS]` in `ModelExtras.ini`:
+
+```ini
+[LIGHTS]
+; Emergency siren master toggle
+SirenLights                       = 1       # Sirens for emergency vehicles
+
+; Visual effects
+SirenCoronas                      = 1       # Coronas for emergency vehicle sirens
+SirenCoronaDistanceMul            = 0.07    # Scales siren coronas at distance during night time (0.0 to disable)
+SirenShadows                      = 1       # Shadows for emergency vehicle sirens
+SirenPointLights                  = 1       # Dynamic point lights for emergency vehicle sirens
+SirenPointLightSizeMul            = 1.0     # Size/radius multiplier for emergency siren point lights (0.1 to 4.0)
+SirenPointLightOffsetMul          = 1.0     # Offset multiplier pushing emergency siren point lights away from vehicle body (0.0 to 5.0)
+
+; Engine state condition
+SirensRequireEngine               = 0       # Set to 1 if emergency sirens require the vehicle engine to be running
+```

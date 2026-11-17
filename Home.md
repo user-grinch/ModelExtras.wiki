@@ -42,8 +42,17 @@ Vehicle configurations are defined using standard `.jsonc` files (JSON with comm
 
 Include the `metadata` object in every complete, distributed vehicle configuration. Feature-page examples may show only the relevant settings; see [Metadata](https://github.com/user-grinch/ModelExtras/wiki/Metadata) for the fields and runtime behavior.
 
-### 5. In-Game Live Reloading
-You can reload `.jsonc` data files and INI configuration dynamically in-game by typing the cheat code **`MERELOAD`**.
+### 5. In-Game Live Controls & ImGui Studio
+* **Cheat Code (`MERELOAD`):** Type **`MERELOAD`** in-game to hot-reload all `.jsonc` vehicle configurations, INI options, audio tracks, and textures in real-time without restarting the game.
+* **In-Game ImGui Studio & Workshop (`Ctrl + Z`):** Press **`Ctrl + Z`** while in-game to toggle the built-in **ModelExtras Studio & Workshop** overlay. This interactive menu allows modders and players to:
+  * Inspect live vehicle node/dummy hierarchies (RW Frame Node Tree).
+  * Live-tweak light coronas, ground shadows, deferred point lights, and material colors on the fly.
+  * Adjust and save `ModelExtras.ini` configuration options directly from within the game.
+  *(Keys can be customized in `ModelExtras.ini` via `ImGuiKey = 0x5A` and `ImGuiKeyCombination = 0x11`).*
+
+### 6. Unlimited Model IDs & ModLoader Priority
+* **Limit Adjuster Support (FLA / OLA):** ModelExtras dynamically queries vehicle models and pools with zero hardcoded vehicle ID limits (no 400–611 restrictions). It seamlessly supports new added vehicles and custom vehicle IDs.
+* **ModLoader Integration (`ModLoaderData = 1`):** Per-vehicle data configurations (`.jsonc`, `.json`, `.eml`, `.ivfc`) can be placed directly alongside vehicle models inside any ModLoader folder. ModelExtras automatically scans and prioritizes them without needing to touch the main `ModelExtras/data/` folder.
 
 ---
 

@@ -38,14 +38,16 @@ The visual properties of each corona — such as its color, direction, size, and
 ### 🔄 Indicator Lights & Auto-Turn
 Indicator lights dynamically activate when turning or changing lanes, ensuring that vehicles visually communicate their intentions.
 - 🟢 **Supports both player & NPC vehicles**
-- 🏎️ **AutoIndicatorsOnSteer (INI Setting):** When enabled (`AutoIndicatorsOnSteer = 1` in `ModelExtras.ini`), turning the steering wheel or holding steering keys (`A` / `D` / Arrow keys) automatically engages the corresponding turn signal, and cancels it once the steering wheel straightens out.
+- 🏎️ **AutoIndicatorsOnSteer (INI Setting):** When enabled (`AutoIndicatorsOnSteer = 1` in `ModelExtras.ini`), turning the steering wheel or holding steering keys (`A` / `D` / Arrow keys) automatically engages the corresponding turn signal, and cancels it once the steering wheel straightens out. Features an intelligent **450ms hysteresis delay** to prevent accidental blinking during minor steering corrections or lane centering.
 
 ### 🚗 Global Indicator Lights (Non-Adapted Vehicles)
 On stock vehicles that lack custom indicator dummies/materials, enabling `GlobalIndicatorLights = 1` under `[LIGHTS]` in `ModelExtras.ini` will automatically flash the vehicle's rear taillights as turn signals, complete with synchronized real-time dynamic point lights!
 
 ### 💡 High Beams & Volumetric Light Beams (`HeadLightBeams`)
-- **Long Lights (High Beams):** Pressing **G** toggles high-beam headlights, amplifying headlight material intensity and extending dynamic point light range. High-beam toggle requires headlights to be active.
-- **Volumetric Beams:** Controlled via `HeadLightBeams = 1` under `[LIGHTS]` in `ModelExtras.ini` to render classic volumetric light beam cones extending from the headlights.
+- **Long Lights (High Beams):** Pressing **G** toggles high-beam mode (requires headlights to be on).
+  - If the vehicle model has dedicated `highbeam_l` / `highbeam_r` / `highbeam` dummies or high-beam materials, they dynamically illuminate.
+  - If no dedicated high-beam nodes exist, ModelExtras smoothly amplifies the low-beam headlight material brightness and extends the dynamic point light range.
+- **Volumetric Beams:** Controlled via `HeadLightBeams = 1` under `[LIGHTS]` in `ModelExtras.ini` to render classic volumetric light beam cones extending forward from the headlights.
 
 ### 💡 Dynamic Real-Time Point Lights & 3D Leaning Shadows
 ModelExtras renders dynamic, real-time ground point lights across all vehicle lighting elements:
@@ -126,8 +128,14 @@ They turn on according to the times indicated by their respective dummies, worki
 - **⚪ headlights / headlights2** → Left Headlight `Material Color: 255 175 0`
 - **⚪ headlights / headlights2** → Right Headlight `Material Color: 0 255 200`
 
-*📍 Note: You only need to add one **headlights** or **headlights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*<br/>
-*📍 Note²: Pressing **G** (LongLightKey) toggles high beam mode, boosting headlight material brightness and casting extended pointlights.*
+*📍 Note: You only need to add one **headlights** or **headlights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
+
+### 🔦 High Beams (Long Lights)
+- **⚪ highbeam_l** → Left High Beam `Material Color: 255 172 0`
+- **⚪ highbeam_r** → Right High Beam `Material Color: 0 255 197`
+- **⚪ highbeam** → High Beam (Single dummy automatically mirrored across the X-axis for cars; kept single for motorcycles/bicycles).
+
+*📍 Note: If high-beam dummies are omitted, pressing **G** (LongLightKey) dynamically boosts the low-beam headlight material brightness and extends point light range. If dedicated high-beam dummies or materials are present, pressing **G** activates them directly.*
 
 ### 🛑 Taillights
 - **🔴 taillights / taillights2** → Left Taillight `Material Color: 185 255 0`
@@ -154,6 +162,7 @@ They turn on according to the times indicated by their respective dummies, worki
 ### 🛑 Brake Lights
 - **🔴 breaklight_l / breakl_l** → Left Brake Light `Material Color: 184 255 0`
 - **🔴 breaklight_r / breakl_r** → Right Brake Light `Material Color: 255 59 0`
+- **🔴 breaklight_m / breakl_m / breakl** → Center / Third Brake Light (CHMSL). Side-agnostic dummy for spoilers, trunk lids, or rear window brake bars. Automatically mapped to left or right brake light channel based on position.
 
 ### 🚥 Side Lights
 - **⬅️ sidelight_l** → Left Side Light `Material Color: 255 200 1`
@@ -262,7 +271,8 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
        "corona": {
            "color": { "red": 255, "green": 212, "blue": 95, "alpha": 85 },
            "size": 0.4,
-           "type": "directional"
+           "type": "directional",
+           "texture": "shinystar" // Optional corona flare texture: "shinystar" / "star", "torus" / "ring", "headlightline" / "line", "none"
        },
        "shadow": { 
            "color": { "red": 255, "green": 200, "blue": 80, "alpha": 70 },
@@ -282,7 +292,7 @@ Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.js
 }
 ```
 
-📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`, `taillights`). For a strobe, put `strobedelay` inside that strobe's entry, such as `"strobe_light1": { "strobedelay": 250 }`.
+📌 **`YOUR_DUMMY_NAME` must match the model node/dummy name** (e.g., `indicator_lr`, `fogl_l`, `revl_r`, `taillights`, `highbeam`). For a strobe, put `strobedelay` inside that strobe's entry, such as `"strobe_light1": { "strobedelay": 250 }`.
 - It must be the same name that exists in the model. If there is a `_prm` parameter in the dummy name, it should be ignored. JSONC will override it.
 - You do not need to assign all parameters to every dummy. Omitted parameters use default configurations.
 
@@ -352,6 +362,13 @@ Sets the corona viewing direction:
 - `inversed-directional`: Reverse corona display. Lights in the opposite direction (useful for rear-facing auxiliary lights).
 - `non-directional`: The light is visible from all angles.
 
+### 🖼️ Texture (`texture`)
+Selects the RenderWare corona flare texture drawn at the light dummy position:
+- `"shinystar"` / `"star"` (default): Classic radiating star flare.
+- `"torus"` / `"coronaringb"` / `"ring"`: Circular halo ring flare, ideal for projector lenses, round fog lights, and angel eyes.
+- `"headlightline"` / `"line"`: Horizontal flare streak, ideal for modern sleek LED lightbars and sharp headlights.
+- `"none"`: Disables the floating corona flare entirely while keeping 3D mesh illumination and ground point lights active.
+
 ---
 
 ## ⚫ Shadow 
@@ -410,3 +427,47 @@ Determines the intensity of the deferred point light. Decimal values ​​from 
 Defines the size scale of the deferred point light (e.g. `0.28`, `1.0`, `1.5`).
 
 ---
+
+## 🛠️ INI Configuration (`ModelExtras.ini`)
+
+You can customize global lighting behavior under `[LIGHTS]` in `ModelExtras.ini`:
+
+```ini
+[LIGHTS]
+; Global lighting master toggles
+Lights                            = 1       # Vehicle lights master switch
+GlobalIndicatorLights             = 1       # Renders indicator (turn) lights for non-adapted vehicles
+AutoIndicatorsOnSteer             = 0       # Automatically activates turn signals while steering (with 450ms hysteresis)
+PlayerIdleBrakeLights             = 0       # Automatically keeps player brake lights on while stopped and idling
+FoglightTiedToHeadlight           = 1       # Fog lights will only turn on when main headlights are active
+LightsRequireEngine               = 0       # Set to 1 if vehicle lights require the engine to be running
+HeadLightBeams                    = 1       # Volumetric light beam cones extending from headlights
+
+; Standard coronas & shadows
+LightCoronas                      = 1       # Coronas for vehicle lights
+LightCoronaSize                   = 0.3     # Base corona size for turn and auxiliary lights
+LightCoronaIntensity              = 80      # Base corona brightness for turn and auxiliary lights (0 - 255)
+LightCoronaDistanceMul            = 0.07    # Scale for coronas at distance during nighttime
+LightShadows                      = 1       # Shadows for vehicle lights
+LightShadowSizeMul                = 1.0     # Size multiplier of projected ground shadows
+LightShadowIntensity              = 80      # Opacity of projected ground shadows (0 - 255)
+LightShadowDistance               = 120.0   # Maximum draw distance for vehicle ground shadows
+
+; Deferred point lights (requires Proper Shaders or compatible graphic mods)
+LightPointLights                  = 1       # Dynamic ground point lights for vehicle lights
+LightPointLightIntensity          = 1.0     # Brightness multiplier for dynamic point lights (0.0 to 1.0)
+LightPointLightSizeMul            = 1.0     # Size/radius multiplier for dynamic point lights (0.1 to 5.0)
+LightPointLightOffsetMul          = 1.0     # Offset multiplier pushing point lights away from vehicle body
+
+; Dedicated Headlight & Taillight scaling
+HeadLightCoronaSize               = 0.4     # Corona size for headlights
+HeadLightCoronaIntensity          = 80      # Corona brightness for headlights (0 - 255)
+HeadLightCoronaDistanceMul        = 0.07    # Scales headlight coronas at distance during nighttime
+HeadLightShadowSizeMul            = 1.0     # Size multiplier of projected ground shadows for headlights
+HeadLightShadowIntensity          = 80      # Opacity of projected ground shadows for headlights (0 - 255)
+TailLightCoronaSize               = 0.4     # Corona size for taillights
+TailLightCoronaIntensity          = 60      # Corona brightness for taillights (0 - 255)
+TailLightCoronaDistanceMul        = 0.05    # Scales taillight coronas at distance during nighttime
+TailLightShadowSizeMul            = 1.0     # Size multiplier of projected ground shadows for taillights
+TailLightShadowIntensity          = 80      # Opacity of projected ground shadows for taillights (0 - 255)
+```

@@ -61,7 +61,7 @@ You can enable neon with a single line using color keywords or hex codes:
 
 ### 2. Full Object Configuration
 
-For advanced customization (speed, transition style, dimensions):
+For advanced customization (speed, transition style, dimensions, continuous illumination, positioning):
 
 ```jsonc
 {
@@ -69,7 +69,12 @@ For advanced customization (speed, transition style, dimensions):
     "color": "vehicle",     // Color mode or custom hex (see table below)
     "smooth": true,         // true: smooth color fade / breathe, false: instant discrete step
     "speed": 1.0,           // Color cycle speed multiplier (default: 1.0)
-    "size": 1.0             // Uniform scale (float) or independent axes (see below)
+    "size": 1.0,            // Uniform scale (float) or independent axes (see below)
+    "requires_lights": true,// true: illuminates only when vehicle lights are on; false: stays illuminated at all times (default: true)
+    "offset": {             // 2D displacement shifting the ground light pool under the vehicle
+      "x": 0.0,             // Lateral offset (left/right)
+      "y": 0.0              // Longitudinal offset (forward/backward)
+    }
   }
 }
 ```
@@ -87,6 +92,24 @@ You can optionally override or fine-tune the width ($X$) and length ($Y$) scale 
     "size": {
       "x": 1.05,            // Width multiplier (left-to-right)
       "y": 1.15             // Length multiplier (front-to-back)
+    }
+  }
+}
+```
+
+---
+
+### 4. Ground Pool Displacement (`offset`)
+
+If the vehicle body or chassis is asymmetrical, or if you want to shift the underglow pool further forward or backward:
+
+```jsonc
+{
+  "neon": {
+    "color": "vehicle",
+    "offset": {
+      "x": 0.0,             // Shift left (-) or right (+)
+      "y": 0.35             // Shift backward (-) or forward (+)
     }
   }
 }
@@ -117,6 +140,7 @@ You can optionally override or fine-tune the width ($X$) and length ($Y$) scale 
   - Headlights are active (nighttime or low ambient light).
   - High beams are toggled on (Default key: `G`).
   - Fog lights are toggled on (Default key: `J`).
+  - *Continuous Illumination:* If `"requires_lights": false` is specified in JSONC, neon stays illuminated continuously (day and night, headlights on or off) as long as the engine is running.
 * **Deactivation Guards:** Automatically turns off when:
   - Vehicle engine is off and headlights are deactivated.
   - Vehicle health reaches $0.0$ (destroyed/exploded).
