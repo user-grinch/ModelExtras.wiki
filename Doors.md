@@ -50,24 +50,16 @@ Rotating doors pivot around a hinge point based on the in-game door angle. Ideal
 
 ---
 
-## 🛠️ JSON / JSONC Configuration (`doors`)
+## ⚙️ JSON Configuration (`doors`)
 
-You can customize movement multipliers and pop-out offsets inside your vehicle's `.jsonc` configuration file.
-
-### 📂 File Location
-📌 **Path:** `ModelExtras/data/<model_name>.jsonc` or inside any ModLoader folder: `modloader/<AnyFolder>/<model_name>.jsonc`  
-*(Always use model names instead of model IDs, e.g. `burrito.jsonc` or `infernus.jsonc`, to prevent ID conflicts with added vehicles).*
-
-### ⚙️ Parameters Explained
-
+### 🔧 Parameters:
 - **`movmul`** *(Sliding Doors: `x_sd_*`, `dvan_*`, `dmbus_*`)*: Multiplier for sliding distance along the Y-axis (default: `1.0`). Use negative values (e.g. `-1.0`) to invert the slide direction.
 - **`mul`** *(Rotating Doors: `x_rd_*`)*: Multiplier for hinge rotation angle (default: `1.0`). Values greater than `1.0` create a wider swing, while negative values invert rotation direction.
 - **`popout`** *(Both Door Types)*: Outward translation distance before sliding or rotating:
   - **Sliding Doors:** Default is `0.15` (ensures clearance from the quarter panel).
   - **Rotating Doors:** Default is `0.0` (flush hinge; set to e.g. `0.10` if the door needs to pop out before swinging upward).
 
-### 🧪 Example Configuration
-
+### 🧪 Example Configuration:
 ```jsonc
 {
   "doors": {
