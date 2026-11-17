@@ -1,20 +1,45 @@
 # 💻 Developer API (C-ABI)
 
-**ModelExtras v3.1** provides a C-ABI export interface for other ASI plugins and compatible tools. The shipped `src/ModelExtrasAPI.h` contains the authoritative declarations for all 170 exported functions; this page is a selected overview, not the full export list.
+**ModelExtras v3.1** provides a standard C-ABI export interface compatible with other plugins, scripts, and modding frameworks (C/C++, MoonLoader Lua, CLEO, etc.). The shipped `src/ModelExtrasAPI.h` contains the authoritative declarations for all 175 exported functions; this page provides an overview of the core API functions and types.
 
 ---
 
-## 📦 Header & Linking
+## 📦 Integration Examples
 
-Include `ModelExtrasAPI.h` in your C/C++ project or load functions dynamically using `GetProcAddress()` on `ModelExtras.asi`:
+### C / C++
+Include `ModelExtrasAPI.h` in your project or load exported functions dynamically via `GetProcAddress()` on `ModelExtras.asi`:
 
 ```cpp
 #include "ModelExtrasAPI.h"
 
-// Check if ModelExtras is loaded and verify API compatibility
+// Check if ModelExtras is loaded and verify API version
 if (ME_GetAPIVersion() >= 30001) {
-    // API is ready to use
+    bool lightsOn = ME_GetVehicleLightState(pVeh, ME_HeadLightLeft);
 }
+```
+
+### MoonLoader (Lua / FFI)
+You can directly call exported C-ABI functions in MoonLoader Lua scripts using `ffi`:
+
+```lua
+local ffi = require("ffi")
+
+ffi.cdef[[
+    int ME_GetAPIVersion();
+    int ME_GetVersion();
+    bool ME_GetVehicleLightState(void* pVeh, int lightId);
+    void ME_SetVehicleLightState(void* pVeh, int lightId, bool state);
+    int ME_GetIndicatorState(void* pVeh);
+    void ME_SetIndicatorState(void* pVeh, int state);
+    void ME_TriggerBackfire(void* pVeh, bool playSound);
+]]
+
+local me = ffi.load("ModelExtras.asi")
+
+if me.ME_GetAPIVersion() >= 30001 then
+    -- Toggle hazard lights
+    me.ME_SetIndicatorState(pVehPtr, 3)
+end
 ```
 
 ---
@@ -25,12 +50,12 @@ if (ME_GetAPIVersion() >= 30001) {
 
 | Function | Description |
 | :--- | :--- |
-| `int ME_GetAPIVersion()` | Returns API interface version (e.g. `30001`). |
+| `int ME_GetAPIVersion()` | Returns API interface version code (e.g. `30001`). |
 | `int ME_GetVersion()` | Returns ModelExtras version number (e.g. `30100` for v3.1). |
-| `bool ME_IsFeatureAvail(ME_FeatureID featureId)` | Returns whether the feature's configuration toggle is active; currently the same result as `ME_IsFeatureEnabled`. |
-| `bool ME_IsFeatureEnabled(ME_FeatureID featureId)` | Returns the feature's enabled bit. |
-| `void ME_Reload()` | Triggers hot-reload of all configurations and features across all vehicles. |
-| `void ME_ReloadVehicle(CVehicle *pVeh)` | Requests a reload of model configuration data when `pVeh` is not null. |
+| `bool ME_IsFeatureAvail(ME_FeatureID featureId)` | Returns whether the feature's configuration toggle is active. |
+| `bool ME_IsFeatureEnabled(ME_FeatureID featureId)` | Returns whether the feature is actively enabled. |
+| `void ME_Reload()` | Triggers hot-reload of all configurations, audio, and vehicle data. |
+| `void ME_ReloadVehicle(CVehicle *pVeh)` | Reloads configuration data specifically for `pVeh`. |
 
 ---
 
@@ -45,6 +70,12 @@ if (ME_GetAPIVersion() >= 30001) {
 | `void ME_SetIndicatorState(CVehicle *pVeh, int state)` | Sets turn indicator state (`ME_IndicatorOff`, `ME_IndicatorLeft`, `ME_IndicatorRight`, `ME_IndicatorBoth`). |
 | `int ME_GetLightOverride(CVehicle *pVeh)` | Returns light override mode (`0`: None, `1`: Force Off, `2`: Force On). |
 | `void ME_SetLightOverride(CVehicle *pVeh, int overrideMode)` | Forces vehicle headlights/taillights state. |
+| `bool ME_GetFogLights(CVehicle *pVeh)` | Returns whether fog lights are currently active. |
+| `void ME_SetFogLights(CVehicle *pVeh, bool on)` | Toggles vehicle fog lights on or off. |
+| `bool ME_GetHighBeam(CVehicle *pVeh)` | Returns whether high beams (long lights) are currently active. |
+| `void ME_SetHighBeam(CVehicle *pVeh, bool on)` | Toggles high-beam headlights on or off. |
+| `bool ME_ArePopUpHeadlightsOpen(CVehicle *pVeh)` | Returns `true` if retractable headlights have fully opened. |
+| `bool ME_HasPopUpHeadlights(CVehicle *pVeh)` | Returns `true` if the vehicle model is equipped with pop-up headlights. |
 
 ---
 
@@ -56,9 +87,9 @@ if (ME_GetAPIVersion() >= 30001) {
 | `int ME_GetSirenStateCountByModel(int modelIndex)` | Returns siren state count by vehicle model ID. |
 | `int ME_GetSirenState(CVehicle *pVeh)` | Returns the current active siren pattern stage index. |
 | `bool ME_SetSirenState(CVehicle *pVeh, int state)` | Sets active siren stage pattern. |
-| `int ME_GetSirenSoundMode(CVehicle *pVeh)` | Returns current active audio tone index (`1` to `9`). |
-| `bool ME_SetSirenSoundMode(CVehicle *pVeh, int soundMode)` | Changes the siren sound tone / mode. |
-| `bool ME_GetSirenMute(CVehicle *pVeh)` | Returns whether the siren sound is muted. |
+| `int ME_GetSirenSoundMode(CVehicle *pVeh)` | Returns current active audio tone index (`0` to `8`, or `-1` if unavailable). |
+| `bool ME_SetSirenSoundMode(CVehicle *pVeh, int soundMode)` | Changes the siren sound tone index (`0` to `8`). |
+| `bool ME_GetSirenMute(CVehicle *pVeh)` | Returns whether siren sound playback is muted. |
 | `void ME_SetSirenMute(CVehicle *pVeh, bool mute)` | Mutes or unmutes siren audio playback. |
 | `bool ME_IsSirenActive(CVehicle *pVeh)` | Returns `true` if emergency lighting or sirens are active. |
 | `bool ME_IsSirenVehicle(CVehicle *pVeh)` | Returns `true` if vehicle model has siren configuration. |
@@ -73,6 +104,8 @@ if (ME_GetAPIVersion() >= 30001) {
 | `bool ME_GetPlateText(CVehicle *pVeh, char *outBuffer, int maxLen)` | Reads custom license plate string into the buffer. |
 | `bool ME_SetPlateText(CVehicle *pVeh, const char *text)` | Sets a custom plate text string and regenerates the plate texture. |
 | `bool ME_HasCustomPlate(CVehicle *pVeh)` | Returns `true` if vehicle is using custom HD license plate rendering. |
+| `int ME_GetPlateCity(CVehicle *pVeh)` | Returns the current plate regional background city index. |
+| `void ME_SetPlateCity(CVehicle *pVeh, int cityId)` | Changes the plate regional background city texture. |
 
 ---
 
@@ -96,19 +129,26 @@ if (ME_GetAPIVersion() >= 30001) {
 | `ME_ExhaustInfo ME_GetExhaustData(CVehicle *pVeh, int index)` | Retrieves exhaust particle size, speed, lifetime, and color data. |
 | `void ME_SetExhaustData(CVehicle *pVeh, int index, ME_ExhaustInfo &data)` | Updates exhaust particle properties at runtime. |
 | `void ME_TriggerNitro(CVehicle *pVeh, bool enable)` | Activates / deactivates NOS exhaust flames and dynamic point lights. |
-| `void ME_TriggerBackfire(CVehicle *pVeh, bool bPlaySound)` | Manually triggers an exhaust flame pop-and-bang effect. |
+| `bool ME_IsNitroFiring(CVehicle *pVeh)` | Returns `true` if NOS boost exhaust flame is currently active. |
+| `void ME_TriggerBackfire(CVehicle *pVeh, bool bPlaySound)` | Manually triggers a single exhaust flame pop-and-bang effect. |
+| `void ME_TriggerBackfireBurst(CVehicle *pVeh, bool bPlaySound)` | Triggers a multi-burst backfire pop sequence. |
 | `bool ME_IsBackfireActive(CVehicle *pVeh)` | Returns `true` if backfire flames are actively discharging. |
 
 ---
 
-### 7. Dashboard Gauges, LEDs & Odometer
+### 7. Dashboard Gauges, LEDs & Clock
 
 | Function | Description |
 | :--- | :--- |
 | `float ME_GetVehicleMileage(CVehicle *pVeh)` | Returns vehicle total accumulated mileage in kilometers. |
 | `void ME_SetVehicleMileage(CVehicle *pVeh, float mileageKm)` | Sets total vehicle odometer mileage. |
+| `float ME_GetSpeedometerValue(CVehicle *pVeh)` | Returns current animated speedometer gauge reading. |
+| `float ME_GetRPMValue(CVehicle *pVeh)` | Returns current animated RPM gauge reading. |
+| `float ME_GetTurboValue(CVehicle *pVeh)` | Returns current turbo boost gauge reading. |
+| `int ME_GetGearIndicatorValue(CVehicle *pVeh)` | Returns current transmission gear display value. |
 | `bool ME_GetDashboardLEDState(CVehicle *pVeh, ME_LightID ledId)` | Checks state of dashboard warning / status LED indicators. |
 | `void ME_SetDashboardLEDState(CVehicle *pVeh, ME_LightID ledId, bool state)` | Manually sets dashboard indicator LED state. |
+| `bool ME_IsClockAvailable(CVehicle *pVeh)` | Returns whether vehicle dashboard features an active digital clock. |
 
 ---
 
@@ -130,10 +170,15 @@ if (ME_GetAPIVersion() >= 30001) {
 | `bool ME_IsRoofOpen(CVehicle *pVeh)` | Returns convertible roof open/closed state. |
 | `void ME_SetRoofOpen(CVehicle *pVeh, bool open)` | Controls convertible roof animation. |
 | `float ME_GetSpoilerAngle(CVehicle *pVeh, int spoilerIndex)` | Returns current angle of active aerodynamic spoiler. |
+| `void ME_SetSpoilerAngle(CVehicle *pVeh, int spoilerIndex, float angle)` | Manually sets angle of active spoiler. |
 | `bool ME_IsRollbackBedExpanded(CVehicle *pVeh)` | Returns whether tow truck rollback bed is extended. |
 | `void ME_SetRollbackBedExpanded(CVehicle *pVeh, bool expanded)` | Extends or retracts rollback recovery bed. |
 | `bool ME_IsSpotlightActive(CVehicle *pVeh)` | Returns whether police/utility spotlight beam is active. |
 | `void ME_SetSpotlightActive(CVehicle *pVeh, bool active)` | Toggles spotlight illumination. |
+| `bool ME_HasSlideDoors(CVehicle *pVeh)` | Returns `true` if vehicle model has animated sliding doors. |
+| `bool ME_HasRotateDoors(CVehicle *pVeh)` | Returns `true` if vehicle model has scissor/gullwing doors. |
+| `bool ME_HasWheelHubs(CVehicle *pVeh)` | Returns `true` if vehicle model has custom rotating wheel hubs. |
+| `bool ME_HasAnimatedChain(CVehicle *pVeh)` | Returns `true` if bike model has an animated drive chain. |
 | `int ME_GetPedVariationCount(int modelIndex)` | Returns number of PedCols color variations for a ped model. |
 
 ---
@@ -147,7 +192,65 @@ if (ME_GetAPIVersion() >= 30001) {
 
 ---
 
+### 11. JSONC Configuration Query API
+
+External tools and scripts can query loaded vehicle JSONC configurations without parsing files manually:
+
+| Function | Description |
+| :--- | :--- |
+| `bool ME_HasModelData(int modelIndex)` | Checks if ModelExtras configuration data is loaded for the model. |
+| `bool ME_GetModelMetadata(...)` | Reads author, desc, creation date, and minimum version from metadata. |
+| `bool ME_IsModLoaderDataEnabled()` | Returns whether ModLoader subfolder scanning is enabled (`ModLoaderData = 1`). |
+| `bool ME_GetGlobalLightInertia(int modelIndex, float *outInertia)` | Reads global lighting halogen inertia value. |
+| `bool ME_GetLightDummyConfig(...)` | Reads corona, shadow, pointlight, and inertia settings for a dummy. |
+| `bool ME_GetLightShadowOffset(...)` | Reads 2D ground shadow displacement offset (`outOffsetX`, `outOffsetY`). |
+
+---
+
 ## 📑 Type Enums & Structs
+
+### `ME_FeatureID`
+```cpp
+enum ME_FeatureID {
+    ME_TextureRemapper,
+    ME_REMOVED_NULL,
+    ME_AnimatedBrakes,
+    ME_AnimatedClutch,
+    ME_AnimatedGearLever,
+    ME_RotatingHandleBar,
+    ME_AnimatedChain,
+    ME_AnimatedDoors,
+    ME_AnimatedGasMeter,
+    ME_AnimatedGearMeter,
+    ME_AnimatedOdoMeter,
+    ME_AnimatedRpmMeter,
+    ME_AnimatedSpeedMeter,
+    ME_AnimatedSpoiler,
+    ME_AnimatedTurboMeter,
+    ME_BackfireEffect,
+    ME_DirtFX,
+    ME_HDLicensePlate,
+    ME_IVFCarcols,
+    ME_RotatingSteeringWheel,
+    ME_RotatingWheelHubs,
+    ME_StandardLights,
+    ME_SirenLights,
+    ME_SoundEffects,
+    ME_SpotLights,
+    ME_BodyStateVariation,
+    ME_CustomSounds,
+    ME_GangHands,
+    ME_PedCols,
+    ME_ExhaustFx,
+    ME_ConvertibleRoof,
+    ME_DashboardLED,
+    ME_RollbackBed,
+    ME_Clock,
+    ME_ExtraWheels,
+    ME_Neon,
+    ME_FeatureCount
+};
+```
 
 ### `ME_LightID`
 ```cpp
