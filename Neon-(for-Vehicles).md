@@ -16,8 +16,6 @@ Adds an underglow neon light beneath vehicles. It automatically scales to the ve
 
 ## Configuration
 
-Add the `"neon"` property to your vehicle's `.jsonc` file in `ModelExtras/data/`:
-
 ### Shorthand (Quick Setup)
 
 ```jsonc
