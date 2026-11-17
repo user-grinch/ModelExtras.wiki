@@ -209,7 +209,8 @@ You can place the texture `led_indicator_on` inside:
 
 ## 💥​ Damage Detection 
 Deactivates a light when a specific vehicle body part is damaged or detached. Simply place the light dummy as a child of the respective damageable node in the model hierarchy.<br>
-🧪 **Example:** Placing the `revl_l` dummy as a child of the `boot_dummy` node deactivates the left reverse light when the vehicle's boot is damaged or opens.
+
+**🧪 Example:** Placing the `revl_l` dummy as a child of the `boot_dummy` node deactivates the left reverse light when the vehicle's boot is damaged or opens.
 
 ---
 
