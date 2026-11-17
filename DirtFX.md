@@ -16,7 +16,8 @@ If you just want your vehicle model to get dirty without adding any extra textur
 - **`vehiclegrunge_iv`**: Ultra-high-definition 1024x1024 IVF-style mud and road grime overlay. *(The alias `vehicle_genericmud_truck` is also supported).*
 
 ### 🛞 Tyres:
-- **`tyrewall_dirt`**: Built-in muddy tyre texture that automatically accumulates dirt as the vehicle drives.  
+- **`tyrewall_dirt`**: Built-in muddy tyre texture that automatically accumulates dirt as the vehicle drives.
+
   > 💡 *If you want custom tyre dirt, you can include your own `tyrewall_dirt_dt` in your vehicle's `.txd` and ModelExtras will automatically prioritize your custom texture.*
 
 ---
