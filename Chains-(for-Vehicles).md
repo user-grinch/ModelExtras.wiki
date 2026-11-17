@@ -1,49 +1,34 @@
-## 🚗 Overview  
-Vehicle Chains allow **animated movement of mechanical parts** by playing a sequence of chain models in order. This is useful for **tank tracks, conveyor belts, suspension systems, and other animated vehicle components**. Each chain model in the sequence contributes to the overall animation, moving step-by-step in a forward or reverse direction.
+# ⛓️ Animated Chains & Treads
 
-## ⚙️ How It Works  
-Each vehicle chain consists of **multiple chain models**, each representing a stage of the animation sequence. These models cycle through a set order, creating a **fluid animation effect**. The system supports both **forward and reverse gears**, ensuring smooth motion in both directions.
+Vehicle Chains allow **flipbook-style sequential mesh animation** for mechanical parts that cannot be animated via simple axial rotation alone—such as **motorcycle drive chains, bicycle chains, tank tracks, and conveyor belts**.
 
-## 🛠 Setup Instructions  
+---
 
-### 1️⃣ Create the Parent Node  
-- Add a **parent object** named **`x_chain`** (or **`fc_chain`** for VehFuncs compatibility).  
-- This acts as the **container** for all chain models involved in the animation.  
+## ⚙️ How It Works
 
-### 2️⃣ Add Chain Models  
-- Place **multiple chain models** as **children** under `x_chain`.  
-- Each model represents a different phase of the animation.  
-- The number of chain models determines the smoothness of the animation—the more models, the smoother the effect.  
+Under a parent container, you place multiple child meshes representing sequential keyframe stages of the chain's loop. ModelExtras hides all child models and displays them one-by-one in sequence, dynamically scaling the cycle speed to match the vehicle's actual forward or reverse velocity.
 
-### 3️⃣ Define the Animation Order  
-- **Forward Animation:**  
-  - Models play **in sequence from top to bottom** (e.g., **1 → 2 → 3 → 4 → 5**).  
-  - This creates the illusion of continuous motion.  
-- **Reverse Animation:**  
-  - Models play **in reverse order** (e.g., **5 → 4 → 3 → 2 → 1**).  
-  - This ensures smooth motion when the vehicle moves backward.  
+* **Forward motion:** Plays the child meshes in sequence (`1 → 2 → 3 → ...`).
+* **Reverse motion:** Plays the sequence in reverse order.
+* **Bicycles (BMX):** Animation automatically synchronizes with pedaling (`m_fGasPedal`) and forward momentum.
 
-## 🎮 Example Setup  
+---
 
-Suppose you have a **moving tread animation** for a tank or a conveyor belt. Your setup would look like this:  
+## 🛠️ Hierarchy Setup
+
+### 1. Hierarchy Structure
+Add an empty dummy or frame named **`x_chain`** (or `fc_chain`), and place your sequential chain meshes as its direct children:
 
 ```plaintext
 x_chain
- ├── ChainModel_1  (First stage of animation)
- ├── ChainModel_2  (Second stage of animation)
- ├── ChainModel_3  (Third stage of animation)
- ├── ChainModel_4  (Fourth stage of animation)
- ├── ChainModel_5  (Final stage before looping)
+ ├── chain_01  (Stage 1 of the loop)
+ ├── chain_02  (Stage 2)
+ ├── chain_03  (Stage 3)
+ ├── chain_04  (Stage 4)
+ └── chain_05  (Final stage before looping)
 ```
 
-### ✅ Expected Behavior:  
-- When the vehicle moves **forward**, the sequence **plays in order** → `1 → 2 → 3 → 4 → 5`  
-- When the vehicle moves **in reverse**, the sequence **plays backward** → `5 → 4 → 3 → 2 → 1`  
-- The animation loops seamlessly, creating a realistic effect.  
-
-## 🔍 Why Use Vehicle Chains?  
-✔ **Smooth Movement:** Helps simulate realistic mechanical motion.  
-✔ **Customizable:** Works with any number of chain models for varying animation smoothness.  
-✔ **Bi-Directional:** Supports both forward and reverse movement seamlessly.  
-
-By following this setup, you can bring **dynamic movement** to your vehicles, making them more visually engaging and realistic! 🚀
+### 2. Node Guidelines
+* **Hierarchy Order:** Child frames are played in the order they appear in the hierarchy.
+* **Smoothness:** The more child frames you provide, the smoother the visual motion appears.
+* **Zero Configuration:** No JSONC or INI entries are needed; ModelExtras automatically detects `x_chain` in the vehicle model and handles animation timing dynamically.
