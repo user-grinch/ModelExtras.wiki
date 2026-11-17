@@ -8,7 +8,7 @@ Each light material has two states:
 
 **On** – the same texture is shown, but with increased brightness applied automatically.
 
-💡 **Tip:** You can also assign a custom emissive texture for the "on" state. This is explained in the section below.
+>**💡 Tip:** You can also assign a custom emissive texture for the "on" state. This is explained in the section below.
 
 To simulate the light glow, place a node/dummy on the area of the mesh where a corresponding light material is applied.
 The name of the dummy determines the type of light. Based on this name, the plugin will know to enable a corona (glow effect) at that position.
@@ -61,7 +61,8 @@ Fog lights improve visibility in foggy or low-light conditions by illuminating t
 - **Manual Toggle:** Can be toggled manually by the player using the `FogLightKey` (default: **J**).
 - **Weather-Reactive:** When foggy weather occurs in San Andreas, fog lights automatically illuminate.
 - **FoglightTiedToHeadlight (INI Setting):** When enabled (`FoglightTiedToHeadlight = 1` in `ModelExtras.ini`), fog lights will only turn on if main headlights are active. Set to `0` for completely independent toggle.
-- *Note:* FogLights don't cast shadows by default. Specify `size` in JSONC or `_prm` to enable ground shadows.
+
+*Note: FogLights don't cast shadows by default. Specify `size` in JSONC or `_prm` to enable ground shadows.*
 
 ### 🔙 Reverse Lights
 Reverse lights activate dynamically when the vehicle shifts into reverse gear, illuminating the ground and area behind the vehicle with white light and signaling reversing maneuvers.
@@ -81,7 +82,7 @@ This is the modern rear lighting system commonly found on American vehicles from
 - 🔴 Turn Function: The same light flashes when turn signals are active. If braking and turning at the same time, one side flashes while the other stays steady. (material + corona)
 - 🔴 Stop + Turn (Combined): The turning side flashes (turn signal has priority), the opposite side stays on as a brake light.
 
-<br>**💡Tip:** Stick to red materials and coronas for this setup — American cars don’t use amber indicators like most other countries do.
+>**💡 Tip:** Stick to red materials and coronas for this setup — American cars don’t use amber indicators like most other countries do.
 
 ### 🌟 STT Lights – Old-School Single-Bulb Setup
 Stop-Tail-Turn Lights are multifunctional rear lights that combine brake lights, tail lights, and turn signals into a single unit. This system was widely used in American vehicles from the 1950s to the 1980s, especially in classic sedans, muscle cars, and pickups — making it ideal for retro-inspired cars in GTA San Andreas. 
@@ -91,7 +92,7 @@ Stop-Tail-Turn Lights are multifunctional rear lights that combine brake lights,
 - 🟡 **Tail Function**: The light stays on when the lights are turned on, providing rear visibility at night. (material + corona).
 - 🔀 **Turn Function**: The same light flashes on and off when the turn signals are active. (material + corona, At night, this light is never dim while braking or turning, only corona blinks).
 
-<br>**💡Tip:** Stick to red materials and coronas for this setup — American cars don’t use amber indicators like most other countries do.
+>**💡 Tip:** Stick to red materials and coronas for this setup — American cars don’t use amber indicators like most other countries do.
 
 ### 🚥 Side Lights
 Side lights work as marker lights on vehicle bodies, often used on trucks and trailers. They turn on automatically at night, just like the "light_night" dummy, casting light shadows to the left and right sides respectively.
@@ -107,7 +108,7 @@ Strobe lights are high-intensity flashing lights often used in emergency vehicle
 - 🔁 Each strobe is independent, allowing varied flashing patterns via configuration.
 - 🎛️ Their flashing behavior can be adjusted via JSONC config (`strobedelay`).
 
-<br>**💡Tip:** Ideal for emergency vehicles like police cars, ambulances, fire trucks, or even futuristic custom vehicles.
+>**💡 Tip:** Ideal for emergency vehicles like police cars, ambulances, fire trucks, or even futuristic custom vehicles.
 
 ### ☀️ Other Light Types
 They turn on according to the times indicated by their respective dummies, working automatically:
@@ -115,7 +116,7 @@ They turn on according to the times indicated by their respective dummies, worki
 - **🔹 light_night**: will remain on during the night and will be off during the day.
 - **🔸 light_allday**: will always be on, regardless of the time.
 
-*Note:* Night materials are off during daytime & day materials are off during night time.
+*Note: Night materials are off during daytime & day materials are off during night time.*
 
 ---
 
@@ -124,13 +125,15 @@ They turn on according to the times indicated by their respective dummies, worki
 ### 💡 Headlights
 - **⚪ headlights / headlights2** → Left Headlight `Material Color: 255 175 0`
 - **⚪ headlights / headlights2** → Right Headlight `Material Color: 0 255 200`
-- *Note: You only need to add one **headlights** or **headlights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
-- *Note²: Pressing **G** (LongLightKey) toggles high beam mode, boosting headlight material brightness and casting extended pointlights.*
+
+*Note: You only need to add one **headlights** or **headlights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
+*Note²: Pressing **G** (LongLightKey) toggles high beam mode, boosting headlight material brightness and casting extended pointlights.*
 
 ### 🛑 Taillights
 - **🔴 taillights / taillights2** → Left Taillight `Material Color: 185 255 0`
 - **🔴 taillights / taillights2** → Right Taillight `Material Color: 255 60 0`
-- *Note: You only need to add one **taillights** or **taillights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
+
+*Note: You only need to add one **taillights** or **taillights2** dummy to the right side of the vehicle. The game will automatically duplicate it to the left side.*
 
 ### 🚥 Turn Signals
 - **🔸 indicator_lf / turnl_lf** → Left Front Indicator `Material Color: 183 255 0`
@@ -184,7 +187,9 @@ Each strobe dummy must be paired with a specific material color for the plugin t
 - **⌛​ light_allday** → All Day Light (Primary) `Material Color: 0 17 255`
 - **⌛​ light_allday2** → All Day Light (Secondary) `Material Color: 255 9 128`
 - **🔆 light_`suffix`** → Generic AVS light dummy; ModelExtras treats it as an all-day light. The `light_em` siren family is handled separately.
->  **✨TIP:** You can add an unlimited number of indices for the same light type to create separate configurations in the JSONC, such as "light_night3", "light_allday9", "light_night57" or "light_night72". However, they will not have linked materials, only coronas and shadows. Linked material colors work only for the primary and secondary light dummies.
+
+>**💡 Tip:** You can add an unlimited number of indices for the same light type to create separate configurations in the JSONC, such as "light_night3", "light_allday9", "light_night57" or "light_night72". However, they will not have linked materials, only coronas and shadows. Linked material colors work only for the primary and secondary light dummies.
+
 ---
 
 ## 🎨 Custom ON Textures for Lights
@@ -238,8 +243,8 @@ Instead of renaming nodes in the model, use a **JSONC file** stored in `ModelExt
 📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or `modloader/AnyFolder/<FILENAME>.jsonc`
 
 Both model ID and model name are valid `FILENAME` (e.g. `602.jsonc` or `alpha.jsonc`). 
-<br/>
-**💡Tip: It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.**
+
+>**💡 Tip:** It is recommended to use model names instead of model IDs to avoid conflicts with other mods — especially when using added vehicles.
 
 ### ⚠️​ **Attention:**
 **Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
@@ -347,7 +352,8 @@ Defines the size scale of the ground shadow (e.g. `0.8`, `1.0`, `1.5`).
 
 ### 🖼️ Texture 
 Shadow texture loaded from `me_texdb.txd` (e.g. `round`, `pointlight`, `foglight`, `taillight`, `narrow`, `tightfocused`, `spotlight`).
-> **✨​ TIP:** Some shadows of lights are stretched within the code, like turn lights. So, the `pointlight` texture may appear oval-shaped. To fix this, use the `oval` texture to counteract the stretching, making it truly round in the game.
+
+>**💡​ Tip:** Some shadows of lights are stretched within the code, like turn lights. So, the `pointlight` texture may appear oval-shaped. To fix this, use the `oval` texture to counteract the stretching, making it truly round in the game.
 
 ### 📐 offset
 Defines a 2D positional displacement for the ground shadow projection relative to the light dummy point. This is particularly useful when dummies are placed deep inside bumper/headlamp recesses or when ground shadows need precise forward/backward or lateral alignment.
@@ -367,3 +373,8 @@ Supported formats:
   ```
 
 ---
+
+## 💡 Corona 
+Configures the settings for deferred light projection onto the ground via the Proper Shaders mod. 
+
+*Note: Colors modified by the "color" parameter in "corona" also affect the color of the point light.*
