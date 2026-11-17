@@ -342,7 +342,7 @@ Defines shadow color. If omitted, inherits the corona color.
 ### 🔄 rotationchecks 
 By default, ModelExtras casts shadows only outward from the vehicle, relative to its center. Set this to `true` to allow unrestricted 360° shadow orientation.
 
-### 🔆 Size
+### 📏 Size
 Defines the size scale of the ground shadow (e.g. `0.8`, `1.0`, `1.5`).
 
 ### 🖼️ Texture 
