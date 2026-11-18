@@ -4,6 +4,9 @@ The **Wheel Hubs** feature animates non-rolling wheel components such as steerin
 
 ModelExtras synchronizes each hub component with its corresponding wheel dummy, accurately copying **steering angle (yaw)** and **suspension travel ($Z$-position)**, while keeping the hub vertically upright without rolling (spinning) with the tire.
 
+> [!NOTE]
+> This feature is **100% compatible with the ImVehFt (IVF)** wheel hub standard out-of-the-box — existing models adapted for IVF work seamlessly without modification.
+
 ---
 
 ## 🧩 Supported Node Names
@@ -55,3 +58,4 @@ chassis
 1. **Zero JSONC Configuration:** This feature is 100% plug-and-play via model node naming. No `.jsonc` configuration file is required.
 2. **Pivot Placement:** Place the pivot point of each `hub_xx` component at the exact geometric center of its corresponding wheel (matching the pivot position of `wheel_xx_dummy`).
 3. **No Rolling Rotation:** The hub automatically tracks the wheel's steering angle and suspension height, but will never roll around its axle. This makes it ideal for stationary center caps, brake caliper brackets, and exposed steering knuckles.
+4. **IVF Compatibility:** Existing vehicle models adapted with ImVehFt (IVF) wheel hubs work out-of-the-box.
