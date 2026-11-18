@@ -4,9 +4,9 @@ The **Active Spoiler** system allows vehicle spoilers and aerodynamic flaps to a
 
 ---
 
-## 🧩 Supported Node Names & Methods
+## 🧩 Setup Methods
 
-ModelExtras recognizes any frame or mesh beginning with the **`movspoiler`** prefix:
+ModelExtras recognizes any frame or mesh beginning with the **`movspoiler`** node prefix:
 
 ```plaintext
 chassis
@@ -15,7 +15,7 @@ chassis
 
 You can set up active spoilers in two ways:
 
-### 1. Plug-and-Play Dummy Naming (No JSON Needed)
+### 1. Plug-and-Play Dummy Naming (No JSONC Needed)
 
 You can encode the target angle and animation time directly into the 3D model node name using underscores:
 
@@ -29,7 +29,7 @@ movspoiler_<ROTATION>_<TIME>
 #### Examples:
 * **`movspoiler_30_1500`**: Tilts by 30° over 1500 ms (1.5 seconds) once reaching trigger speed.
 * **`movspoiler_15_800`**: Tilts by 15° over 800 ms (0.8 seconds).
-* **`movspoiler`**: If named without numbers and without JSON, default fallback values are used (3° tilt, 3000 ms duration, 20 km/h trigger speed).
+* **`movspoiler`**: If named without numbers and without JSONC, default fallback values are used (3° tilt, 3000 ms duration, 20 km/h trigger speed).
 
 ---
 
@@ -75,7 +75,7 @@ You can define multiple independent spoilers (e.g. split wings, active front/rea
 
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| **`rotation`** | *float* | `30.0` (JSON) / `3.0` (Node) | Target tilt angle in degrees when deployed. |
+| **`rotation`** | *float* | `30.0` (JSONC) / `3.0` (Node) | Target tilt angle in degrees when deployed. |
 | **`time`** | *float* | `3000.0` | Duration of the transition animation in milliseconds. |
 | **`triggerspeed`** | *float* | `20.0` | Speed threshold required to trigger deployment. |
 
