@@ -19,7 +19,6 @@
 - [Rollback Bed](https://github.com/user-grinch/ModelExtras/wiki/Rollback-Bed-%28for-Vehicles%29)
 - [Sirens](https://github.com/user-grinch/ModelExtras/wiki/Emergency-Lights--Siren-Feature-%28for-vehicles%29)
 - [Spoiler](https://github.com/user-grinch/ModelExtras/wiki/Spoilers-%28for-Vehicles%29)
-- [Vehicle Sound Effects](https://github.com/user-grinch/ModelExtras/wiki/Vehicle-Sound-Effects)
 - [Wheel Hubs](https://github.com/user-grinch/ModelExtras/wiki/Wheel-Hubs-%28for-Vehicles%29)
 
 # Peds
