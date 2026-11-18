@@ -1,251 +1,79 @@
-## ℹ️ Overview
+# 🚨 Emergency Lights & Sirens
 
-The Emergency Lights Feature allows vehicles in the game to have customizable emergency, hazard, and steady burn lights. This documentation will guide you through the process of adapting vehicles to utilize this feature effectively.
+ModelExtras includes a customizable emergency lighting and siren system. It supports rotating beacons, dynamic flash patterns, directional coronas, ground shadows, 3D point lights, custom siren audio, and backward compatibility with ImVehFt EML models.
 
-Additionally, this update introduces the long-awaited support for rotating siren parts, which become active when the sirens are turned on—bringing a new level of realism and authenticity to emergency vehicles.
+> [!NOTE]
+> **Universal Emergency Vehicle Support:** ModelExtras hooks the game's native siren check. Any vehicle (including civilian cars, trucks, or motorcycles) configured with siren dummies and a JSONC manifest is recognized by the game as an emergency vehicle—traffic will yield and pull over when sirens are on.
 
-## 📌 Getting Started
+---
 
-### 🔹 Siren Manifest Requirement
-Every model with a siren **must** be configured with a JSONC manifest (JSON with Comments). Without a JSONC manifest, **ModelExtras** will not recognize the model as being adapted.
+## 🎮 Key Controls
 
-### 🔹 How the Siren Manifest Works
-- The siren manifest is an **object** where the keys represent **different siren states**, toggled using the `R` key. Groups can be switched using keys `1-9`
-- State objects are traversed by key in lexicographic order; the first valid state in that order is used first. JSON object source order does not define the order.
-- There is **no limit** to the number of states you can define.
+* 📢 **H** / **CapsLock**: Toggle sirens on / off (or unmute audio).
+* 🔇 **L**: Toggle silent lightbar mode (`SirenLightKey` in `ModelExtras.ini`, default: `L`). Lights stay active without siren audio.
+* 🔄 **R**: Switch to the next siren state (stage/mode).
+* ⏪ **Shift + R**: Switch to the previous siren state.
+* 🔢 **1 - 9**: Directly switch to the corresponding siren state number.
+* 🎵 **Ctrl + 1 - 9**: Switch custom siren audio tone on the fly.
 
-- **H** or **CapsLock**: Turn on siren (and turn on from muted state).
-- **L**: Toggles muted siren on/off.
-- **R**: Switch siren state forwards (accompanied by an authentic cabin switch click sound).
-- **Shift**+**R**: Switch siren state backwards.
-- **1 - 9**: Directly switch to the corresponding siren state number.
-- **Ctrl + 1 - 9**: Switch custom siren audio tone / sound effect on the fly.
-- **Shift**: Clear turn lights.
+---
 
-## 🗂️ **Register Materials & Dummies**
-In order for a material to be recognized as a siren material:
+## 📦 3D Model Setup: Dummies & Materials
 
-🔴 Red: `1-255`<br/>
-🟢 Green always `255` <br/>
-🔵 Blue always `255` <br/>
+To set up emergency lights on a 3D model, you need:
+1. One or more **dummy nodes** to position the light coronas, shadows, point lights, or rotating parts.
+2. (Optional) **Mesh materials** on the lightbar lenses to illuminate the 3D model geometry.
 
-Texture: Name should start with `siren`. For example `sirenlight128` <br/>
+### 🔹 Supported Dummy Names
+Place dummy nodes at the light positions in your 3D hierarchy:
+* **`sirenX`** or **`siren_X`**: Native ModelExtras dummies, where `X` is the siren index (e.g. `siren1`, `siren2`, `siren128`). Duplicate dummies sharing the same index are supported (e.g. `siren1.01`, `siren1.02`).
+* **`light_emX`**: ImVehFt EML format dummies (`light_em1` through `light_em16`), automatically mapped to siren indices 1 through 16.
 
-In order for dummies to be recognized, they must begin with the name `sirenX`, X standing for the material ID index it's connected to. With that said, there can be an infinitive amount of duplicates; e.g. you can have `siren1`, `siren1.01`, `siren1.02`...
+### 🔹 Material Colors (RGB)
+To illuminate the 3D lens or glass mesh on the vehicle:
+* **ModelExtras Standard:**
+  * 🔴 **Red:** `1` to `254` (defines the siren index matching the dummy / JSONC key).
+  * 🟢 **Green:** `255`
+  * 🔵 **Blue:** `255`
+  * *Texture Name:* Any texture name can be used. Texture swapping (`_on` suffix, e.g. `sirenlight_on`) is automatically supported when the light turns on.
+* **Index 255 Safety:**
+  * If a material has `Red = 255, Green = 255, Blue = 255` (pure white), ModelExtras only treats it as a siren if your JSONC manifest explicitly defines key `"255"`. This prevents standard white car parts from being accidentally shaded as lights.
+* **ImVehFt Standard (`"imvehft": true`):**
+  * 🔴 **Red:** `240` to `255` (in IVF, Red was $256 - \text{EML\_ID}$; e.g. EML 1 has Red = 255).
+  * 🟢 **Green:** `0`
+  * 🔵 **Blue:** `0`
+  * ModelExtras automatically converts this to index $1..16$. In your JSONC state, use keys `"1"` through `"16"`.
 
-✨​ **Material-less Coronas:**<br/>
-If you only want to create flashing light coronas from dummies without illuminating any 3D mesh material on the model, simply set the mesh material color to pure white, any color other than the siren detection colors or set the `sirenX` dummy and JSONC index to any number above `255` (e.g. `"siren256"`, `"siren257"`). The coronas will illuminate based on dummy positions while mesh materials remain untouched.
+### ✨ Material-less Coronas
+If you only want flashing coronas and ground illumination without illuminating 3D mesh geometry, set the dummy name and JSONC key to any number above `255` (e.g. `siren256`, `siren257`), or leave the vehicle mesh material with standard colors. Coronas and shadows will render at the dummy positions while the 3D mesh remains untouched.
 
+---
 
 ## 📜 JSONC Configuration Guide
 
-### 📂 **File Location & Structure**
+Siren properties and patterns are defined in `.jsonc` files located at:
+* `ModelExtras/data/<MODEL>.jsonc` (e.g. `police.jsonc` or `596.jsonc`)
+* Or directly in your vehicle's mod folder inside `modloader/`.
 
-📌 **Path:** `ModelExtras/data/<FILENAME>.jsonc` or inside a modloader folder where your model is located
-
-Both `ID` or `modelname` are valid `FILENAME`. Example: `602.jsonc` or `alpha.jsonc` both are valid (`602` is ID of the model index for the vehicle 'alpha`). 
-<br/>
-**It is recommended to use modelnames instead of ID of the model index to avoid ID issues with other mods**
-
-### ⚠️​ **Attention:**
-**Every JSONC configuration requires a metadata specification before any other settings. See here: [METADATA](https://github.com/user-grinch/ModelExtras/wiki/Metadata)**
-
-### ✨​ **Useful tip:**
-**CRLO777** created an excellent, highly intuitive tool for creating siren patterns. You might prefer using it instead of creating your JSONC manually. [**CHECK IT OUT HERE!**](https://crlo77702.github.io/MODEL-EXTRAS-SIREN-EDITOR/)
-
-### 1️⃣ **`references`**
-Used to reference predefined configurations or templates stored elsewhere in the JSONC. This allows for **reusability** and **modularity** in siren configurations.
-
-### ✨ Example
-```json
-"colors": {
-    "nearlyRed": { "red": 248, "green": 95, "blue": 95, "alpha": 160 },
-    "OffWhite": { "red": 255, "green": 255, "blue": 255, "alpha": 160 },
-    "lightblue": { "red": 52, "green": 255, "blue": 221, "alpha": 160 }
-},
-"customProperties": {
-    "size": 0.3,
-    "state": 1,
-    "type": "rotator",
-    "inertia": 1,
-    "rotator": { "type": "linear" }
-}
-```
-Now, these colors can be referenced anywhere in the JSONC:
-```json
-"color": "lightblue"
-```
-Or even use the **customProperties reference**:
-```json
-"reference": "customProperties"
-```
-You can put this line inside any corona or shadow property to apply properties of this object to them.
-
-### 2️⃣ **`size`**
-Defines the **size** of the corona or shadow. For comparison, a headlight corona is ~0.3.
-```json
-"size": 1.5
-```
-
-### 3️⃣ **`radius`**
-Defines the viewing angle of the corona 
-```json
-"radius": 270.0
-```
-270 deg - viewable from 3 sides
-
-### 4️⃣ **`color`**
-Defines the **color** of the siren material, corona and shadow in ON state.
-
-### 🔧 Behavior:
-- If `color` is a **string**, it references a predefined color from `references`.
-- If `color` is an **object**, it specifies the color using `red`, `green`, `blue`, and `alpha` values.
-
-### ✨ Example
-```json
-"color": "lightBlue"
-```
-OR
-```json
-"color": {
-  "red": 255,
-  "green": 0,
-  "blue": 0,
-  "alpha": 255
-}
-```
-
-### 5️⃣ **`color_off`**
-Defines the **color** of the siren material when its in OFF state.
-
-### 🔧 Behavior:
-- This configuration is not mandatory. If not configured, for legacy IVF materials, the "off" state color will be the same as the "on" state color but less intense. For AVS and ME materials, the "off" state color will be white.
-- If `color_off` is a **string**, it references a predefined color from `references`.
-- If `color_off` is an **object**, it specifies the color using `red`, `green`, `blue`, and `alpha` values.
-
-### ✨ Example
-```json
-"color_off": "nearlyRed"
-```
-OR
-```json
-"color_off": {
-  "red": 0,
-  "green": 0,
-  "blue": 255,
-  "alpha": 255
-}
-```
-
-### 6️⃣ **`state`**
-Defines the **initial state** of the siren (on/off). 1 make it start ON, 0 make it start OFF.
-```json
-"state": 1
-```
-
-### 7️⃣ **`colors`**
-Defines a sequence of **colors and timing** for dynamic siren effects.
-
-### 🔧 Behavior:
-- Each entry consists of:
-  - A **delay** (time in milliseconds).
-  - A **color** (either a string reference or an object with `red`, `green`, `blue`, `alpha` values).
-
-### ✨ Example
-```json
-{
-  "colors": [
-    [1000, "lightBlue"],
-    [1000, { "red": 255, "green": 0, "blue": 0, "alpha": 255 }]
-  ]
-}
-```
-
-### 8️⃣ **`pattern`**
-The pattern property is an array of integers that represent milliseconds, leaving the array empty ([ ]) makes it a steady burn; the milliseconds does not stack, unlike IVF. They execute after each other.
-
-### 🔧 Behavior:
-- **Array of numbers** → Each number represents a **delay in milliseconds**.
-- **Array of arrays** → First element is the **number of iterations**, the rest are delays.
-
-### ✨ Example
-```json
-"pattern": [500, 500, 1000]
-```
-If you have multiple sirens, make sure the total time specified in their patterns is the same. This ensures they synchronize and reset together after completing one cycle.
-
-When a pattern resets, the siren state also resets to its initial setting, regardless of where it was in the pattern. To prevent this, you can add a 0 millisecond stage at the end of the pattern. To clarify, if a state consists of a single interval in the pattern, it will continuously reset. Thus, each interval must be repeated at least twice. For instance, to toggle states every 500 milliseconds, the pattern would be [500, 500].
-
-### 9️⃣ **`type`**
-Defines the **type** of siren's corona or sets a special type 'rotator'.
-
-### 🔧 Allowed Values: (Defaults to `directional`)
-- `directional` → Corona is **directional** (faces forward, `_prm` type `0` / IVF type `0`).
-- `inversed-directional` → Directional corona, but **inverted 180°** (faces backward, `_prm` type `1` / IVF type `1`).
-- `non-directional` → Corona is **omnidirectional** (360° visible from all angles, `_prm` type `2` / IVF type `4`).
-- `rotator` → This is a special type that alters the behavior of the shadow and the corona (enabling rotation) and allows the creation of rotating parts! More information can be found in the **'Rotators'** section.
-
-### 🔟 **`shadow`**
-Defines **shadow properties** for the siren.
-
-### 🔧 Properties:
-- `size`: Shadow **size**.
-- `type`: Shadow **type**, texture name in `me_texdb.txd` (for example, `"pointlight"`, `"narrow"`, `"round"`, or `"tightfocused"`).
-- `offset`: Shadow **offset**.
-- `angleoffset`: Adds rotation offset to the model value. Useful for ImVehFt vehicles.
-
-### ✨ Example
-```json
-  "shadow": {
-    "size": 2.0,
-    "type": "pointlight",
-    "offset": 1.0,
-    "angleoffset": 0.0
-  }
-```
-
-### 1️⃣1️⃣ **`delay`**
-Defines a **delay** before the siren effect starts.
-```json
-"delay": 1000
-```
-
-### 1️⃣2️⃣ **`inertia`**
-Defines the **smoothness of transitions** between siren states (simulating halogen bulb fade-out).
-```json
-"inertia": 0.5
-```
-
-### 1️⃣3️⃣ **`paintjob` (State Paintjob Filter)**
-You can bind specific siren states to specific vehicle paintjobs (liveries/remaps) by placing `"paintjob": <index>` inside the state object.
-```json
-"paintjob": 0
-```
-When toggling states with `R` or `1-9`, ModelExtras checks the vehicle's current remap index (`GetRemapIndex()`). States assigned to other paintjob indices are automatically skipped, allowing a single vehicle model to support distinct siren lightbars for LSPD (Paintjob 0), LSSD (Paintjob 1), or State Patrol (Paintjob 2).
-
-### 1️⃣4️⃣ **`imvehft` (IVF Compatibility)**
-Enables compatibility with ImVehFt-adapted siren dummies and materials while keeping the vehicle configuration in JSONC.
-```json
-"imvehft": true
-```
-
-💡 **IVF Material IDs (`256 - IVF_ID`):**
-When configuring individual lights on an IVF-adapted vehicle, reference the material index calculated as `256 - IVF_ID`:
-* IVF ID 1 $\rightarrow$ `"255"`
-* IVF ID 2 $\rightarrow$ `"254"`
-* IVF ID 3 $\rightarrow$ `"253"`
-
-**Example:**
-```json
+```jsonc
 {
   "sirens": {
-    "imvehft": true,
     "states": {
-      "1": {
-        "255": {
-          "size": 0.35,
-          "color": { "red": 255, "green": 0, "blue": 0, "alpha": 255 },
-          "type": "non-directional"
+      "1. Stage 1 - Rear Amber": {
+        "1": {
+          "color": [255, 140, 0],
+          "pattern": [200, 200]
+        }
+      },
+      "2. Stage 2 - Code 3 Response": {
+        "sound": "audio/siren1.wav",
+        "1": {
+          "color": [255, 0, 0],
+          "pattern": [100, 100]
+        },
+        "2": {
+          "color": [0, 100, 255],
+          "pattern": [100, 100]
         }
       }
     }
@@ -253,174 +81,237 @@ When configuring individual lights on an IVF-adapted vehicle, reference the mate
 }
 ```
 
-### 1️⃣5️⃣ **`sound` (Custom Siren Audio / Tone)**
-Defines a custom 3D audio file for the siren state. When playing, the sound continues to play in 3D space around the vehicle even if the player exits the car with the engine off.
-```json
-"1. Code 3 Emergency": {
-  "sound": "audio/siren3.wav",
-  "1": { "reference": "customProperties" }
+### 🔹 Siren States
+* Each key inside `"states"` represents an independent siren mode/stage (e.g. Stage 1, Stage 2, Code 3).
+* States can be switched sequentially using **R** / **Shift + R**, or directly by number using keys **1 - 9**.
+* Inside each state, define properties for each siren index (`"1"`, `"2"`, `"siren1"`, etc.).
+
+---
+
+## 🎨 Parameter Reference
+
+Below are all parameters supported for each siren index:
+
+### 1️⃣ `state`
+Initial on/off state of the light (`true` / `false` or `1` / `0`).
+```jsonc
+"state": true
+```
+
+### 2️⃣ `color`
+The active (ON) color for the corona flare, ground shadow, pointlight, and material lens.
+* HEX string: `"#FF0000"`, `"0xFF0000"`
+* RGB array: `[255, 0, 0]` or `[255, 0, 0, 200]`
+* RGB object: `{ "red": 255, "green": 0, "blue": 0, "alpha": 200 }`
+* Reference string: `"red"` (defined in `"references" -> "colors"`)
+
+### 3️⃣ `color_off`
+The idle (OFF) tint of the 3D material mesh (optional). Defaults to dimmed color for IVF, or white for ModelExtras.
+```jsonc
+"color_off": [50, 0, 0]
+```
+
+### 4️⃣ `size`
+Scale multiplier for the corona flare (default `0.6`).
+```jsonc
+"size": 0.45
+```
+
+### 5️⃣ `radius`
+Angular visibility cone of the directional corona in degrees (default `180.0°`).
+* `180.0`: Visible from the front and sides ($180^\circ$).
+* `270.0`: Visible from 3 sides.
+* `360.0`: Visible from all angles.
+
+### 6️⃣ `pattern`
+Array of delay intervals in milliseconds to toggle the light on and off.
+* `[]`: Empty array = steady burn (remains constantly lit).
+* `[200, 200]`: Toggles every 200ms (200ms ON, 200ms OFF).
+* `[[3, 50, 50], 300]`: Nested array repeats an interval sequence. Here, `[50, 50]` repeats 3 times (triple flash), followed by a 300ms pause.
+
+> [!TIP]
+> If you have multiple sirens, make sure the total duration of their patterns matches. ModelExtras automatically resets all siren patterns together once they complete their cycle.
+
+### 7️⃣ `colors`
+Defines an alternating color sequence for multi-color lightbars:
+```jsonc
+"colors": [
+  [500, "red"],
+  [500, "blue"]
+]
+```
+The light alternates between red for 500ms and blue for 500ms.
+
+### 8️⃣ `type`
+Defines the illumination direction and behavior:
+* `"directional"`: Emits forward along the dummy orientation (default).
+* `"inversed-directional"`: Emits backward (opposite to dummy orientation).
+* `"non-directional"`: Visible from all 360° angles.
+* `"rotator"`: Activates rotating beacon mechanics (rotates child 3D mesh, directional corona, and ground shadow).
+
+### 9️⃣ `texture`
+Selects the corona flare sprite texture:
+* `"shinystar"`: Traditional radiating star flare (default).
+* `"torus"`: Halo ring flare.
+* `"headlightline"`: Horizontal streak (ideal for modern LED lightbars).
+* `"none"`: Disables the floating sprite while keeping ground shadows and pointlights.
+
+### 🔟 `shadow`
+Configures projected ground shadows:
+```jsonc
+"shadow": {
+  "size": 1.5,
+  "type": "round",
+  "offset": 0.5,
+  "angleoffset": 0.0
 }
 ```
-Players can also cycle through siren sound tones on the fly using `Ctrl + 1..9`.
+* `size`: Ground shadow radius scale.
+* `type`: Cookie texture from `me_texdb.txd` (`"round"`, `"pointlight"`, `"oval"`, `"tightfocused"`).
+* `offset`: Forward/backward displacement along vehicle axis.
+* `angleoffset`: Rotation angle offset in degrees.
 
-## 🚨 Rotators
-### Overview
-The rotator works by creating a node named after the siren (e.g., siren1) and assigning a geometry (such as a rotating mirror used in classic police beacons) as its child object. When siren1 is defined as a rotator in the JSON configuration, the child geometry will perform a continuous rotation when the sirens are activated, accurately simulating the behavior of real-world rotating emergency lights.
+### 1️⃣1️⃣ `pointlight`
+Configures dynamic 3D ground lighting:
+```jsonc
+"pointlight": {
+  "enabled": true,
+  "intensity": 1.0,
+  "size": 1.0,
+  "distance": 0.0
+}
+```
+Set `"pointlight": false` to disable point lights for this specific siren.
 
-Additionally, the rotation is visually applied to the light shadow texture on the ground.  
+### 1️⃣2️⃣ `rotator`
+Configures rotating reflector mechanics (see dedicated Rotators section below).
 
-### Rotator Specific Params
-**🔄direction** <br>
-Defines the rotation direction of the rotator:
-* clockwise (or 0) – rotates in a clockwise direction,<br>
-* counter-clockwise (or 1) – rotates in a counter-clockwise direction,<br>
-* switch (or 2) – alternates the rotation direction every few seconds, simulating more dynamic light patterns (e.g., spinning one way, then reversing).
-
-**⚙️type** <br>
-Defines the style of movement:
-* linear (or 0) – instead of rotating, the part moves back and forth along an axis (e.g., left to right across the vehicle). Useful for strobe or scanning light effects.<br>
-* ease (or 1) – performs a smooth 360° continuous rotation. This is ideal for recreating traditional rotating beacons used on classic emergency vehicles.<br>
-
-**🔄radius** <br>
-Defines rotation angle of the shadow.
-
-**🔄time** <br>
-Time for one rotation of the rotator/shadow.
-
-**🔄Offset** <br>
-Angle from where start the rotation
-
-### ✨ Example
-```json
-  "type": "rotator",
-  "rotator": {
-    "time": 1000,
-    "radius": 360,
-    "direction": "clockwise",
-    "type": "linear" 
-  }
+### 1️⃣3️⃣ `delay`
+Startup delay in milliseconds before this siren activates:
+```jsonc
+"delay": 250
 ```
 
-## 📄Complete Example
+### 1️⃣4️⃣ `inertia`
+Smooth filament fade-in and cooldown transition factor (`0.0` to `1.0`):
+* `0.0`: Instant on/off (modern strobe / LED).
+* `0.5`: Simulates warm halogen incandescent bulb fading.
 
-```json
-{
-    "sirens": {  // Start of siren configuration
-        "references": {  // Start of reference settings
-               "colors": {  // Defines a set of named colors with RGBA values
-                   "red":    { "red": 248, "green": 95, "blue": 95, "alpha": 160 },
-                   "white":  { "red": 255, "green": 255, "blue": 255, "alpha": 160 },
-                   "yellow": { "red": 255, "green": 149, "blue": 0, "alpha": 160 },
-                   "blueTint": { "red": 98, "green": 156, "blue": 236, "alpha": 160 },
-                   "lightblue": { "red": 52, "green": 255, "blue": 221, "alpha": 160 }
-                },
+### 1️⃣5️⃣ `paintjob` (State Livery Filter)
+Binds a siren state to a specific vehicle paintjob (remap) index:
+```jsonc
+"paintjob": 0
+```
+When cycling states with `R` or `1-9`, ModelExtras automatically skips states that belong to other paintjob indices. This allows a single vehicle model to have different lightbar setups for LSPD (Paintjob 0), LSSD (Paintjob 1), and Highway Patrol (Paintjob 2).
 
-               "myReference": {  // Defines a reusable myReference object
-                   "size": 0.3,  // Defines the size of the rotator
-                   "state": 1,  // Initial state of the rotator
-                   "type": "rotator",  // Type identifier
-                   "rotator": { "type": "linear" },  // Specifies the rotation type
-                   "inertia": 1  // Defines how smoothly it rotates
-               }
-        },
+### 1️⃣6️⃣ `sound` / `audio`
+Custom 3D spatial siren audio file:
+```jsonc
+"sound": "audio/siren1.wav"
+```
+Loads from `ModelExtras/audio/`. Plays in 3D positional audio around the car.
 
-        "states": {  // Defines each siren group, you can rotate between which group is active using hotkeys
-            "FirstGroup": {  // Defines group 1 of sirens, can be named anything
-                "1": {  // These siren numbers need to match the dummies inside the model
-                    "color": "lightblue",  // Use predefined color in the "colors" reference
-                    "reference": "myReference",  // References the myReference definition
-                    "rotator": { "time": 800 } // Defines rotation speed
-                },
+### 1️⃣7️⃣ `imvehft`
+Enables ImVehFt EML compatibility for the vehicle:
+```jsonc
+"imvehft": true
+```
+When enabled, ModelExtras automatically maps IVF material colors (`Red = 255..240`) to indices `1` through `16`.
 
-                "2": {
-                    "color": "lightblue",
-                    "size": 0.3,
-                    "inertia": 1.5,  // Higher inertia for smoother transitions
-                    "state": 1, // Active state
-                    "pattern": [ 300,300 ] // Defines the blink pattern (in milliseconds)
-                },
-
-                "3": {
-                    "color": "white",
-                    "reference": "myReference",
-                    "rotator": {
-                        "direction": 0, 
-                        "radius": 70.0, // Defines rotation radius
-                        "offset": -35.0, // Offset angle
-                        "time": 600 // Time duration for one full cycle
-                    }
-                },
-
-                "4": {
-                    "color": "blueTint",
-                    "size": 0.3,
-                    "state": 1,
-                    "pattern": [ 50,50,50,50,50,300,50,50,50,50,50,300 ] // Complex blink pattern
-                }
-            },
-            "Group 2": { // This is a totally separate group 
-            "15": {
-                "size": 0.4,
-                "color": {
-                    "red": 255,
-                    "green": 255,
-                    "blue": 255,
-                    "alpha": 255
-                },
-                "shadow": {
-                    "offset": 0.0,
-
-                    "size": 1.0,
-        
-                    "type": 11
-                },
-                "state": 1,
-                "pattern": []
-            },
-
-            "16": {
-                "size": 0.4,
-                "color": {
-                    "red": 255,
-                    "green": 255,
-                    "blue": 255,
-                    "alpha": 255
-                   },
-                "shadow": {
-                    "offset": 0.0,
-
-                    "size": 1.0,
-        
-                    "type": "pointlight"
-                   },
-                "state": 1,
-                "pattern": []
-               }
-            }
-        }
-    }
+### 1️⃣8️⃣ `references`
+Defines reusable color palettes and property templates to avoid duplicating code:
+```jsonc
+"references": {
+  "colors": {
+    "red": [255, 0, 0],
+    "blue": [0, 100, 255]
+  },
+  "strobeTemplate": {
+    "size": 0.35,
+    "pattern": [75, 75]
+  }
+}
+```
+Reference them anywhere in your siren definitions:
+```jsonc
+"1": {
+  "reference": "strobeTemplate",
+  "color": "red"
 }
 ```
 
 ---
 
-## 🛠️ INI Configuration (`ModelExtras.ini`)
+## 🚨 Rotating Beacons (Rotators)
 
-You can customize global siren rendering and behavior options under `[LIGHTS]` in `ModelExtras.ini`:
+ModelExtras supports true rotating mechanical beacons. When `"type": "rotator"` is defined on a siren:
+1. Any 3D geometry attached as a child of the `sirenX` dummy node (such as a chrome mirror or reflector mesh) physically rotates around the dummy's Z-axis.
+2. The directional corona beam and projected ground shadow rotate in real-time with the reflector.
+
+```jsonc
+"1": {
+  "type": "rotator",
+  "rotator": {
+    "direction": "clockwise",
+    "type": "linear",
+    "time": 800,
+    "radius": 360.0,
+    "offset": 0.0
+  }
+}
+```
+
+### 🔹 Rotator Parameters
+* **`direction`**:
+  * `"clockwise"` (or `0`): Continuous clockwise rotation.
+  * `"counter-clockwise"` (or `1`): Continuous counter-clockwise rotation.
+  * `"switch"` (or `2`): Alternating oscillating sweep (sweeps forward, then reverses).
+* **`type`**:
+  * `"linear"` (or `0`): Constant-speed angular rotation.
+  * `"ease"` (or `1`): Smooth sinusoidal easing curve (smoothly accelerates and decelerates at the ends of sweeps).
+* **`time`**: Duration of one full rotation or sweep cycle in milliseconds (e.g. `800`).
+* **`radius`**: Total rotation angle in degrees:
+  * `360.0`: Full continuous rotation (classic rooftop beacons).
+  * `70.0` to `90.0`: Oscillating wig-wag sweep (sweeps back and forth across a sector).
+* **`offset`**: Initial starting angle in degrees.
+
+---
+
+## 🔊 Custom Siren Audio
+
+ModelExtras supports custom 3D spatial siren audio streams via the BASS audio engine:
+* Audio files can be in `.wav`, `.mp3`, or `.ogg` formats.
+* Files are placed in `ModelExtras/audio/`.
+* You can define default siren sounds in JSONC via `"sound": "audio/siren1.wav"`.
+* While driving, players can cycle through custom siren tones on the fly using **Ctrl + 1** through **Ctrl + 9** (loading `siren1.wav` through `siren9.wav`).
+* Audio streams are fully 3D positioned: sound continues playing from the vehicle even if the player steps out.
+
+---
+
+## 🛠️ INI Options (`ModelExtras.ini`)
+
+Global siren settings can be configured under `[LIGHTS]` and `[KEYS]` in `ModelExtras.ini`:
 
 ```ini
 [LIGHTS]
 ; Emergency siren master toggle
-SirenLights                       = 1       # Sirens for emergency vehicles
+SirenLights                       = 1       # Enable emergency sirens
+SirenCoronas                      = 1       # Corona flares for sirens
+SirenCoronaDistanceMul            = 0.07    # Scale siren coronas at distance during night time
+SirenShadows                      = 1       # Ground shadows for sirens
+SirenPointLights                  = 1       # Dynamic point lights for sirens
+SirenPointLightSizeMul            = 1.0     # Radius multiplier for siren point lights (0.1 to 5.0)
+SirenPointLightOffsetMul          = 1.0     # Offset multiplier pushing point lights away from vehicle body
+SirensRequireEngine               = 0       # Set 1 if sirens require the engine to be running
 
-; Visual effects
-SirenCoronas                      = 1       # Coronas for emergency vehicle sirens
-SirenCoronaDistanceMul            = 0.07    # Scales siren coronas at distance during night time (0.0 to disable)
-SirenShadows                      = 1       # Shadows for emergency vehicle sirens
-SirenPointLights                  = 1       # Dynamic point lights for emergency vehicle sirens
-SirenPointLightSizeMul            = 1.0     # Size/radius multiplier for emergency siren point lights (0.1 to 4.0)
-SirenPointLightOffsetMul          = 1.0     # Offset multiplier pushing emergency siren point lights away from vehicle body (0.0 to 5.0)
-
-; Engine state condition
-SirensRequireEngine               = 0       # Set to 1 if emergency sirens require the vehicle engine to be running
+[KEYS]
+; Key to toggle muted siren (silent lightbar mode)
+SirenLightKey                     = 76      # 76 = 'L' key
 ```
+
+---
+
+## 🔗 Community Tool: Online Siren Editor
+
+Modder **CRLO777** created an interactive visual editor for building ModelExtras siren patterns and configurations:
+👉 [**ModelExtras Siren Editor by CRLO777**](https://crlo77702.github.io/MODEL-EXTRAS-SIREN-EDITOR/)
