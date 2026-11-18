@@ -95,8 +95,8 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 ### 💡 Headlights & High Beams
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Headlight** | `headlights`, `headlights2`, `headlight` | `255 175 0` | Single dummy auto-mirrors across vehicle centerline |
-| **Right Headlight** | `headlights`, `headlights2`, `headlight` | `0 255 200` | Can place on either side; auto-detects placement |
+| **Left Headlight** | `headlights`, `headlights2` | `255 175 0` | Single dummy auto-mirrors across vehicle centerline |
+| **Right Headlight** | `headlights`, `headlights2` | `0 255 200` | Can place on either side; auto-detects placement |
 | **Left High Beam** | `highbeam_l`, `highbeam` | `255 172 0` | Dedicated high-beam low beam booster |
 | **Right High Beam** | `highbeam_r`, `highbeam` | `0 255 197` | Dedicated high-beam low beam booster |
 
@@ -106,11 +106,11 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 ### 🛑 Taillights & Brake Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Taillight** | `taillights`, `taillights2`, `taillight` | `185 255 0` | Rear running light |
-| **Right Taillight** | `taillights`, `taillights2`, `taillight` | `255 60 0` | Rear running light |
+| **Left Taillight** | `taillights`, `taillights2` | `185 255 0` | Rear running light |
+| **Right Taillight** | `taillights`, `taillights2` | `255 60 0` | Rear running light |
 | **Left Brake Light** | `breaklight_l`, `breakl_l` | `184 255 0` | Dedicated brake light |
 | **Right Brake Light** | `breaklight_r`, `breakl_r` | `255 59 0` | Dedicated brake light |
-| **Center / Third Brake (CHMSL)** | `breaklight_m`, `breakl_m`, `breakl` | Side-agnostic | Auto-assigned to left or right brake channel based on $X$ position |
+| **Center / Third Brake (CHMSL)** | `breaklight_m`, `breakl_m` | Side-agnostic | Auto-assigned to left or right brake channel based on $X$ position |
 
 > [!IMPORTANT]
 > Dedicated brake light dummy names must start with **`breakl`** (e.g. `breaklight_l`, `breakl_l`, `breakl_m`). Spellings starting with `brakel` are not supported.
@@ -130,8 +130,8 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 | :--- | :--- | :--- | :--- |
 | **Left Fog Light** | `foglight_l`, `fogl_l` | `255 174 0` | Casts ground shadow by default |
 | **Right Fog Light** | `foglight_r`, `fogl_r` | `0 255 199` | Casts ground shadow by default |
-| **Left Reverse Light** | `reversingl_l`, `revl_l`, `reversinglight_l` | `255 173 0` | Activates in reverse gear |
-| **Right Reverse Light** | `reversingl_r`, `revl_r`, `reversinglight_r` | `0 255 198` | Activates in reverse gear |
+| **Left Reverse Light** | `reversingl_l`, `revl_l` | `255 173 0` | Activates in reverse gear |
+| **Right Reverse Light** | `reversingl_r`, `revl_r` | `0 255 198` | Activates in reverse gear |
 | **Left Side Light** | `sidelight_l` | `255 200 1` | Clearance marker (trucks/trailers) |
 | **Right Side Light** | `sidelight_r` | `255 200 2` | Clearance marker (trucks/trailers) |
 | **Left STT Light** | `sttlight_l` | `255 200 3` | Combined stop/tail/turn |
