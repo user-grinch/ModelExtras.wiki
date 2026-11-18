@@ -49,11 +49,11 @@ If you only want flashing coronas and ground illumination without illuminating 3
 
 ---
 
-## 📜 Configuration Guide (JSONC & AVS JSON)
+## 📜 JSONC Configuration Guide
 
-ModelExtras natively supports both modern `.jsonc` manifests and legacy AVS `.json` configs. Files can be placed at:
+Siren properties and patterns are defined in `.jsonc` files located at:
 * `ModelExtras/data/<MODEL>.jsonc` (e.g. `police.jsonc` or `596.jsonc`)
-* Or directly in your vehicle's mod folder inside `modloader/` (e.g. `modloader/MyCar/police.jsonc` or `police.json`).
+* Or directly in your vehicle's mod folder inside `modloader/`.
 
 > [!TIP]
 > Using model names (e.g. `police.jsonc`) is recommended over numeric IDs to avoid ID conflicts with other mods. Every `.jsonc` file requires a basic [Metadata Specification](https://github.com/user-grinch/ModelExtras/wiki/Metadata) block.
