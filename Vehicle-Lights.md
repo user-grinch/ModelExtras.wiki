@@ -95,8 +95,8 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 ### 💡 Headlights & High Beams
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Headlight** | `headlights`, `headlights2`, `headlight`, `headlight_l` | `255 175 0` | Single dummy auto-mirrors across vehicle centerline |
-| **Right Headlight** | `headlights`, `headlights2`, `headlight`, `headlight_r` | `0 255 200` | Can place on either side; auto-detects placement |
+| **Left Headlight** | `headlights`, `headlights2`, `headlight` | `255 175 0` | Single dummy auto-mirrors across vehicle centerline |
+| **Right Headlight** | `headlights`, `headlights2`, `headlight` | `0 255 200` | Can place on either side; auto-detects placement |
 | **Left High Beam** | `highbeam_l`, `highbeam` | `255 172 0` | Dedicated high-beam low beam booster |
 | **Right High Beam** | `highbeam_r`, `highbeam` | `0 255 197` | Dedicated high-beam low beam booster |
 
@@ -106,8 +106,8 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 ### 🛑 Taillights & Brake Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Taillight** | `taillights`, `taillights2`, `taillight`, `taillight_l` | `185 255 0` | Rear running light |
-| **Right Taillight** | `taillights`, `taillights2`, `taillight`, `taillight_r` | `255 60 0` | Rear running light |
+| **Left Taillight** | `taillights`, `taillights2`, `taillight` | `185 255 0` | Rear running light |
+| **Right Taillight** | `taillights`, `taillights2`, `taillight` | `255 60 0` | Rear running light |
 | **Left Brake Light** | `breaklight_l`, `breakl_l` | `184 255 0` | Dedicated brake light |
 | **Right Brake Light** | `breaklight_r`, `breakl_r` | `255 59 0` | Dedicated brake light |
 | **Center / Third Brake (CHMSL)** | `breaklight_m`, `breakl_m`, `breakl` | Side-agnostic | Auto-assigned to left or right brake channel based on $X$ position |
@@ -178,7 +178,7 @@ To deactivate lights when vehicle body parts are damaged, dented, or detached, s
 ```plaintext
 chassis
  ├── bonnet_dummy
- │    └── headlight_l          <-- Deactivates if bonnet/hood detaches
+ │    └── headlights           <-- Deactivates if bonnet/hood detaches
  ├── boot_dummy
  │    └── breakl_m             <-- Third brake light deactivates if boot/trunk opens or detaches
  └── bump_front_dummy
@@ -241,7 +241,7 @@ Vehicle light properties can be customized via `.jsonc` files stored in `ModelEx
 
 #### Group Keys vs. Per-Dummy Keys
 * **Group Keys:** Configure all matching lights at once (`"headlights"`, `"taillights"`, `"brakelights"`, `"reverselights"`).
-* **Per-Dummy Keys:** Target a specific 3D node (`"headlight_l"`, `"indicator_rf"`, `"fogl_l"`, `"breakl_m"`). Specific keys take precedence over group keys.
+* **Per-Dummy Keys:** Target a specific 3D node (`"indicator_rf"`, `"fogl_l"`, `"breakl_m"`). Specific keys take precedence over group keys.
 
 ---
 
