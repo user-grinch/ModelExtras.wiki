@@ -19,8 +19,13 @@ To use ModelExtras features, models must have the appropriate dummy nodes and ma
 ### 2. Node Name Character Limit
 The RenderWare engine limits node/frame names to **23 characters**. Ensure custom dummy names stay within this limit to avoid crashes.
 
-### 3. JSONC Configuration
-Vehicle settings can be configured using `.jsonc` files. See [Metadata](https://github.com/user-grinch/ModelExtras/wiki/Metadata) for the file structure and schema guide.
+### 3. JSONC Configuration & Mandatory Metadata
+Vehicle features and fine-tuning options are configured using `.jsonc` files (placed in `ModelExtras/data/` or directly inside any ModLoader folder alongside the model).
+
+> [!IMPORTANT]
+> **Metadata is Mandatory:** Every `.jsonc` configuration file **MUST** include a valid `"metadata"` block at the root of the file. Without this block, ModelExtras will not validate or process the vehicle configuration, and the features configured in that file will **NOT** work.
+> 
+> See the [Metadata Specification](https://github.com/user-grinch/ModelExtras/wiki/Metadata) for the required structure, version codes, and schema guide.
 
 ### 4. ModLoader Support
 Vehicle configuration files (`.jsonc`, `.json`, `.eml`, `.ivfc`) can be placed directly alongside your vehicle models inside any ModLoader folder. ModelExtras automatically scans and prioritizes them without needing to touch the main `ModelExtras/data/` folder.
