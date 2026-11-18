@@ -132,11 +132,11 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 ### 🚥 Turn Signals (Indicators)
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Front Indicator** | `indicator_lf`, `indicator_fl`, `turnl_lf`, `turnl_fl` | `183 255 0` | Front corner signal |
-| **Right Front Indicator** | `indicator_rf`, `indicator_fr`, `turnl_rf`, `turnl_fr` | `255 58 0` | Front corner signal |
-| **Left Middle / Side Marker** | `indicator_lm`, `indicator_ml`, `turnl_lm`, `turnl_ml` | `182 255 0` | Mirror / fender repeater |
-| **Right Middle / Side Marker** | `indicator_rm`, `indicator_mr`, `turnl_rm`, `turnl_mr` | `255 57 0` | Mirror / fender repeater |
-| **Left Rear Indicator** | `indicator_lr`, `indicator_rl`, `turnl_lr`, `turnl_rl` | `181 255 0` | Rear signal |
+| **Left Front Indicator** | `indicator_lf`, `turnl_lf` | `183 255 0` | Front corner signal |
+| **Right Front Indicator** | `indicator_rf`, `turnl_rf` | `255 58 0` | Front corner signal |
+| **Left Middle / Side Marker** | `indicator_lm`, `turnl_lm` | `182 255 0` | Mirror / fender repeater |
+| **Right Middle / Side Marker** | `indicator_rm`, `turnl_rm` | `255 57 0` | Mirror / fender repeater |
+| **Left Rear Indicator** | `indicator_lr`, `turnl_lr` | `181 255 0` | Rear signal |
 | **Right Rear Indicator** | `indicator_rr`, `turnl_rr` | `255 56 0` | Rear signal |
 
 ### 🌫️ Fog Lights
@@ -182,12 +182,15 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 | :--- | :--- | :--- | :--- |
 | **Strobe Light** | `strobe_light1` .. `strobe_light255` | `255 199 <INDEX>` | Configurable flashing speeds via `strobedelay` in JSONC |
 
-### ☀️ Time-Based Lights (AVS Compatibility)
+### ☀️ Time-Based Auxiliary Lights (ImVehFt & AVS)
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Daylight** | `light_day`, `light_day2` | `0 18 255` / `255 7 128` | Active only during daytime hours |
-| **Nightlight** | `light_night`, `light_night2` | `0 16 255` / `255 8 128` | Active only during nighttime hours |
-| **All-Day Light** | `light_allday`, `light_allday2`, `light_<name>` | `0 17 255` / `255 9 128` | Continuously active day and night |
+| **Daylight** | `light_day`, `light_day2` | `0 18 255` / `255 7 128` | Active only during daytime hours (AVS standard) |
+| **Nightlight** | `light_night`, `light_night2` | `0 16 255` / `255 8 128` | Active only during nighttime hours (ImVehFt standard) |
+| **All-Day Light** | `light_allday`, `light_allday2`, `light_<name>` | `0 17 255` / `255 9 128` | Continuously active day and night (AVS standard) |
+
+> [!NOTE]
+> `light_night` originated from ImVehFt for nighttime-only vehicle illumination (such as taxi roof signs, interior dash illumination, and bus route displays). `light_day` (daytime-only) and `light_allday` (continuous 24/7 illumination) were introduced by Advanced Vehicle Sirens (AVS). ModelExtras supports both standards.
 
 ---
 
@@ -323,3 +326,6 @@ For compatibility with legacy ImVehFt vehicle models, light parameters can be em
 * **`Z`**: Ground shadow size scale (`0` to `9`).
 
 *Example:* `fogl_l_prmFFFF00032` (Yellow directional fog light, size 0.3, shadow size 0.26).
+
+> [!WARNING]
+> **23-Character Limit:** RenderWare frame node names in GTA San Andreas are stored as fixed 24-byte strings (`char name[24]`, allowing at most 23 characters plus the null terminator). If the dummy name including the `_prm` suffix exceeds 23 characters (e.g. `my_custom_fogl_l_prmFFFF00032`), the game engine truncates the node name, cutting off parameter digits and breaking the lighting effect. Keep your base dummy names short so the entire node name fits within 23 characters.
