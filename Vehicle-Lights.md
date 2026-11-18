@@ -122,9 +122,9 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 ### 🛑 Dedicated Brake Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Brake Light** | `breaklight_l`, `breakl_l` | `184 255 0` | Dedicated rear brake light |
-| **Right Brake Light** | `breaklight_r`, `breakl_r` | `255 59 0` | Dedicated rear brake light |
-| **Center / Third Brake (CHMSL)** | `breaklight_m`, `breakl_m` | Side-agnostic | Auto-assigned based on centerline position ($X$) |
+| **Left Brake Light** | `breakl_l`, `breaklight_l` | `184 255 0` | Dedicated rear brake light |
+| **Right Brake Light** | `breakl_r`, `breaklight_r` | `255 59 0` | Dedicated rear brake light |
+| **Center / Third Brake (CHMSL)** | `breakl_m`, `breaklight_m` | Side-agnostic | Auto-assigned based on centerline position ($X$) |
 
 > [!NOTE]
 > If a vehicle does not have dedicated brake light nodes (`breakl_...`), ModelExtras automatically brightens the running taillights during braking.
@@ -142,8 +142,8 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 ### 🌫️ Fog Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Fog Light** | `foglight_l`, `fogl_l` | `255 174 0` | Front bumper fog light |
-| **Right Fog Light** | `foglight_r`, `fogl_r` | `0 255 199` | Front bumper fog light |
+| **Left Fog Light** | `fogl_l`, `foglight_l` | `255 174 0` | Front bumper fog light |
+| **Right Fog Light** | `fogl_r`, `foglight_r` | `0 255 199` | Front bumper fog light |
 
 > [!NOTE]
 > Following the ImVehFt standard, fog lights do **not** cast ground shadows by default. Ground shadows can be enabled on fog lights by defining a shadow block in `.jsonc` or via the `_prm` name suffix (with shadow scale > 0).
@@ -151,8 +151,8 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 ### 🔙 Reverse Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Reverse Light** | `reversingl_l`, `revl_l` | `255 173 0` | White light, engages in reverse gear |
-| **Right Reverse Light** | `reversingl_r`, `revl_r` | `0 255 198` | White light, engages in reverse gear |
+| **Left Reverse Light** | `revl_l`, `reversingl_l` | `255 173 0` | White light, engages in reverse gear |
+| **Right Reverse Light** | `revl_r`, `reversingl_r` | `0 255 198` | White light, engages in reverse gear |
 
 ### 🚚 Side Marker Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
@@ -328,4 +328,4 @@ For compatibility with legacy ImVehFt vehicle models, light parameters can be em
 *Example:* `fogl_l_prmFFFF00032` (Yellow directional fog light, size 0.3, shadow size 0.26).
 
 > [!WARNING]
-> **23-Character Limit:** RenderWare frame node names in GTA San Andreas are stored as fixed 24-byte strings (`char name[24]`, allowing at most 23 characters plus the null terminator). If the dummy name including the `_prm` suffix exceeds 23 characters (e.g. `my_custom_fogl_l_prmFFFF00032`), the game engine truncates the node name, cutting off parameter digits and breaking the lighting effect. Keep your base dummy names short so the entire node name fits within 23 characters.
+> Dummy names (including `_prm`) must not exceed **23 characters**. RenderWare truncates longer names, breaking light parameters.
