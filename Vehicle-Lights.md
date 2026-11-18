@@ -100,6 +100,8 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 
 > [!TIP]
 > You only need to place **one** `headlights` dummy on either the left or right side of a passenger car. ModelExtras detects which side the dummy is on and automatically mirrors it across the vehicle centerline ($X = 0$) to the opposite side. Single-track vehicles (motorcycles, bicycles) keep a single center dummy without mirroring.
+> 
+> *Secondary Dummies:* Ground shadows for secondary dummies (`headlights2`) are disabled by default to avoid overlapping shadows. Adding a `"shadow"` block in JSONC enables them if needed.
 
 ### 🔦 High Beams
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
@@ -118,6 +120,8 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 
 > [!TIP]
 > Just like headlights, you only need to place **one** `taillights` dummy on either the left or right side of a car. ModelExtras automatically mirrors it across the vehicle centerline ($X = 0$) to the opposite side. Motorcycles keep a single center dummy without mirroring.
+> 
+> *Secondary Dummies:* Ground shadows for secondary dummies (`taillights2`) are disabled by default to avoid overlapping shadows. Adding a `"shadow"` block in JSONC enables them if needed.
 
 ### 🛑 Dedicated Brake Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
@@ -175,7 +179,8 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 ### 🔍 Spotlights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Spotlight** | `spotlight_light` | `255 200 7` | Aimable searchlight (toggled with **B**, aimed with **RMB**) |
+| **Spotlight Beam** | `spotlight_light`, `spotlight_lightX` | `255 200 7` | Light source dummy (coronas & ground beam) |
+| **Spotlight Housing** | `spotlight_dummy` | — | Physical lamp frame that rotates to aim with the camera |
 
 ### 🚨 Emergency Strobe Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
@@ -191,6 +196,8 @@ To set up vehicle lights, assign the corresponding RGB material color to the lig
 
 > [!NOTE]
 > `light_night` originated from ImVehFt for nighttime-only vehicle illumination (such as taxi roof signs, interior dash illumination, and bus route displays). `light_day` (daytime-only) and `light_allday` (continuous 24/7 illumination) were introduced by Advanced Vehicle Sirens (AVS). ModelExtras supports both standards.
+> 
+> Additional numeric indices (e.g. `light_night3`, `light_allday4`) can be added freely in your 3D model for custom coronas and shadows; material color linking only applies to the primary and secondary (`_2`) instances.
 
 ---
 
@@ -230,8 +237,15 @@ chassis
 
 Vehicle light properties can be customized via `.jsonc` files stored in `ModelExtras/data/<MODEL>.jsonc` or anywhere in `modloader/`:
 
+> [!TIP]
+> Using model names (e.g. `burrito.jsonc`) is recommended over numeric IDs to avoid conflicts with other mods. Every `.jsonc` configuration requires a basic [Metadata Specification](https://github.com/user-grinch/ModelExtras/wiki/Metadata) block.
+
 ```jsonc
 {
+  "metadata": {
+    "author": "YourName",
+    "desc": "Vehicle Lights Configuration"
+  },
   "lights": {
     "inertia": 0.45,
 
@@ -295,6 +309,7 @@ Controls the tint of the 3D vehicle lens or glass:
 * **`color`**: Ground shadow color.
 * **`size`**: Projected ground shadow size scale (e.g. `1.0`, `1.5`).
 * **`texture`**: Ground shadow texture from `me_texdb.txd` (`"headlight_short"`, `"headlight_long"`, `"foglight"`, `"taillight"`, `"indicator"`, `"reverse"`, `"round"`, `"oval"`, `"spotlight"`).
+  * *Tip:* Turn signal shadows are stretched along the vehicle width in engine code; using `"texture": "oval"` counteracts this stretching to project a round ground shadow pool.
 * **`rotationchecks`**: When `false` (default), casts shadows outward from vehicle center. Set `true` for unrestricted dummy-relative projection.
 * **`offset`**: 2D ground shadow displacement relative to dummy position:
   * Number: `"offset": 0.5` (forward/backward).
