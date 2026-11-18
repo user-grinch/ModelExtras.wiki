@@ -55,8 +55,15 @@ ModelExtras natively supports both modern `.jsonc` manifests and legacy AVS `.js
 * `ModelExtras/data/<MODEL>.jsonc` (e.g. `police.jsonc` or `596.jsonc`)
 * Or directly in your vehicle's mod folder inside `modloader/` (e.g. `modloader/MyCar/police.jsonc` or `police.json`).
 
+> [!TIP]
+> Using model names (e.g. `police.jsonc`) is recommended over numeric IDs to avoid ID conflicts with other mods. Every `.jsonc` file requires a basic [Metadata Specification](https://github.com/user-grinch/ModelExtras/wiki/Metadata) block.
+
 ```jsonc
 {
+  "metadata": {
+    "author": "YourName",
+    "desc": "Police Cruiser Sirens"
+  },
   "sirens": {
     "states": {
       "1. Stage 1 - Rear Amber": {
@@ -167,7 +174,7 @@ Configures projected ground shadows:
 }
 ```
 * `size`: Ground shadow radius scale.
-* `type`: Cookie texture from `me_texdb.txd` (`"round"`, `"pointlight"`, `"oval"`, `"tightfocused"`).
+* `type`: Cookie texture from `me_texdb.txd` (`"round"`, `"pointlight"`, `"oval"`, `"tightfocused"`, `"narrow"`).
 * `offset`: Forward/backward displacement along vehicle axis.
 * `angleoffset`: Rotation angle offset in degrees.
 
