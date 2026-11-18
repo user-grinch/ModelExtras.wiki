@@ -2,6 +2,9 @@
 
 The **Active Spoiler** system allows vehicle spoilers and aerodynamic flaps to automatically deploy when reaching a specified speed threshold, and smoothly retract when slowing down.
 
+> [!NOTE]
+> This feature is **100% compatible with the ImVehFt (IVF)** `movspoiler` standard out-of-the-box — existing models adapted for IVF work seamlessly without modification.
+
 ---
 
 ## 🧩 Setup Methods
@@ -87,3 +90,4 @@ You can define multiple independent spoilers (e.g. split wings, active front/rea
 2. **Pivot Placement:** In Blender, 3ds Max, or ZModeler, align the spoiler pivot's X-axis directly along the mechanical hinge line.
 3. **Deployment Direction:** The rotation is applied backward/upward to raise the spoiler into the airflow.
 4. **Smooth Interpolation:** Movement uses exponential smoothing rather than linear steps; retraction is naturally 50% faster than deployment, mimicking real automotive active aerodynamics.
+5. **IVF Compatibility:** Existing vehicle models adapted with ImVehFt (IVF) `movspoiler` nodes work out-of-the-box.
