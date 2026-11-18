@@ -46,7 +46,7 @@ ModelExtras renders ground point lights for headlights, taillights, brake lights
 ### 🌫️ Fog Lights & Smart Weather Activation
 Fog lights illuminate the road in front of the vehicle.
 * **Smart Weather:** Automatically turn on during foggy weather.
-* **Shadows:** Fog lights do **not** cast ground shadows by default, matching the ImVehFt standard. Shadows can be enabled per-vehicle via `.jsonc` if desired.
+* **Shadows:** Fog lights do **not** cast ground shadows by default, matching the ImVehFt standard. Shadows can be enabled via `_prm` or per-vehicle `.jsonc` if desired.
 * **Headlight Sync:** Controlled by `FoglightTiedToHeadlight` in `ModelExtras.ini` (1 = only when headlights are on, 0 = independent).
 
 ### 🔙 Reverse Lights
@@ -92,57 +92,102 @@ Emergency flashers supporting up to 255 independent strobe nodes (`strobe_light1
 
 To set up vehicle lights, assign the corresponding RGB material color to the light mesh in your 3D modeling tool, and place a dummy node at the light position.
 
-### 💡 Headlights & High Beams
+### 💡 Headlights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Headlight** | `headlights`, `headlights2` | `255 175 0` | Single dummy auto-mirrors across vehicle centerline |
-| **Right Headlight** | `headlights`, `headlights2` | `0 255 200` | Can place on either side; auto-detects placement |
-| **Left High Beam** | `highbeam_l`, `highbeam` | `255 172 0` | Dedicated high-beam booster |
-| **Right High Beam** | `highbeam_r`, `highbeam` | `0 255 197` | Dedicated high-beam booster |
+| **Left Headlight** | `headlights`, `headlights2` | `255 175 0` | Auto-mirrors across vehicle centerline |
+| **Right Headlight** | `headlights`, `headlights2` | `0 255 200` | Auto-mirrors across vehicle centerline |
 
 > [!TIP]
-> You only need to place **one** `headlights` (or `taillights` / `highbeam`) dummy on either the left or right side of a passenger car. ModelExtras detects which side the dummy is on and automatically mirrors it across the vehicle centerline ($X = 0$) to the opposite side. Motorcycles and bicycles keep a single center dummy without mirroring.
+> You only need to place **one** `headlights` dummy on either the left or right side of a passenger car. ModelExtras detects which side the dummy is on and automatically mirrors it across the vehicle centerline ($X = 0$) to the opposite side. Single-track vehicles (motorcycles, bicycles) keep a single center dummy without mirroring.
 
-### 🛑 Taillights & Brake Lights
+### 🔦 High Beams
+| Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Left High Beam** | `highbeam_l`, `highbeam` | `255 172 0` | Dedicated high beam (toggled with **G**) |
+| **Right High Beam** | `highbeam_r`, `highbeam` | `0 255 197` | Dedicated high beam (toggled with **G**) |
+
+> [!NOTE]
+> If a model only places a single `highbeam` dummy, ModelExtras mirrors it symmetrically across the centerline ($X = 0$). If no dedicated high-beam nodes exist on the model, pressing **G** boosts the standard low-beam brightness and extends its point light forward instead.
+
+### 🔴 Taillights (Running Lights)
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
 | **Left Taillight** | `taillights`, `taillights2` | `185 255 0` | Rear running light (mirrored across centerline) |
 | **Right Taillight** | `taillights`, `taillights2` | `255 60 0` | Rear running light (mirrored across centerline) |
-| **Left Brake Light** | `breaklight_l`, `breakl_l` | `184 255 0` | Dedicated brake light |
-| **Right Brake Light** | `breaklight_r`, `breakl_r` | `255 59 0` | Dedicated brake light |
+
+> [!TIP]
+> Just like headlights, you only need to place **one** `taillights` dummy on either the left or right side of a car. ModelExtras automatically mirrors it across the vehicle centerline ($X = 0$) to the opposite side. Motorcycles keep a single center dummy without mirroring.
+
+### 🛑 Dedicated Brake Lights
+| Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Left Brake Light** | `breaklight_l`, `breakl_l` | `184 255 0` | Dedicated rear brake light |
+| **Right Brake Light** | `breaklight_r`, `breakl_r` | `255 59 0` | Dedicated rear brake light |
 | **Center / Third Brake (CHMSL)** | `breaklight_m`, `breakl_m` | Side-agnostic | Auto-assigned based on centerline position ($X$) |
 
+> [!NOTE]
+> If a vehicle does not have dedicated brake light nodes (`breakl_...`), ModelExtras automatically brightens the running taillights during braking.
+
 ### 🚥 Turn Signals (Indicators)
-| Light Type | Supported Dummy Names | Material Color (RGB) |
-| :--- | :--- | :--- |
-| **Left Front Indicator** | `indicator_lf`, `indicator_fl`, `turnl_lf`, `turnl_fl` | `183 255 0` |
-| **Right Front Indicator** | `indicator_rf`, `indicator_fr`, `turnl_rf`, `turnl_fr` | `255 58 0` |
-| **Left Middle / Side Marker** | `indicator_lm`, `indicator_ml`, `turnl_lm`, `turnl_ml` | `182 255 0` |
-| **Right Middle / Side Marker** | `indicator_rm`, `indicator_mr`, `turnl_rm`, `turnl_mr` | `255 57 0` |
-| **Left Rear Indicator** | `indicator_lr`, `indicator_rl`, `turnl_lr`, `turnl_rl` | `181 255 0` |
-| **Right Rear Indicator** | `indicator_rr`, `turnl_rr` | `255 56 0` |
+| Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Left Front Indicator** | `indicator_lf`, `indicator_fl`, `turnl_lf`, `turnl_fl` | `183 255 0` | Front corner signal |
+| **Right Front Indicator** | `indicator_rf`, `indicator_fr`, `turnl_rf`, `turnl_fr` | `255 58 0` | Front corner signal |
+| **Left Middle / Side Marker** | `indicator_lm`, `indicator_ml`, `turnl_lm`, `turnl_ml` | `182 255 0` | Mirror / fender repeater |
+| **Right Middle / Side Marker** | `indicator_rm`, `indicator_mr`, `turnl_rm`, `turnl_mr` | `255 57 0` | Mirror / fender repeater |
+| **Left Rear Indicator** | `indicator_lr`, `indicator_rl`, `turnl_lr`, `turnl_rl` | `181 255 0` | Rear signal |
+| **Right Rear Indicator** | `indicator_rr`, `turnl_rr` | `255 56 0` | Rear signal |
 
 ### 🌫️ Fog Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Fog Light** | `foglight_l`, `fogl_l` | `255 174 0` | No ground shadow by default (IVF standard) |
-| **Right Fog Light** | `foglight_r`, `fogl_r` | `0 255 199` | No ground shadow by default (IVF standard) |
+| **Left Fog Light** | `foglight_l`, `fogl_l` | `255 174 0` | Front bumper fog light |
+| **Right Fog Light** | `foglight_r`, `fogl_r` | `0 255 199` | Front bumper fog light |
+
+> [!NOTE]
+> Following the ImVehFt standard, fog lights do **not** cast ground shadows by default. Ground shadows can be enabled on fog lights by defining a shadow block in `.jsonc` or via the `_prm` name suffix (with shadow scale > 0).
 
 ### 🔙 Reverse Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Reverse Light** | `reversingl_l`, `revl_l` | `255 173 0` | Activates in reverse gear |
-| **Right Reverse Light** | `reversingl_r`, `revl_r` | `0 255 198` | Activates in reverse gear |
+| **Left Reverse Light** | `reversingl_l`, `revl_l` | `255 173 0` | White light, engages in reverse gear |
+| **Right Reverse Light** | `reversingl_r`, `revl_r` | `0 255 198` | White light, engages in reverse gear |
 
-### 🚛 Other Vehicle Lights
+### 🚚 Side Marker Lights
 | Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Left Side Light** | `sidelight_l` | `255 200 1` | Clearance marker (trucks/trailers) |
-| **Right Side Light** | `sidelight_r` | `255 200 2` | Clearance marker (trucks/trailers) |
-| **Left STT Light** | `sttlight_l` | `255 200 3` | Combined stop/tail/turn |
-| **Right STT Light** | `sttlight_r` | `255 200 4` | Combined stop/tail/turn |
-| **Left NA Brake Light** | `nabrakelight_l` | `255 200 5` | Shared brake/indicator unit |
-| **Right NA Brake Light** | `nabrakelight_r` | `255 200 6` | Shared brake/indicator unit |
+| **Left Side Light** | `sidelight_l` | `255 200 1` | Clearance marker along vehicle body |
+| **Right Side Light** | `sidelight_r` | `255 200 2` | Clearance marker along vehicle body |
+
+### 🇺🇸 STT Lights (Stop-Tail-Turn)
+| Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Left STT Light** | `sttlight_l` | `255 200 3` | Combined stop, tail, and turn unit |
+| **Right STT Light** | `sttlight_r` | `255 200 4` | Combined stop, tail, and turn unit |
+
+### 🇺🇸 North American (NA) Brake Lights
+| Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Left NA Brake Light** | `nabrakelight_l` | `255 200 5` | Shared brake & turn signal unit |
+| **Right NA Brake Light** | `nabrakelight_r` | `255 200 6` | Shared brake & turn signal unit |
+
+### 🔍 Spotlights
+| Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Spotlight** | `spotlight_light` | `255 200 7` | Aimable searchlight (toggled with **B**, aimed with **RMB**) |
+
+### 🚨 Emergency Strobe Lights
+| Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Strobe Light** | `strobe_light1` .. `strobe_light255` | `255 199 <INDEX>` | Configurable flashing speeds via `strobedelay` in JSONC |
+
+### ☀️ Time-Based Lights (AVS Compatibility)
+| Light Type | Supported Dummy Names | Material Color (RGB) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Daylight** | `light_day`, `light_day2` | `0 18 255` / `255 7 128` | Active only during daytime hours |
+| **Nightlight** | `light_night`, `light_night2` | `0 16 255` / `255 8 128` | Active only during nighttime hours |
+| **All-Day Light** | `light_allday`, `light_allday2`, `light_<name>` | `0 17 255` / `255 9 128` | Continuously active day and night |
 
 ---
 
