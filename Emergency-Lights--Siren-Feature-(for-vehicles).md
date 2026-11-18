@@ -1,6 +1,6 @@
 # 🚨 Emergency Lights & Sirens
 
-ModelExtras includes a customizable emergency lighting and siren system. As the modern successor to **AVS (Advanced Vehicle Sirens)**, it features full backward compatibility with legacy **AVS `.json`** configs and **ImVehFt EML** models. It supports rotating beacons, custom flash patterns, directional coronas, ground shadows, 3D point lights, and 3D spatial siren audio.
+ModelExtras includes a customizable emergency lighting and siren system with backward compatibility for **AVS `.json`** configs and **ImVehFt EML** models. It supports rotating beacons, custom flash patterns, directional coronas, ground shadows, 3D point lights, and 3D spatial siren audio.
 
 > [!NOTE]
 > **Universal Emergency Vehicle Support:** ModelExtras hooks the game's native siren check. Any vehicle (including civilian cars, trucks, or motorcycles) configured with siren dummies and a JSONC manifest is recognized by the game as an emergency vehicle—traffic will yield and pull over when sirens are on.
