@@ -1,37 +1,57 @@
-## 🔧 Overview  
-**Wheel hubs** are essential components that **connect wheels to the axle**, allowing smooth rotation and supporting the vehicle’s weight. They also house **bearings** for free wheel movement and integrate with the **braking system** for effective stopping power. 🚗💨  
+# 🛞 Wheel Hubs (for Vehicles)
 
-## ⚙️ Setup  
-**ModelExtras** animates wheel hubs for up to six wheel positions. Each hub must be correctly attached to its respective wheel:
+The **Wheel Hubs** feature animates non-rolling wheel components such as steering knuckles, axle hubs, brake caliper mounts, and floating center caps (e.g. Rolls-Royce floating wheel emblems).
 
-🔹 **Right Side:**  
-   - 🛞 **Front:** `wheel_rf_dummy` → `hub_rf`  
-   - 🛞 **Middle:** `wheel_rm_dummy` → `hub_rm`  
-   - 🛞 **Rear:** `wheel_rr_dummy` / `wheel_rb_dummy` → `hub_rr` (or `hub_rb`)  
+ModelExtras synchronizes each hub component with its corresponding wheel dummy, accurately copying **steering angle (yaw)** and **suspension travel ($Z$-position)**, while keeping the hub vertically upright without rolling (spinning) with the tire.
 
-🔹 **Left Side:**  
-   - 🛞 **Front:** `wheel_lf_dummy` → `hub_lf`  
-   - 🛞 **Middle:** `wheel_lm_dummy` → `hub_lm`  
-   - 🛞 **Rear:** `wheel_lr_dummy` / `wheel_lb_dummy` → `hub_lr` (or `hub_lb`)  
+---
 
-## 📌 Component Naming & Structure  
-Each **hub** should be a **separate component** and **must not** be placed inside the brake pads dummy.  
+## 🧩 Supported Node Names
 
-✅ **Correct Structure:**  
+ModelExtras supports up to 6 wheel positions across cars, multi-axle trucks, and motorcycles:
+
+### 4-Wheel & 6-Wheel Vehicles (Automobiles & Heavy Trucks)
+
+| Wheel Position | Corresponding Wheel Dummy | Hub Component Name |
+| :--- | :--- | :--- |
+| **Front Left** | `wheel_lf_dummy` | `hub_lf` |
+| **Front Right** | `wheel_rf_dummy` | `hub_rf` |
+| **Middle Left** *(6x6 Trucks)* | `wheel_lm_dummy` | `hub_lm` |
+| **Middle Right** *(6x6 Trucks)* | `wheel_rm_dummy` | `hub_rm` |
+| **Rear Left** | `wheel_lr_dummy` *(or `wheel_lb_dummy`)* | `hub_lr` *(or `hub_lb`)* |
+| **Rear Right** | `wheel_rr_dummy` *(or `wheel_rb_dummy`)* | `hub_rr` *(or `hub_rb`)* |
+
+### 2-Wheel Vehicles (Motorcycles & Bikes)
+
+| Wheel Position | Corresponding Wheel Dummy | Hub Component Name |
+| :--- | :--- | :--- |
+| **Front Wheel** | `wheel_rf_dummy` | `hub_rf` |
+| **Rear Wheel** | `wheel_rb_dummy` | `hub_rb` |
+
+---
+
+## 🏗️ 3D Model Hierarchy
+
+To ensure the hub stays upright and only steers/moves with suspension, the hub **must be a direct child of the chassis (or main)**. It **must never** be parented inside the wheel dummy.
+
+✅ **Correct Hierarchy:**
+```plaintext
+chassis
+ ├── wheel_rf_dummy       <-- Wheel rolls and steers normally
+ └── hub_rf               <-- Hub is parented to chassis (copies steering and suspension)
 ```
-main
- ├─ hub_xx
-```
-❌ **Incorrect Structure:**  
-```
-main
- ├─ hub_xx
- │   ├─ bp_xx
+
+❌ **Incorrect Hierarchy:**
+```plaintext
+chassis
+ └── wheel_rf_dummy
+      └── hub_rf          <-- WRONG: Parented inside wheel dummy; will spin with the tire
 ```
 
-## 🚴 Special Cases (Bikes)  
-For **bikes**, use these specific hubs:  
-   - **Front Hub:** `hub_rf`  
-   - **Rear Hub:** `hub_rb`  
+---
 
-Now your wheels will be **properly aligned and functioning** in-game! 🏁🔥
+## 📐 3D Modeling Guidelines
+
+1. **Zero JSONC Configuration:** This feature is 100% plug-and-play via model node naming. No `.jsonc` configuration file is required.
+2. **Pivot Placement:** Place the pivot point of each `hub_xx` component at the exact geometric center of its corresponding wheel (matching the pivot position of `wheel_xx_dummy`).
+3. **No Rolling Rotation:** The hub automatically tracks the wheel's steering angle and suspension height, but will never roll around its axle. This makes it ideal for stationary center caps, brake caliper brackets, and exposed steering knuckles.
