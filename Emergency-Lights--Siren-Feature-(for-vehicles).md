@@ -1,6 +1,6 @@
 # 🚨 Emergency Lights & Sirens
 
-ModelExtras includes a customizable emergency lighting and siren system. It supports rotating beacons, dynamic flash patterns, directional coronas, ground shadows, 3D point lights, custom siren audio, and backward compatibility with ImVehFt EML models.
+ModelExtras includes a customizable emergency lighting and siren system. As the modern successor to **AVS (Advanced Vehicle Sirens)**, it features full backward compatibility with legacy **AVS `.json`** configs and **ImVehFt EML** models. It supports rotating beacons, custom flash patterns, directional coronas, ground shadows, 3D point lights, and 3D spatial siren audio.
 
 > [!NOTE]
 > **Universal Emergency Vehicle Support:** ModelExtras hooks the game's native siren check. Any vehicle (including civilian cars, trucks, or motorcycles) configured with siren dummies and a JSONC manifest is recognized by the game as an emergency vehicle—traffic will yield and pull over when sirens are on.
@@ -39,21 +39,21 @@ To illuminate the 3D lens or glass mesh on the vehicle:
 * **Index 255 Safety:**
   * If a material has `Red = 255, Green = 255, Blue = 255` (pure white), ModelExtras only treats it as a siren if your JSONC manifest explicitly defines key `"255"`. This prevents standard white car parts from being accidentally shaded as lights.
 * **ImVehFt Standard (`"imvehft": true`):**
-  * 🔴 **Red:** `240` to `255` (in IVF, Red was $256 - \text{EML\_ID}$; e.g. EML 1 has Red = 255).
+  * 🔴 **Red:** `240` to `255` (in IVF, Red was `256 - EML_ID`; e.g. EML 1 has Red = 255).
   * 🟢 **Green:** `0`
   * 🔵 **Blue:** `0`
-  * ModelExtras automatically converts this to index $1..16$. In your JSONC state, use keys `"1"` through `"16"`.
+  * ModelExtras automatically converts this to index 1 through 16. In your JSONC state, use keys `"1"` through `"16"` (matching `light_em1` through `light_em16`).
 
 ### ✨ Material-less Coronas
 If you only want flashing coronas and ground illumination without illuminating 3D mesh geometry, set the dummy name and JSONC key to any number above `255` (e.g. `siren256`, `siren257`), or leave the vehicle mesh material with standard colors. Coronas and shadows will render at the dummy positions while the 3D mesh remains untouched.
 
 ---
 
-## 📜 JSONC Configuration Guide
+## 📜 Configuration Guide (JSONC & AVS JSON)
 
-Siren properties and patterns are defined in `.jsonc` files located at:
+ModelExtras natively supports both modern `.jsonc` manifests and legacy AVS `.json` configs. Files can be placed at:
 * `ModelExtras/data/<MODEL>.jsonc` (e.g. `police.jsonc` or `596.jsonc`)
-* Or directly in your vehicle's mod folder inside `modloader/`.
+* Or directly in your vehicle's mod folder inside `modloader/` (e.g. `modloader/MyCar/police.jsonc` or `police.json`).
 
 ```jsonc
 {
@@ -118,10 +118,10 @@ Scale multiplier for the corona flare (default `0.6`).
 ```
 
 ### 5️⃣ `radius`
-Angular visibility cone of the directional corona in degrees (default `180.0°`).
-* `180.0`: Visible from the front and sides ($180^\circ$).
-* `270.0`: Visible from 3 sides.
-* `360.0`: Visible from all angles.
+Angular visibility cone of the directional corona in degrees (default `180.0`):
+* `180.0`: Visible from the front and sides (180° cone).
+* `270.0`: Visible from 3 sides (270° cone).
+* `360.0`: Visible from all angles (omnidirectional).
 
 ### 6️⃣ `pattern`
 Array of delay intervals in milliseconds to toggle the light on and off.
@@ -285,29 +285,6 @@ ModelExtras supports custom 3D spatial siren audio streams via the BASS audio en
 * You can define default siren sounds in JSONC via `"sound": "audio/siren1.wav"`.
 * While driving, players can cycle through custom siren tones on the fly using **Ctrl + 1** through **Ctrl + 9** (loading `siren1.wav` through `siren9.wav`).
 * Audio streams are fully 3D positioned: sound continues playing from the vehicle even if the player steps out.
-
----
-
-## 🛠️ INI Options (`ModelExtras.ini`)
-
-Global siren settings can be configured under `[LIGHTS]` and `[KEYS]` in `ModelExtras.ini`:
-
-```ini
-[LIGHTS]
-; Emergency siren master toggle
-SirenLights                       = 1       # Enable emergency sirens
-SirenCoronas                      = 1       # Corona flares for sirens
-SirenCoronaDistanceMul            = 0.07    # Scale siren coronas at distance during night time
-SirenShadows                      = 1       # Ground shadows for sirens
-SirenPointLights                  = 1       # Dynamic point lights for sirens
-SirenPointLightSizeMul            = 1.0     # Radius multiplier for siren point lights (0.1 to 5.0)
-SirenPointLightOffsetMul          = 1.0     # Offset multiplier pushing point lights away from vehicle body
-SirensRequireEngine               = 0       # Set 1 if sirens require the engine to be running
-
-[KEYS]
-; Key to toggle muted siren (silent lightbar mode)
-SirenLightKey                     = 76      # 76 = 'L' key
-```
 
 ---
 
