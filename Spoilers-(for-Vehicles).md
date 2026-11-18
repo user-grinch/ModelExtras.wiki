@@ -19,15 +19,17 @@ You can set up active spoilers in two ways:
 
 You can encode the target angle and animation time directly into the 3D model node name using underscores:
 
-$$\mathbf{movspoiler\_<ROTATION>\_<TIME>}$$
+```plaintext
+movspoiler_<ROTATION>_<TIME>
+```
 
 * **`<ROTATION>`** (*float*): Target tilt angle in degrees.
 * **`<TIME>`** (*float*): Animation duration in milliseconds.
 
 #### Examples:
-* **`movspoiler_30_1500`**: Tilts by $30^\circ$ over $1500\text{ ms}$ (1.5 seconds) once reaching trigger speed.
-* **`movspoiler_15_800`**: Tilts by $15^\circ$ over $800\text{ ms}$ (0.8 seconds).
-* **`movspoiler`**: If named without numbers and without JSON, default fallback values are used ($3^\circ$ tilt, $3000\text{ ms}$ duration, $20\text{ km/h}$ trigger speed).
+* **`movspoiler_30_1500`**: Tilts by 30° over 1500 ms (1.5 seconds) once reaching trigger speed.
+* **`movspoiler_15_800`**: Tilts by 15° over 800 ms (0.8 seconds).
+* **`movspoiler`**: If named without numbers and without JSON, default fallback values are used (3° tilt, 3000 ms duration, 20 km/h trigger speed).
 
 ---
 
