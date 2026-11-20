@@ -105,15 +105,15 @@ chassis (Tractor)
 
 ## 📐 3D Modeling & Local Pivot Rules
 
-> 📌 **Pivot Placement & Axis Orientations:**
-> * **Cardan Shafts (`kardan1..4`):** Place the pivot at the gearbox/transfer case U-joint flange. The local **Y-axis** points along the length of the shaft towards the differential.
-> * **Brake Calipers (`brake_fl..rr`):** Place the pivot in the exact center of the wheel hub (matching the wheel dummy position).
-> * **Suspension Springs (`prush1..4`):** Place the pivot at the base of the spring cup. The local **Z-axis** must point straight upward along the compression travel.
-> * **Dump Bed (`samosval`):** Place the pivot at the rear hinge pins around which the bed tilts.
-> * **Hydraulic Cylinders (`gidro1..3`):** Place the pivot of `gidro1` at its bottom chassis mount. Align its local **Z-axis** pointing up the cylinder bore towards the bed mount.
-> * **Crane Turntable (`osnova`):** Place the pivot in the exact rotational center of the turntable with local **Z-axis** pointing straight up.
-> * **Crane Boom (`strela1`):** Place the pivot at the boom base hinge with local **X-axis** serving as the elevation pitch axis.
-> * **Cab Tilt (`kabina`):** Place the pivot at the front bumper / frame cab hinge. Local **X-axis** is the tilt axis.
+**📌 Pivot Placement & Axis Orientations:**
+* **Cardan Shafts (`kardan1..4`):** Place the pivot at the gearbox/transfer case U-joint flange. The local **Y-axis** points along the length of the shaft towards the differential.
+* **Brake Calipers (`brake_fl..rr`):** Place the pivot in the exact center of the wheel hub (matching the wheel dummy position).
+* **Suspension Springs (`prush1..4`):** Place the pivot at the base of the spring cup. The local **Z-axis** must point straight upward along the compression travel.
+* **Dump Bed (`samosval`):** Place the pivot at the rear hinge pins around which the bed tilts.
+* **Hydraulic Cylinders (`gidro1..3`):** Place the pivot of `gidro1` at its bottom chassis mount. Align its local **Z-axis** pointing up the cylinder bore towards the bed mount.
+* **Crane Turntable (`osnova`):** Place the pivot in the exact rotational center of the turntable with local **Z-axis** pointing straight up.
+* **Crane Boom (`strela1`):** Place the pivot at the boom base hinge with local **X-axis** serving as the elevation pitch axis.
+* **Cab Tilt (`kabina`):** Place the pivot at the front bumper / frame cab hinge. Local **X-axis** is the tilt axis.
 
 ---
 
