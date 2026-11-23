@@ -11,14 +11,19 @@ You can animate multiple parts on the same door (such as interior trim, door han
 
 To set up animated doors in your 3D modeling software (3ds Max, Blender, ZModeler):
 
-1. **Hierarchy Placement:**
-   * Place the `x_rd_*` or `x_sd_*` dummy directly under **`chassis_dummy`** (replacing the native dummy, e.g. replacing `door_lf_dummy` or `boot_dummy`).
-   * Link your door meshes (`_ok`, `_dam`) directly as children of the `x_rd_*` or `x_sd_*` dummy.
-   * **Do NOT nest** `x_rd_*` inside the vanilla door dummy (e.g. inside `door_lf_dummy` or `boot_dummy`). The game engine would rotate the parent dummy while ModelExtras rotates the child dummy, causing broken double-rotation.
+1. **Keep Native Dummies Under `chassis_dummy`:**
+   * Keep the vanilla door dummies (`door_lf_dummy`, `door_rf_dummy`, `boot_dummy`, `bonnet_dummy`, etc.) directly under **`chassis_dummy`**.
+   * **Do NOT delete them:** GTA San Andreas' engine requires native dummies to track door opening angles, trigger ped entry/exit animations, and calculate collisions/damage.
+   * Simply leave them as **empty dummies** (or containing just the door collision model) by unlinking the visual door meshes (`_ok`, `_dam`).
 
-2. **Hinge Pivot Placement:**
+2. **Add ModelExtras Dummies Alongside Them:**
+   * Create and place your new `x_rd_*` or `x_sd_*` dummy directly under **`chassis_dummy`** as an additional node.
+   * Link your visual door meshes (`_ok`, `_dam`) directly as children of the `x_rd_*` or `x_sd_*` dummy.
+   * **Do NOT nest** `x_rd_*` or `x_sd_*` inside the vanilla door dummy (e.g. inside `door_lf_dummy` or `boot_dummy`). If nested, the game engine will rotate the parent dummy while ModelExtras rotates the child dummy, causing broken double-rotation.
+
+3. **Hinge Pivot Placement:**
    * ModelExtras rotates and translates doors relative to the dummy's local pivot.
-   * **Always place the dummy's pivot exactly on the physical hinge line** where the door pivots.
+   * **Always place the dummy's pivot exactly on the physical hinge line** where the door pivots. If the pivot is left at the vehicle's origin, the door will swing unnaturally through the air.
 
 ---
 
