@@ -7,6 +7,21 @@ You can animate multiple parts on the same door (such as interior trim, door han
 
 ---
 
+## 📦 3D Model Hierarchy & Pivot Setup
+
+To set up animated doors in your 3D modeling software (3ds Max, Blender, ZModeler):
+
+1. **Hierarchy Placement:**
+   * Place the `x_rd_*` or `x_sd_*` dummy directly under **`chassis_dummy`** (replacing the native dummy, e.g. replacing `door_lf_dummy` or `boot_dummy`).
+   * Link your door meshes (`_ok`, `_dam`) directly as children of the `x_rd_*` or `x_sd_*` dummy.
+   * **Do NOT nest** `x_rd_*` inside the vanilla door dummy (e.g. inside `door_lf_dummy` or `boot_dummy`). The game engine would rotate the parent dummy while ModelExtras rotates the child dummy, causing broken double-rotation.
+
+2. **Hinge Pivot Placement:**
+   * ModelExtras rotates and translates doors relative to the dummy's local pivot.
+   * **Always place the dummy's pivot exactly on the physical hinge line** where the door pivots.
+
+---
+
 ## 🔄 Type 1 – Sliding Doors (Linear Translation)
 
 Sliding doors move linearly parallel to the vehicle body. Ideal for minivans, delivery vans, campers, and futuristic vehicles.
@@ -30,36 +45,41 @@ ModelExtras also natively recognizes standard van and minibus prefixes from Acti
 
 ## 🔁 Type 2 – Rotating Doors (Hinged Rotation)
 
-Rotating doors pivot around a hinge point based on the in-game door angle. Ideal for scissor doors (Lambo-style), butterfly doors, gullwings, or custom clamshell hoods and trunks.
+Rotating doors pivot around a hinge point based on the in-game door open ratio. Ideal for scissor doors (Lambo-style), butterfly doors, gullwings, or custom clamshell hoods and trunks.
 
 ### 🧩 Supported Node Names:
-- **`x_rd_lf`** – Left front rotating door
-- **`x_rd_rf`** – Right front rotating door
-- **`x_rd_lr`** – Left rear rotating door
-- **`x_rd_rr`** – Right rear rotating door
-- **`x_rd_bonnet`** – Engine hood / bonnet
-- **`x_rd_boot`** – Trunk / boot
+- **`x_rd_lf`** – Left front rotating door (`DOOR_FRONT_LEFT`)
+- **`x_rd_rf`** – Right front rotating door (`DOOR_FRONT_RIGHT`)
+- **`x_rd_lr`** – Left rear rotating door (`DOOR_REAR_LEFT`)
+- **`x_rd_rr`** – Right rear rotating door (`DOOR_REAR_RIGHT`)
+- **`x_rd_bonnet`** – Engine hood / bonnet (`BONNET`)
+- **`x_rd_boot`** – Trunk / boot (`BOOT`)
 
 ### 📐 Motion & Kinematics:
-- **Side Doors:** Rotate around the vehicle's **Z-axis** (yaw) up to **90°** by default (`ratio * mul * 90°`).
-- **Bonnet & Boot:** Rotate around the vehicle's **X-axis** (pitch) up to **45°** by default (`ratio * mul * 45°`).
-- **Pop-out:** Optional step outward (X-axis for side doors, Z-axis for hood/trunk). Defaults to `0.0` (flush hinge with no pop-out).
-
-> 💡 **Crucial 3D Modeling Rule (Hinge Pivot):**  
-> ModelExtras rotates the door directly around the node's local pivot point. In your 3D software (3ds Max, ZModeler, Blender), **always align the dummy's pivot with the physical hinge line of the door**. If the pivot is left at the center of the vehicle, the door will swing through the air unnaturally.
+- **Side Doors:** Rotate around the vehicle's local **Z-axis** (yaw) up to **90°** by default (`ratio * mul * 90°`).
+- **Bonnet & Boot:** Rotate around the vehicle's local **X-axis** (pitch) up to **45°** by default (`ratio * mul * 45°`).
+- **Pop-out:** Optional outward step before rotating (X-axis for side doors, Z-axis for hood/trunk). Defaults to `0.0` (flush hinge).
 
 ---
 
-## ⚙️ JSON Configuration (`doors`)
+## ⚙️ Configuration (JSONC)
+
+Door animations work automatically with default values even without a `.jsonc` file (`mul: 1.0`, `popout: 0.0` for rotating doors; `movmul: 1.0`, `popout: 0.15` for sliding doors).
+
+To customize travel distances, rotation angles, or pop-out offsets, add a `"doors"` block in your vehicle's `.jsonc` file located at:
+* `ModelExtras/data/<FILENAME>.jsonc`
+* Or inside your vehicle's mod folder in `modloader/`
 
 ### 🔧 Parameters:
-- **`movmul`** *(Sliding Doors: `x_sd_*`, `dvan_*`, `dmbus_*`)*: Multiplier for sliding distance along the Y-axis (default: `1.0`). Use negative values (e.g. `-1.0`) to invert the slide direction.
-- **`mul`** *(Rotating Doors: `x_rd_*`)*: Multiplier for hinge rotation angle (default: `1.0`). Values greater than `1.0` create a wider swing, while negative values invert rotation direction.
+- **`movmul`** *(Sliding Doors)*: Multiplier for sliding distance along the Y-axis (default: `1.0`). Use negative values (e.g. `-1.0`) to invert slide direction.
+- **`mul`** *(Rotating Doors)*: Multiplier for hinge rotation angle (default: `1.0`):
+  - Side doors: `1.0` = 90° max rotation.
+  - Boot & Bonnet: `1.0` = 45° max rotation (`2.0` = 90°, `4.0` = 180°).
+  - Negative values (e.g. `-1.0`) invert the rotation direction.
 - **`popout`** *(Both Door Types)*: Outward translation distance before sliding or rotating:
-  - **Sliding Doors:** Default is `0.15` (ensures clearance from the quarter panel).
-  - **Rotating Doors:** Default is `0.0` (flush hinge; set to e.g. `0.10` if the door needs to pop out before swinging upward).
+  - **Rotating Doors:** Defaults to `0.0` (flush hinge; set to e.g. `0.10` if the door needs to pop out before swinging upward).
+  - **Sliding Doors:** Defaults to `0.15` (ensures clearance from the body panels).
 
-### 🧪 Example Configuration:
 ```jsonc
 {
   "doors": {
@@ -81,6 +101,11 @@ Rotating doors pivot around a hinge point based on the in-game door angle. Ideal
     "x_rd_bonnet": {
       "mul": -1.0,
       "popout": 0.05
+    },
+    // Cargo truck rear door opening 180 degrees (4.0 * 45°)
+    "x_rd_boot": {
+      "mul": 4.0,
+      "popout": 0.0
     }
   }
 }
